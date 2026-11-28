@@ -24,7 +24,40 @@ export const audioState = atom<AudioState>({
   volume: 85,
 });
 
-export type TimbreType = 'piano' | 'violin' | 'strings' | 'brass' | 'woodwind' | 'guqin' | 'rhodes';
+export type TimbreType =
+  | 'piano'
+  | 'violin'
+  | 'viola'
+  | 'cello'
+  | 'contrabass'
+  | 'harp'
+  | 'piccolo'
+  | 'flute'
+  | 'clarinet'
+  | 'oboe'
+  | 'woodwind'
+  | 'bassoon'
+  | 'trumpet'
+  | 'french_horn'
+  | 'brass'
+  | 'trombone'
+  | 'tuba'
+  | 'harpsichord'
+  | 'organ'
+  | 'celesta'
+  | 'guqin'
+  | 'timpani'
+  | 'marimba'
+  | 'vibraphone'
+  | 'tubular_bells'
+  | 'djembe'
+  | 'acoustic_guitar'
+  | 'clean_guitar'
+  | 'distortion_guitar'
+  | 'electric_bass'
+  | 'rock_drums'
+  | 'strings'
+  | 'rhodes';
 
 type StopCallback = () => void;
 const stopCallbacks = new Map<string, StopCallback>();
@@ -37,7 +70,7 @@ let reverbSend: GainNode | null = null;
 let noiseBuffer: AudioBuffer | null = null;
 const activeNodes = new Set<{ stop: () => void }>();
 
-// Real acoustic sampled instruments loaded via smplr (Steinway Piano + MusyngKite Orchestra)
+// Real sampled instruments loaded via smplr (Steinway Piano + MusyngKite Soundfonts)
 type SmplrInst = {
   start: (ev: { note: string | number; time?: number; duration?: number; velocity?: number }) => unknown;
   stop: () => void;
@@ -46,7 +79,45 @@ type SmplrInst = {
 
 const realSamplers = new Map<string, SmplrInst>();
 const samplerReady = new Map<string, boolean>();
-let samplersBootStarted = false;
+const samplerPromises = new Map<string, Promise<void>>();
+let smplrModuleCache: typeof import('smplr') | null = null;
+let smplrStorage: any = undefined;
+let coreBootStarted = false;
+
+const SOUNDFONT_MAP: Record<string, { instrument: string; volume: number; notes: string[] }> = {
+  violin: { instrument: 'violin', volume: 108, notes: ['G3', 'C4', 'E4', 'G4', 'C5', 'E5', 'G5'] },
+  viola: { instrument: 'viola', volume: 110, notes: ['C3', 'G3', 'C4', 'E4', 'G4', 'C5'] },
+  cello: { instrument: 'cello', volume: 112, notes: ['C2', 'G2', 'C3', 'E3', 'G3', 'C4'] },
+  contrabass: { instrument: 'contrabass', volume: 118, notes: ['E1', 'A1', 'C2', 'E2', 'G2', 'C3'] },
+  strings: { instrument: 'string_ensemble_1', volume: 98, notes: ['C3', 'G3', 'C4', 'E4', 'G4', 'C5'] },
+  harp: { instrument: 'orchestral_harp', volume: 110, notes: ['C3', 'G3', 'C4', 'E4', 'G4', 'C5', 'G5'] },
+
+  piccolo: { instrument: 'piccolo', volume: 96, notes: ['C5', 'E5', 'G5', 'C6', 'E6'] },
+  flute: { instrument: 'flute', volume: 108, notes: ['C4', 'E4', 'G4', 'C5', 'E5', 'G5'] },
+  clarinet: { instrument: 'clarinet', volume: 106, notes: ['G3', 'C4', 'E4', 'G4', 'C5', 'E5'] },
+  oboe: { instrument: 'oboe', volume: 106, notes: ['C4', 'Eb4', 'G4', 'Bb4', 'C5', 'E5'] },
+  bassoon: { instrument: 'bassoon', volume: 114, notes: ['C2', 'G2', 'C3', 'E3', 'G3', 'C4'] },
+
+  trumpet: { instrument: 'trumpet', volume: 106, notes: ['G3', 'C4', 'E4', 'G4', 'C5', 'E5'] },
+  french_horn: { instrument: 'french_horn', volume: 110, notes: ['C3', 'Eb3', 'G3', 'C4', 'Eb4', 'G4'] },
+  trombone: { instrument: 'trombone', volume: 110, notes: ['G2', 'C3', 'E3', 'G3', 'C4'] },
+  tuba: { instrument: 'tuba', volume: 118, notes: ['C1', 'G1', 'C2', 'E2', 'G2', 'C3'] },
+
+  harpsichord: { instrument: 'harpsichord', volume: 106, notes: ['C3', 'G3', 'C4', 'E4', 'G4', 'C5'] },
+  organ: { instrument: 'church_organ', volume: 104, notes: ['C2', 'G2', 'C3', 'E3', 'G3', 'C4', 'G4'] },
+  celesta: { instrument: 'celesta', volume: 112, notes: ['C4', 'E4', 'G4', 'C5', 'E5', 'G5'] },
+  guqin: { instrument: 'koto', volume: 108, notes: ['C3', 'G3', 'C4', 'E4', 'G4', 'C5', 'E5'] },
+
+  timpani: { instrument: 'timpani', volume: 118, notes: ['C2', 'F2', 'G2', 'C3'] },
+  marimba: { instrument: 'marimba', volume: 114, notes: ['C3', 'G3', 'C4', 'E4', 'G4', 'C5'] },
+  vibraphone: { instrument: 'vibraphone', volume: 108, notes: ['C4', 'E4', 'G4', 'C5', 'E5'] },
+  tubular_bells: { instrument: 'tubular_bells', volume: 110, notes: ['C4', 'E4', 'G4', 'C5'] },
+
+  acoustic_guitar: { instrument: 'acoustic_guitar_steel', volume: 110, notes: ['E2', 'A2', 'D3', 'G3', 'C4', 'E4', 'G4'] },
+  clean_guitar: { instrument: 'electric_guitar_clean', volume: 108, notes: ['E2', 'A2', 'D3', 'G3', 'C4', 'E4', 'G4'] },
+  distortion_guitar: { instrument: 'distortion_guitar', volume: 102, notes: ['E2', 'G2', 'A2', 'C3', 'E3', 'G3', 'A3', 'C4', 'E4'] },
+  electric_bass: { instrument: 'electric_bass_finger', volume: 118, notes: ['E1', 'G1', 'A1', 'C2', 'E2', 'G2', 'A2', 'C3'] },
+};
 
 const SEMITONES: Record<string, number> = {
   C: 0, 'C#': 1, Db: 1, D: 2, 'D#': 3, Eb: 3,
@@ -86,104 +157,101 @@ function createNoiseBuffer(audioCtx: AudioContext): AudioBuffer {
   return buffer;
 }
 
-async function bootRealAcousticSamplers(audioCtx: AudioContext, dest: AudioNode) {
-  if (samplersBootStarted) return;
-  samplersBootStarted = true;
+function normalizeTimbreKey(t: TimbreType): string {
+  if (t === 'woodwind') return 'oboe';
+  if (t === 'brass') return 'french_horn';
+  return t;
+}
 
-  try {
-    const { SplendidGrandPiano, Soundfont, CacheStorage } = await import('smplr');
-    let storage: any;
+async function getSmplrModule() {
+  if (!smplrModuleCache) {
+    smplrModuleCache = await import('smplr');
     try {
-      storage = CacheStorage('sonora-zine-acoustic-v1');
+      smplrStorage = smplrModuleCache.CacheStorage('sonora-zine-acoustic-v1');
     } catch {
-      storage = undefined;
+      smplrStorage = undefined;
     }
-
-    const markReady = (key: string) => {
-      samplerReady.set(key, true);
-      const count = Array.from(samplerReady.values()).filter(Boolean).length;
-      audioState.set({ ...audioState.get(), samplesLoadedCount: count });
-    };
-
-    // 1. Real Steinway Concert Grand Piano (smart anchor notes for fast ~1s load + full keyboard coverage)
-    const piano = SplendidGrandPiano(audioCtx, {
-      destination: dest,
-      storage,
-      volume: 112,
-      decayTime: 0.6,
-      notesToLoad: {
-        notes: ['C2', 'G2', 'C3', 'E3', 'G3', 'C4', 'E4', 'G4', 'B4', 'C5', 'E5', 'G5'],
-        velocityRange: [76, 118],
-        fallback: 'nearest',
-      },
-    });
-    realSamplers.set('piano', piano);
-    piano.ready.then(() => markReady('piano')).catch(() => {});
-
-    // Helper for MusyngKite rich orchestral Soundfonts
-    const orchestralSpecs: { key: string; instrument: string; volume: number; notes: string[] }[] = [
-      {
-        key: 'violin',
-        instrument: 'violin',
-        volume: 105,
-        notes: ['G3', 'C4', 'E4', 'G4', 'C5', 'E5', 'G5'],
-      },
-      {
-        key: 'strings',
-        instrument: 'string_ensemble_1',
-        volume: 98,
-        notes: ['C3', 'G3', 'C4', 'E4', 'G4', 'C5'],
-      },
-      {
-        key: 'brass',
-        instrument: 'french_horn',
-        volume: 108,
-        notes: ['C3', 'Eb3', 'G3', 'C4', 'Eb4', 'G4'],
-      },
-      {
-        key: 'woodwind',
-        instrument: 'oboe',
-        volume: 104,
-        notes: ['C4', 'Eb4', 'G4', 'Bb4', 'C5'],
-      },
-      {
-        key: 'guqin',
-        instrument: 'koto',
-        volume: 105,
-        notes: ['C3', 'G3', 'C4', 'E4', 'G4', 'C5', 'E5'],
-      },
-      {
-        key: 'timpani',
-        instrument: 'timpani',
-        volume: 116,
-        notes: ['C2', 'G2', 'C3'],
-      },
-      {
-        key: 'cello',
-        instrument: 'cello',
-        volume: 108,
-        notes: ['C2', 'Eb2', 'G2', 'C3', 'G3'],
-      },
-    ];
-
-    orchestralSpecs.forEach((spec) => {
-      const sf = Soundfont(audioCtx, {
-        kit: 'MusyngKite',
-        instrument: spec.instrument,
-        destination: dest,
-        storage,
-        volume: spec.volume,
-        notesToLoad: {
-          notes: spec.notes,
-          fallback: 'nearest',
-        },
-      });
-      realSamplers.set(spec.key, sf);
-      sf.ready.then(() => markReady(spec.key)).catch(() => {});
-    });
-  } catch {
-    // Graceful fallback to native Web Audio synth if offline
   }
+  return smplrModuleCache;
+}
+
+export async function ensureInstrumentLoaded(timbre: TimbreType): Promise<boolean> {
+  const key = normalizeTimbreKey(timbre);
+  if (key === 'rhodes' || key === 'djembe' || key === 'rock_drums') return true;
+  if (samplerReady.get(key)) return true;
+
+  const audioCtx = await ensureAudioUnlocked();
+  if (!audioCtx || !masterGain) return false;
+
+  if (samplerPromises.has(key)) {
+    await samplerPromises.get(key);
+    return !!samplerReady.get(key);
+  }
+
+  const p = (async () => {
+    try {
+      const mod = await getSmplrModule();
+      if (!masterGain) return;
+
+      if (key === 'piano') {
+        const piano = mod.SplendidGrandPiano(audioCtx, {
+          destination: masterGain,
+          storage: smplrStorage,
+          volume: 112,
+          decayTime: 0.6,
+          notesToLoad: {
+            notes: ['C2', 'G2', 'C3', 'E3', 'G3', 'C4', 'E4', 'G4', 'B4', 'C5', 'E5', 'G5'],
+            velocityRange: [76, 118],
+            fallback: 'nearest',
+          },
+        });
+        realSamplers.set('piano', piano);
+        await piano.ready;
+      } else {
+        const spec = SOUNDFONT_MAP[key];
+        if (!spec) return;
+        const sf = mod.Soundfont(audioCtx, {
+          kit: 'MusyngKite',
+          instrument: spec.instrument,
+          destination: masterGain,
+          storage: smplrStorage,
+          volume: spec.volume,
+          notesToLoad: { notes: spec.notes, fallback: 'nearest' },
+        });
+        realSamplers.set(key, sf);
+        await sf.ready;
+      }
+
+      samplerReady.set(key, true);
+      const loaded = Array.from(samplerReady.values()).filter(Boolean).length;
+      const cur = audioState.get();
+      audioState.set({
+        ...cur,
+        samplesLoadedCount: loaded,
+        samplesTotal: Math.max(cur.samplesTotal, loaded),
+      });
+    } catch {
+      // fallback gracefully
+    }
+  })();
+
+  samplerPromises.set(key, p);
+  await p;
+  return !!samplerReady.get(key);
+}
+
+export async function preloadInstruments(timbres: TimbreType[]) {
+  await ensureAudioUnlocked();
+  await Promise.allSettled(timbres.map((t) => ensureInstrumentLoaded(t)));
+}
+
+function bootCoreSamplers() {
+  if (coreBootStarted) return;
+  coreBootStarted = true;
+  const core: TimbreType[] = ['piano', 'violin', 'strings', 'cello', 'french_horn', 'oboe', 'guqin', 'timpani'];
+  core.forEach((t) => {
+    void ensureInstrumentLoaded(t);
+  });
 }
 
 export async function ensureAudioUnlocked(): Promise<AudioContext | null> {
@@ -207,7 +275,6 @@ export async function ensureAudioUnlocked(): Promise<AudioContext | null> {
     masterGain.connect(compressor);
     compressor.connect(ctx.destination);
 
-    // Warm concert hall reverb bus
     const convolver = ctx.createConvolver();
     convolver.buffer = createImpulseResponse(ctx, 1.5, 2.6);
     reverbSend = ctx.createGain();
@@ -216,14 +283,11 @@ export async function ensureAudioUnlocked(): Promise<AudioContext | null> {
     convolver.connect(masterGain);
 
     noiseBuffer = createNoiseBuffer(ctx);
-
-    // Start loading real Steinway Piano & Symphonic Orchestral samples immediately!
-    bootRealAcousticSamplers(ctx, masterGain);
+    bootCoreSamplers();
   }
   if (ctx.state === 'suspended') {
     await ctx.resume();
   }
-  // iOS Safari hardware audio unlock
   try {
     const silent = ctx.createBuffer(1, 1, 22050);
     const src = ctx.createBufferSource();
@@ -247,7 +311,55 @@ function trackNode(stopFn: () => void, cleanupAfterMs: number) {
   }, cleanupAfterMs);
 }
 
-// Plays real studio acoustic sample if loaded, otherwise seamless warm synth fallback!
+// Authentic West African Djembe hand-drum voice (Bass / Tone / Slap)
+export function playDjembeHit(stroke: 'bass' | 'tone' | 'slap', delaySec = 0) {
+  if (!ctx || !masterGain || !noiseBuffer) return;
+  const now = ctx.currentTime + Math.max(0.008, delaySec);
+
+  const osc = ctx.createOscillator();
+  const env = ctx.createGain();
+  osc.type = 'triangle';
+
+  if (stroke === 'bass') {
+    osc.frequency.setValueAtTime(118, now);
+    osc.frequency.exponentialRampToValueAtTime(68, now + 0.14);
+    env.gain.setValueAtTime(0.68, now);
+    env.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+  } else if (stroke === 'tone') {
+    osc.frequency.setValueAtTime(255, now);
+    osc.frequency.exponentialRampToValueAtTime(188, now + 0.08);
+    env.gain.setValueAtTime(0.46, now);
+    env.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+  } else {
+    // Crisp high-pitched skin slap
+    osc.frequency.setValueAtTime(420, now);
+    osc.frequency.exponentialRampToValueAtTime(280, now + 0.05);
+    env.gain.setValueAtTime(0.32, now);
+    env.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+
+    const src = ctx.createBufferSource();
+    src.buffer = noiseBuffer;
+    const f = ctx.createBiquadFilter();
+    f.type = 'bandpass';
+    f.frequency.setValueAtTime(2400, now);
+    f.Q.value = 1.6;
+    const ng = ctx.createGain();
+    ng.gain.setValueAtTime(0.38, now);
+    ng.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+    src.connect(f);
+    f.connect(ng);
+    ng.connect(masterGain);
+    src.start(now);
+    src.stop(now + 0.12);
+  }
+
+  osc.connect(env);
+  env.connect(masterGain);
+  osc.start(now);
+  osc.stop(now + 0.4);
+}
+
+// Plays real studio acoustic sample if loaded, triggers lazy load if not yet loaded, with seamless fallback!
 export function playToneVoice(
   notes: string | string[],
   timbre: TimbreType = 'piano',
@@ -256,27 +368,56 @@ export function playToneVoice(
   velocity = 0.8
 ) {
   if (!ctx || !masterGain || !reverbSend) return;
+  const key = normalizeTimbreKey(timbre);
+
+  // Special percussion voices mapped through playToneVoice for unified relay/jukebox calls
+  if (key === 'djembe') {
+    const first = Array.isArray(notes) ? notes[0] : notes;
+    const freq = noteToFreq(first);
+    playDjembeHit(freq < 280 ? 'bass' : freq < 400 ? 'tone' : 'slap', delaySec);
+    return;
+  }
+  if (key === 'rock_drums') {
+    const first = Array.isArray(notes) ? notes[0] : notes;
+    const freq = noteToFreq(first);
+    if (freq < 270) {
+      playDrum('kick', delaySec);
+      playDrum('hihat', delaySec);
+    } else if (freq < 380) {
+      playDrum('snare', delaySec);
+      playDrum('hihat', delaySec);
+    } else {
+      playDrum('clap', delaySec);
+      playDrum('hihat', delaySec);
+    }
+    return;
+  }
+
   const list = Array.isArray(notes) ? notes : [notes];
   const now = ctx.currentTime + Math.max(0.01, delaySec);
 
-  // Use REAL sampled acoustic instrument for classical / acoustic timbres when ready!
-  if (timbre !== 'rhodes' && samplerReady.get(timbre)) {
-    const sampler = realSamplers.get(timbre);
-    if (sampler) {
-      const midiVel = Math.max(35, Math.min(124, Math.round(velocity * 112)));
-      list.forEach((n) => {
-        try {
-          sampler.start({
-            note: n,
-            time: now,
-            duration: Math.max(0.18, durationSec),
-            velocity: midiVel,
-          });
-        } catch {
-          // ignore single-note errors
-        }
-      });
-      return;
+  if (key !== 'rhodes') {
+    if (samplerReady.get(key)) {
+      const sampler = realSamplers.get(key);
+      if (sampler) {
+        const midiVel = Math.max(35, Math.min(124, Math.round(velocity * 114)));
+        list.forEach((n) => {
+          try {
+            sampler.start({
+              note: n,
+              time: now,
+              duration: Math.max(0.18, durationSec),
+              velocity: midiVel,
+            });
+          } catch {
+            // ignore
+          }
+        });
+        return;
+      }
+    } else {
+      // Kick off on-demand background load for this instrument
+      void ensureInstrumentLoaded(timbre);
     }
   }
 
@@ -291,12 +432,12 @@ export function playToneVoice(
     filter.type = 'lowpass';
 
     const oscs: OscillatorNode[] = [];
-    let peak = 0.3 * velocity * perVoiceScale;
+    let peak = 0.28 * velocity * perVoiceScale;
     let attack = 0.015;
     let release = 0.5;
-    let sendWet = 0.25;
+    let sendWet = 0.24;
 
-    if (timbre === 'rhodes') {
+    if (key === 'rhodes') {
       const carrier = ctx.createOscillator();
       const mod = ctx.createOscillator();
       const modGain = ctx.createGain();
@@ -315,40 +456,13 @@ export function playToneVoice(
       attack = 0.016;
       release = 0.85;
       sendWet = 0.34;
-    } else if (timbre === 'violin' || timbre === 'strings') {
-      [-6, 0, 6].forEach((cents) => {
-        if (!ctx) return;
-        const o = ctx.createOscillator();
-        o.type = 'sawtooth';
-        o.frequency.setValueAtTime(freq, now);
-        o.detune.setValueAtTime(cents, now);
-        o.connect(filter);
-        oscs.push(o);
-      });
-      filter.frequency.setValueAtTime(1600, now);
-      peak = 0.16 * velocity * perVoiceScale;
-      attack = 0.12;
-      release = 0.6;
-      sendWet = 0.38;
-    } else if (timbre === 'brass') {
-      const o1 = ctx.createOscillator();
-      o1.type = 'sawtooth';
-      o1.frequency.setValueAtTime(freq, now);
-      o1.connect(filter);
-      oscs.push(o1);
-      filter.frequency.setValueAtTime(1400, now);
-      peak = 0.22 * velocity * perVoiceScale;
-      attack = 0.03;
-      release = 0.35;
     } else {
       const o1 = ctx.createOscillator();
-      o1.type = 'triangle';
+      o1.type = key === 'distortion_guitar' || key === 'brass' || key === 'trumpet' ? 'sawtooth' : 'triangle';
       o1.frequency.setValueAtTime(freq, now);
       o1.connect(filter);
       oscs.push(o1);
-      filter.frequency.setValueAtTime(Math.min(3600, freq * 5), now);
-      attack = 0.01;
-      release = 0.55;
+      filter.frequency.setValueAtTime(Math.min(3400, freq * 4.5), now);
     }
 
     env.gain.setValueAtTime(0.0001, now);
@@ -387,7 +501,6 @@ export function playBassNote(note: string, delaySec = 0, durationSec = 0.65, vel
   if (!ctx || !masterGain) return;
   const now = ctx.currentTime + Math.max(0.01, delaySec);
 
-  // Use real Steinway piano low bass resonance when ready for classical acoustic warmth!
   if (samplerReady.get('piano')) {
     const piano = realSamplers.get('piano');
     if (piano) {
@@ -438,7 +551,6 @@ export function playDrum(type: 'kick' | 'snare' | 'hihat' | 'clap' | 'timpani', 
   if (!ctx || !masterGain || !noiseBuffer) return;
   const now = ctx.currentTime + Math.max(0.008, delaySec);
 
-  // Real orchestral Timpani sample!
   if (type === 'timpani' && samplerReady.get('timpani')) {
     const timp = realSamplers.get('timpani');
     if (timp) {
@@ -446,7 +558,7 @@ export function playDrum(type: 'kick' | 'snare' | 'hihat' | 'clap' | 'timpani', 
         timp.start({ note: 'C2', time: now, duration: 0.9, velocity: 112 });
         return;
       } catch {
-        // fallback below
+        // fallback
       }
     }
   }
@@ -509,6 +621,17 @@ export function playDrum(type: 'kick' | 'snare' | 'hihat' | 'clap' | 'timpani', 
   env.connect(masterGain);
   src.start(now);
   src.stop(now + 0.22);
+}
+
+// Concert Hall Opening Ritual for Issue #02: Oboe A440 -> Symphonic Strings Tuning!
+export async function playConcertTuning() {
+  const audioCtx = await ensureAudioUnlocked();
+  if (!audioCtx) return;
+  await Promise.allSettled([ensureInstrumentLoaded('oboe'), ensureInstrumentLoaded('strings'), ensureInstrumentLoaded('violin')]);
+  activateSource('concert-tuning', { label: '音乐厅开场仪式 · 双簧管吹响标准音 A440 → 弦乐齐声调音', emotion: 'A440 调音', color: '#8F262E' }, 3100);
+  playToneVoice('A4', 'oboe', 0, 1.4, 0.9);
+  playToneVoice(['A3', 'E4', 'A4'], 'strings', 0.85, 1.8, 0.78);
+  playToneVoice('A4', 'violin', 1.15, 1.5, 0.75);
 }
 
 export function registerStopHandler(sourceId: string, cb: StopCallback) {
@@ -576,7 +699,7 @@ export function stopAllAudio() {
     ...audioState.get(),
     isPlaying: false,
     activeSourceId: null,
-    activeLabel: '已静音 · 点击任意图表或贴纸重新发声',
+    activeLabel: '已静音 · 点击任意图表或乐器重新发声',
     activeEmotion: 'PAUSED',
   });
 }
@@ -589,7 +712,7 @@ export function setMasterVolume(val: number) {
   }
 }
 
-// Inline one-shot audio presets
+// Inline one-shot audio presets (Issue 01)
 export type InlinePresetKey =
   | 'major-triad'
   | 'minor-triad'
@@ -732,10 +855,10 @@ export async function playGenreDNA(id: GenreDNAId, label: string, color: string)
     }
     case 'africa': {
       [0, 0.25, 0.5, 0.75, 1.0, 1.25].forEach((t, i) => {
-        if (i % 3 === 0) playDrum('kick', t);
-        if (i % 2 === 1) playDrum('clap', t);
+        if (i % 3 === 0) playDjembeHit('bass', t);
+        else if (i % 2 === 1) playDjembeHit('slap', t);
+        else playDjembeHit('tone', t);
       });
-      [0, 0.37, 0.75, 1.12].forEach((t) => playDrum('hihat', t));
       break;
     }
     case 'blues': {
@@ -750,9 +873,9 @@ export async function playGenreDNA(id: GenreDNAId, label: string, color: string)
       break;
     }
     case 'rock': {
-      playToneVoice(['E3', 'B3', 'E4'], 'brass', 0, 0.35, 0.9);
-      playToneVoice(['G3', 'D4', 'G4'], 'brass', 0.4, 0.35, 0.9);
-      playToneVoice(['A3', 'E4', 'A4'], 'brass', 0.8, 0.65, 0.95);
+      playToneVoice(['E3', 'B3', 'E4'], 'distortion_guitar', 0, 0.35, 0.9);
+      playToneVoice(['G3', 'D4', 'G4'], 'distortion_guitar', 0.4, 0.35, 0.9);
+      playToneVoice(['A3', 'E4', 'A4'], 'distortion_guitar', 0.8, 0.65, 0.95);
       playDrum('kick', 0); playDrum('snare', 0.4); playDrum('kick', 0.8); playDrum('clap', 0.8);
       break;
     }

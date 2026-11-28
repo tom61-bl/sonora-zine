@@ -2,19 +2,52 @@
 import '../styles/global.css';
 import FloatingAudioHUD from '../components/FloatingAudioHUD';
 
+interface NavLink {
+  href: string;
+  label: string;
+  hoverBg: string;
+}
+
 interface Props {
   title?: string;
   description?: string;
+  activeIssue?: '01' | '02';
+  bodyBg?: string;
+  navItems?: NavLink[];
 }
 
 const {
   title = 'SONORA 《声色志》· ISSUE 01 · 用颜色和图表听懂音乐',
-  description = '告别枯燥长文！用撞色、动态图表、迷你鼓机与和弦声波，3分钟拆穿音乐操控情绪的秘密。',
+  description = '告别枯燥长文！用撞色、动态图表、鼓机与真实乐器采样，3分钟听懂音乐的底层密码。',
+  activeIssue = '01',
+  bodyBg = 'bg-[#F5D82B] text-[#171717]',
+  navItems,
 } = Astro.props;
 
 const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
+
+const defaultNav01: NavLink[] = [
+  { href: '#ch1-joy', label: '和弦', hoverBg: 'hover:bg-[#EB4946] hover:text-white' },
+  { href: '#ch2-groove', label: '节奏', hoverBg: 'hover:bg-[#528725] hover:text-white' },
+  { href: '#ch3-epic', label: '山脉', hoverBg: 'hover:bg-[#CE4021] hover:text-white' },
+  { href: '#ch4-dream', label: '音阶', hoverBg: 'hover:bg-[#1D4ED8] hover:text-white' },
+  { href: '#ch5-dna', label: '基因树', hoverBg: 'hover:bg-[#171717] hover:text-[#F5D82B]' },
+];
+
+const defaultNav02: NavLink[] = [
+  { href: '#fam-strings', label: '弦乐', hoverBg: 'hover:bg-[#8F262E] hover:text-white' },
+  { href: '#fam-woodwinds', label: '木管', hoverBg: 'hover:bg-[#275851] hover:text-white' },
+  { href: '#fam-brass', label: '铜管', hoverBg: 'hover:bg-[#945C22] hover:text-white' },
+  { href: '#fam-keys', label: '键盘', hoverBg: 'hover:bg-[#1B3252] hover:text-white' },
+  { href: '#fam-percussion', label: '打击', hoverBg: 'hover:bg-[#46223C] hover:text-white' },
+  { href: '#fam-rock', label: '摇滚', hoverBg: 'hover:bg-[#632524] hover:text-white' },
+  { href: '#jukebox', label: '点唱机', hoverBg: 'hover:bg-[#C28F2C] hover:text-[#171717]' },
+  { href: '#chemistry', label: '炼金台', hoverBg: 'hover:bg-[#171717] hover:text-[#F3EDE0]' },
+];
+
+const links = navItems ?? (activeIssue === '02' ? defaultNav02 : defaultNav01);
 ---
 
 <!doctype html>
@@ -32,26 +65,39 @@ const base = import.meta.env.BASE_URL.endsWith('/')
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#F5D82B] text-[#171717] selection:bg-[#171717] selection:text-[#F5D82B] pb-24">
+  <body class={`${bodyBg} selection:bg-[#171717] selection:text-[#F5D82B] pb-24`}>
     <div class="grain-overlay" aria-hidden="true"></div>
 
-    <!-- Minimal Playful Floating Top Strip (Mobile + Desktop Responsive!) -->
-    <header class="fixed top-2.5 sm:top-3 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1rem)] sm:w-[calc(100%-1.5rem)] max-w-5xl pointer-events-none">
+    <!-- Minimal Playful Floating Top Strip with Multi-Issue Switcher -->
+    <header class="fixed top-2.5 sm:top-3 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1rem)] sm:w-[calc(100%-1.5rem)] max-w-6xl pointer-events-none">
       <div class="flex items-center justify-between gap-2">
-        <a
-          href="#cover"
-          class="pointer-events-auto shrink-0 inline-flex items-center gap-1.5 bg-[#171717] text-[#F5D82B] px-3 py-1.5 rounded-full font-display font-extrabold text-[11px] sm:text-xs tracking-wider shadow-md hover:scale-105 transition-transform"
-        >
-          <span>✦ SONORA</span>
-          <span class="font-mono-tech text-[10px] text-white/75">01</span>
-        </a>
+        {/* Multi-Issue Switcher Pill */}
+        <div class="pointer-events-auto shrink-0 inline-flex items-center bg-[#171717]/95 backdrop-blur-md text-white p-1 rounded-full shadow-lg gap-0.5">
+          <a
+            href={base}
+            class={`px-2.5 sm:px-3 py-1 rounded-full font-display font-extrabold text-[11px] sm:text-xs transition-colors ${
+              activeIssue === '01' ? 'bg-[#F5D82B] text-[#171717]' : 'text-white/75 hover:text-white'
+            }`}
+          >
+            ✦ 01 情绪
+          </a>
+          <a
+            href={`${base}issue-02/`}
+            class={`px-2.5 sm:px-3 py-1 rounded-full font-display font-extrabold text-[11px] sm:text-xs transition-colors ${
+              activeIssue === '02' ? 'bg-[#F3EDE0] text-[#1A2E4C]' : 'text-white/75 hover:text-white'
+            }`}
+          >
+            02 乐器
+          </a>
+        </div>
 
-        <nav class="pointer-events-auto flex items-center gap-0.5 sm:gap-1 bg-white/88 backdrop-blur-md px-1.5 sm:px-2 py-1 rounded-full shadow-md text-[11px] sm:text-xs font-bold overflow-x-auto no-scrollbar max-w-[70vw] sm:max-w-none">
-          <a href="#ch1-joy" class="shrink-0 px-2 sm:px-2.5 py-1 rounded-full hover:bg-[#EB4946] hover:text-white transition-colors">和弦</a>
-          <a href="#ch2-groove" class="shrink-0 px-2 sm:px-2.5 py-1 rounded-full hover:bg-[#528725] hover:text-white transition-colors">节奏</a>
-          <a href="#ch3-epic" class="shrink-0 px-2 sm:px-2.5 py-1 rounded-full hover:bg-[#CE4021] hover:text-white transition-colors">山脉</a>
-          <a href="#ch4-dream" class="shrink-0 px-2 sm:px-2.5 py-1 rounded-full hover:bg-[#1D4ED8] hover:text-white transition-colors">音阶</a>
-          <a href="#ch5-dna" class="shrink-0 px-2 sm:px-2.5 py-1 rounded-full hover:bg-[#171717] hover:text-[#F5D82B] transition-colors">基因树</a>
+        {/* Chapter Quick Nav */}
+        <nav class="pointer-events-auto flex items-center gap-0.5 sm:gap-1 bg-white/88 backdrop-blur-md text-[#171717] px-1.5 sm:px-2 py-1 rounded-full shadow-md text-[11px] sm:text-xs font-bold overflow-x-auto no-scrollbar max-w-[60vw] sm:max-w-none">
+          {links.map((item) => (
+            <a href={item.href} class={`shrink-0 px-2 sm:px-2.5 py-1 rounded-full transition-colors ${item.hoverBg}`}>
+              {item.label}
+            </a>
+          ))}
         </nav>
       </div>
     </header>

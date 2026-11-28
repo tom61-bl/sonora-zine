@@ -25,7 +25,10 @@ const server = http.createServer((req, res) => {
     urlPath = urlPath.slice(basePrefix.length) || '/';
   }
   let filePath = path.join(distDir, urlPath === '/' ? 'index.html' : urlPath);
-  if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+  if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+    filePath = path.join(filePath, 'index.html');
+  }
+  if (!fs.existsSync(filePath)) {
     filePath = path.join(distDir, 'index.html');
   }
   if (!fs.existsSync(filePath)) {

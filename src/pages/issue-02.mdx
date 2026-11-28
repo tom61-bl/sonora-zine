@@ -1,0 +1,169 @@
+---
+layout: ../layouts/MagazineLayout.astro
+title: 'SONORA 《声色志》· ISSUE 02：乐器的灵魂'
+description: '六大并列乐器家族、29件真实原声采样、跨界流行爵士点唱机与乐器化学反应炼金台'
+activeIssue: '02'
+bodyBg: 'bg-[#15243C] text-[#F3EDE0]'
+---
+
+import Issue02CoverButton from '../components/issue02/Issue02CoverButton';
+import FamilyRelayStage from '../components/issue02/FamilyRelayStage';
+import MelodyTimbrePlayer from '../components/issue02/MelodyTimbrePlayer';
+import ChemistryLab from '../components/issue02/ChemistryLab';
+import InstrumentQuizAndScrapbook from '../components/issue02/InstrumentQuizAndScrapbook';
+
+{/* ==================== COVER: MIDNIGHT PRUSSIAN BLUE × WARM IVORY COLLAGE ==================== */}
+<section
+  id="cover"
+  class="relative overflow-hidden pt-24 pb-20 sm:pt-28 sm:pb-28 px-4 sm:px-8 text-[#F3EDE0]"
+  style="background: radial-gradient(ellipse at 18% 22%, rgba(143, 38, 46, 0.42) 0%, transparent 52%), radial-gradient(ellipse at 85% 24%, rgba(39, 88, 81, 0.45) 0%, transparent 52%), radial-gradient(ellipse at 65% 84%, rgba(148, 92, 34, 0.35) 0%, transparent 52%), linear-gradient(155deg, #132036 0%, #0D121D 100%);"
+>
+  {/* Delicate floating collage annotations */}
+  <span class="hidden md:block absolute top-24 right-14 font-hand text-2xl text-[#F5D82B]/70 rotate-6 select-none">
+    Wood · Brass · Air · Electricity
+  </span>
+
+  <div class="max-w-5xl mx-auto relative z-10">
+    {/* Giant Bleeding Typography + Hand-Drawn Violin F-Hole Gold SVG Ornament */}
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[9rem] leading-[0.86] tracking-tighter text-[#F3EDE0]/14 select-none">
+        TIMBRE
+      </div>
+      <div class="font-editorial font-black text-5xl sm:text-7xl lg:text-8xl leading-[1.08] -mt-4 sm:-mt-8 relative z-10">
+        乐器的灵魂<span class="text-[#C28F2C]">·</span>02
+      </div>
+
+      {/* Delicate Classical Gold F-Hole Collage Illustration */}
+      <svg
+        viewBox="0 0 120 160"
+        class="hidden sm:block w-24 h-32 absolute -top-2 right-8 text-[#C28F2C]/80 rotate-12 pointer-events-none"
+        aria-hidden="true"
+      >
+        <path
+          d="M 78 24 C 52 20, 48 64, 58 84 C 66 102, 62 138, 38 136"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4"
+          stroke-linecap="round"
+        />
+        <circle cx="80" cy="28" r="8" fill="currentColor" />
+        <circle cx="36" cy="132" r="8" fill="currentColor" />
+        <line x1="44" y1="80" x2="72" y2="80" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+      </svg>
+    </div>
+
+    <div class="max-w-2xl space-y-6">
+      <p class="text-lg sm:text-2xl font-bold text-[#F3EDE0] leading-snug">
+        同样一个中央 C，木头、金属、空气与电流会讲出 29 种截然不同的人生。
+      </p>
+      <p class="text-sm sm:text-base text-[#F3EDE0]/78 leading-relaxed">
+        本期按<strong>深沉矿物色系</strong>集齐六大家族（弦乐、木管、铜管、键盘、打击乐含非洲鼓、摇滚电声）——同族邻近色，一键逐一轮奏，还有爵士/流行点唱机与跨界炼金台。
+      </p>
+
+      <Issue02CoverButton client:load />
+
+      {/* Six-Family Mineral Color Swatch Strip */}
+      <div class="flex flex-wrap gap-2 pt-4">
+        {[
+          { href: '#fam-strings', label: '01 弦乐 · 酒红', bg: '#8F262E' },
+          { href: '#fam-woodwinds', label: '02 木管 · 松青', bg: '#275851' },
+          { href: '#fam-brass', label: '03 铜管 · 鎏金', bg: '#945C22' },
+          { href: '#fam-keys', label: '04 键盘 · 靛蓝', bg: '#1B3252' },
+          { href: '#fam-percussion', label: '05 打击 · 岩紫', bg: '#46223C' },
+          { href: '#fam-rock', label: '06 摇滚 · 铁锈', bg: '#632524' },
+        ].map((chip) => (
+          <a
+            href={chip.href}
+            class="tactile-btn px-3.5 py-1.5 rounded-full text-xs font-bold text-white shadow-md"
+            style={`background-color: ${chip.bg};`}
+          >
+            {chip.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== SIX PARALLEL INSTRUMENT FAMILIES ==================== */}
+<FamilyRelayStage client:load familyId="strings" />
+<FamilyRelayStage client:load familyId="woodwinds" />
+<FamilyRelayStage client:load familyId="brass" />
+<FamilyRelayStage client:load familyId="keys" />
+<FamilyRelayStage client:load familyId="percussion" />
+<FamilyRelayStage client:load familyId="rock" />
+
+{/* ==================== INTERACTIVE TOOL: MELODY × INSTRUMENT JUKEBOX ==================== */}
+<section
+  id="jukebox"
+  class="py-16 sm:py-24 px-4 sm:px-8"
+  style="background: linear-gradient(160deg, #F3EDE0 0%, #E7DFCE 100%);"
+>
+  <div class="max-w-5xl mx-auto">
+    <div class="flex flex-wrap items-end justify-between gap-3 mb-7 text-[#171717]">
+      <div>
+        <span class="font-mono-tech text-xs font-extrabold tracking-widest uppercase text-[#8F262E]">
+          PLAYGROUND · 自由点唱实验台
+        </span>
+        <h2 class="font-editorial text-4xl sm:text-5xl font-black mt-1">
+          换一件乐器，听见完全不同的性格
+        </h2>
+      </div>
+      <span class="font-hand text-3xl text-[#275851] -rotate-2">Jazz · Pop · Classical!</span>
+    </div>
+
+    <MelodyTimbrePlayer client:load />
+  </div>
+</section>
+
+{/* ==================== CHAPTER 07: CROSS-FAMILY CHEMISTRY ALCHEMY LAB ==================== */}
+<section
+  id="chemistry"
+  class="py-16 sm:py-24 px-4 sm:px-8 text-[#F3EDE0]"
+  style="background: radial-gradient(circle at 14% 20%, rgba(143, 38, 46, 0.35) 0%, transparent 46%), radial-gradient(circle at 86% 80%, rgba(148, 92, 34, 0.35) 0%, transparent 48%), #120E14;"
+>
+  <div class="max-w-5xl mx-auto">
+    <div class="flex flex-wrap items-end justify-between gap-3 mb-7">
+      <div>
+        <span class="font-mono-tech text-xs font-bold tracking-widest uppercase text-[#F5D82B]">
+          CHAPTER 07 · SONIC ALCHEMY
+        </span>
+        <h2 class="font-editorial text-4xl sm:text-6xl font-black mt-1">
+          奇妙的化学反应：当不同乐器相遇
+        </h2>
+        <p class="text-sm sm:text-base text-[#F3EDE0]/80 max-w-2xl mt-2">
+          单件乐器是单色颜料，跨界组合就是声音炼金术——试试让失真电吉他撞上交响弦乐，或者让小号遇上非洲鼓与电贝斯！
+        </p>
+      </div>
+    </div>
+
+    <ChemistryLab client:load />
+  </div>
+</section>
+
+{/* ==================== FINALE: BLIND QUIZ + POLAROID SCRAPBOOK ==================== */}
+<section
+  id="finale"
+  class="py-16 sm:py-24 px-4 sm:px-8"
+  style="background: linear-gradient(180deg, #1E131D 0%, #120B12 100%);"
+>
+  <div class="max-w-5xl mx-auto">
+    <InstrumentQuizAndScrapbook client:load />
+
+    <footer class="mt-20 pt-8 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 text-xs font-mono-tech text-[#F3EDE0]/70">
+      <div class="flex items-center gap-2">
+        <span class="text-lg text-[#C28F2C]">✦</span>
+        <strong class="text-[#F3EDE0]">SONORA 《声色志》· ISSUE 02</strong>
+        <span>· 29 Real Sampled Instruments</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/sonora-zine/" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-[#F3EDE0] font-bold transition-colors">
+          ← 回到 ISSUE 01 情绪
+        </a>
+        <a href="#cover" class="px-4 py-2 rounded-full bg-[#F3EDE0] text-[#171717] font-bold hover:scale-105 transition-transform">
+          回到封面 ↑
+        </a>
+      </div>
+    </footer>
+  </div>
+</section>
