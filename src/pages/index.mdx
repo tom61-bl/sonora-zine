@@ -1,0 +1,259 @@
+---
+layout: ../layouts/MagazineLayout.astro
+title: 'SONORA 《声色志》· ISSUE 01 · 别看字，直接听！'
+description: '用撞色、交互图表、鼓机与和弦声波，3 分钟拆穿音乐操控大脑情绪的秘密'
+---
+
+import SoundStartBanner from '../components/SoundStartBanner';
+import InlineAudioChip from '../components/InlineAudioChip';
+import EmotionChordLab from '../components/EmotionChordLab';
+import RhythmBeatGrid from '../components/RhythmBeatGrid';
+import SonataTimeline from '../components/SonataTimeline';
+import MoodKeyboard from '../components/MoodKeyboard';
+import ABComparePlayer from '../components/ABComparePlayer';
+import MusicDNAChart from '../components/MusicDNAChart';
+import ScrapbookGallery from '../components/ScrapbookGallery';
+
+{/* ==================== HERO: CANARY YELLOW POP-ZINE COLLAGE (Tyler Ref!) ==================== */}
+<section id="cover" class="bg-[#F5D82B] relative overflow-hidden pt-20 pb-20 sm:pt-24 sm:pb-28 px-4 sm:px-8">
+  {/* Scattered floating micro-words like Tyler's "PROVOCATION" */}
+  <span class="hidden md:block absolute top-24 left-10 font-mono-tech text-[11px] font-bold tracking-widest text-[#EB4946] -rotate-6 select-none">PLAY LOUD!</span>
+  <span class="hidden md:block absolute bottom-16 right-16 font-mono-tech text-[11px] font-bold tracking-widest text-[#171717]/60 rotate-3 select-none">SOUND = EMOTION</span>
+
+  <div class="max-w-6xl mx-auto relative">
+    {/* Giant Bleeding Pop Title with Overlapping Die-Cut Stickers */}
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[9.5rem] leading-[0.86] tracking-tighter text-[#EB4946] select-none">
+        SONORA
+      </div>
+      <div class="font-editorial font-black text-5xl sm:text-7xl lg:text-8xl leading-none text-[#171717] -mt-3 sm:-mt-6 ml-2 sm:ml-6 relative z-10">
+        声色志<span class="text-[#EB4946]">·</span>01
+      </div>
+
+      {/* Die-cut Cartoon Flower Sticker (Top Right overlapping giant title!) */}
+      <svg
+        viewBox="0 0 120 120"
+        class="sticker animate-float w-24 h-24 sm:w-32 sm:h-32 absolute -top-6 right-2 sm:right-12 z-20"
+        aria-hidden="true"
+      >
+        <g stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round">
+          <circle cx="60" cy="28" r="20" fill="#FF8BB3" />
+          <circle cx="90" cy="48" r="20" fill="#FF8BB3" />
+          <circle cx="78" cy="84" r="20" fill="#FF8BB3" />
+          <circle cx="42" cy="84" r="20" fill="#FF8BB3" />
+          <circle cx="30" cy="48" r="20" fill="#FF8BB3" />
+        </g>
+        <g stroke="#171717" stroke-width="3">
+          <circle cx="60" cy="28" r="19" fill="#FF8BB3" />
+          <circle cx="90" cy="48" r="19" fill="#FF8BB3" />
+          <circle cx="78" cy="84" r="19" fill="#FF8BB3" />
+          <circle cx="42" cy="84" r="19" fill="#FF8BB3" />
+          <circle cx="30" cy="48" r="19" fill="#FF8BB3" />
+          <circle cx="60" cy="58" r="22" fill="#F5D82B" />
+        </g>
+        <circle cx="52" cy="54" r="3.2" fill="#171717" />
+        <circle cx="68" cy="54" r="3.2" fill="#171717" />
+        <path d="M51 64 Q60 72 69 64" fill="none" stroke="#171717" stroke-width="3" stroke-linecap="round" />
+      </svg>
+
+      {/* Die-cut Groovy Vinyl Note Sticker (Bottom Right) */}
+      <svg
+        viewBox="0 0 130 130"
+        class="sticker hidden lg:block w-36 h-36 absolute -bottom-24 right-24 z-20 rotate-12"
+        aria-hidden="true"
+      >
+        <circle cx="65" cy="65" r="56" fill="#FFFFFF" />
+        <circle cx="65" cy="65" r="49" fill="#171717" />
+        <circle cx="65" cy="65" r="38" fill="none" stroke="#3F3F46" stroke-width="1.5" />
+        <circle cx="65" cy="65" r="28" fill="none" stroke="#3F3F46" stroke-width="1.5" />
+        <circle cx="65" cy="65" r="20" fill="#528725" stroke="#F5D82B" stroke-width="3" />
+        <circle cx="65" cy="65" r="5" fill="#F5D82B" />
+        <text x="65" y="103" text-anchor="middle" fill="#F5D82B" font-size="11" font-weight="800" font-family="JetBrains Mono">33 RPM</text>
+      </svg>
+    </div>
+
+    {/* Punchy Staggered Copy — Short, Fun, Zero Essay Wall! */}
+    <div class="max-w-xl ml-0 sm:ml-8 relative z-10">
+      <p class="text-xl sm:text-2xl font-black leading-snug text-[#171717] mb-3">
+        别看字，直接听。
+      </p>
+      <p class="text-base sm:text-lg font-medium text-[#171717]/85 leading-relaxed mb-8">
+        每一种颜色就是一种音乐情绪——从《蜜雪冰城》到贝多芬、从爵士摇摆到古琴留白，用 <strong>6 张可发声的互动图表</strong>，3 分钟拆穿声音操控大脑的秘密。
+      </p>
+
+      <SoundStartBanner client:load />
+    </div>
+  </div>
+</section>
+
+{/* ==================== CHAPTER 01: WATERMELON RED — HARMONIC WAVEFORM CHART ==================== */}
+<section id="ch1-joy" class="bg-[#EB4946] text-white py-16 sm:py-24 px-4 sm:px-8 relative overflow-hidden">
+  {/* Giant bleeding yellow background typography */}
+  <div class="font-display font-extrabold text-[18vw] sm:text-[10rem] leading-none text-[#F5D82B]/22 absolute -top-4 -right-4 select-none pointer-events-none">
+    CHORDS
+  </div>
+
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+      <div>
+        <span class="inline-block font-mono-tech text-xs font-extrabold px-3 py-1 rounded-full bg-[#F5D82B] text-[#171717] mb-3 -rotate-2">
+          01 · 情绪的物理声波
+        </span>
+        <h2 class="font-editorial text-4xl sm:text-6xl font-black leading-tight text-[#F5D82B]">
+          换一套和弦，就是换一种人生
+        </h2>
+      </div>
+      <span class="font-hand text-3xl text-white rotate-3">Drop 1 semitone = rain!</span>
+    </div>
+
+    {/* Super short punchy micro-copy with inline sound pills */}
+    <p class="text-base sm:text-lg font-medium text-white/95 max-w-3xl leading-relaxed mb-8">点一下直接听差别：为什么 <InlineAudioChip client:load preset="mixue-motif" label="蜜雪冰城 / 1848民谣" emotion="多巴胺" color="#F5D82B" dark={true} /> 的 <InlineAudioChip client:load preset="major-triad" label="大三和弦" emotion="阳光" color="#F5D82B" dark={true} /> 3 秒就让人快乐？而降半个音变成 <InlineAudioChip client:load preset="minor-triad" label="小三和弦" emotion="下雨了" color="#9ED2FF" dark={true} /> 或叠高成 <InlineAudioChip client:load preset="jazz-maj9" label="爵士九和弦" emotion="微醺" color="#F9A8D4" dark={true} />，声波形状与情绪立刻巨变？</p>
+
+    <EmotionChordLab client:load />
+  </div>
+</section>
+
+{/* ==================== CHAPTER 02: AVOCADO GREEN — CIRCULAR RHYTHM CLOCK ==================== */}
+<section id="ch2-groove" class="bg-[#528725] text-[#FAF8F2] py-16 sm:py-24 px-4 sm:px-8 relative overflow-hidden">
+  <div class="font-display font-extrabold text-[18vw] sm:text-[10rem] leading-none text-[#F5D82B]/18 absolute -bottom-6 -left-4 select-none pointer-events-none">
+    GROOVE
+  </div>
+
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+      <div>
+        <span class="inline-block font-mono-tech text-xs font-extrabold px-3 py-1 rounded-full bg-[#D9F99D] text-[#18290C] mb-3 rotate-1">
+          02 · 节奏的几何形状
+        </span>
+        <h2 class="font-editorial text-4xl sm:text-6xl font-black leading-tight text-[#FAF8F2]">
+          把节奏画成圆，一眼看穿<span class="text-[#F5D82B]">抖腿密码</span>
+        </h2>
+      </div>
+    </div>
+
+    <p class="text-base sm:text-lg text-[#FAF8F2]/90 max-w-2xl leading-relaxed mb-8">
+      4/4 拍是工整十字，Funk 是歪斜飞镖，爵士 Swing 是故意晚到 34% 的偏心圆，5/4 拍直接分裂成五芒星——点一下看圆盘怎么转！
+    </p>
+
+    <RhythmBeatGrid client:load />
+  </div>
+</section>
+
+{/* ==================== CHAPTER 03: TERRACOTTA -> COCOA — SONATA TENSION MOUNTAIN ==================== */}
+<section id="ch3-epic" class="bg-gradient-to-b from-[#CE4021] to-[#341D12] text-[#FDF6EC] py-16 sm:py-24 px-4 sm:px-8 relative overflow-hidden">
+  <div class="font-display font-extrabold text-[18vw] sm:text-[10rem] leading-none text-white/10 absolute top-4 right-4 select-none pointer-events-none">
+    FATE
+  </div>
+
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+      <div>
+        <span class="inline-block font-mono-tech text-xs font-extrabold px-3 py-1 rounded-full bg-[#F5D82B] text-[#171717] mb-3 -rotate-1">
+          03 · 交响乐张力地形图
+        </span>
+        <h2 class="font-editorial text-4xl sm:text-6xl font-black leading-tight">
+          贝多芬只用 4 个音，盖出一座过山车
+        </h2>
+      </div>
+    </div>
+
+    <p class="text-base sm:text-lg text-[#FDF6EC]/90 max-w-3xl leading-relaxed mb-8">古典交响曲一点都不玄：先甩出 <InlineAudioChip client:load preset="beethoven-fate" label="命运四音敲门" emotion="史诗" color="#F5D82B" dark={true} />，再用 <InlineAudioChip client:load preset="tritone-tension" label="不协和拉扯→解决" emotion="张力" color="#FF8A65" dark={true} /> 和 <InlineAudioChip client:load preset="modulation-lift" label="升半音爆发" emotion="起鸡皮疙瘩" color="#F9A8D4" dark={true} /> 操控你的肾上腺素。点山峰听 4 组乐器如何轮流接管舞台！</p>
+
+    <SonataTimeline client:load />
+  </div>
+</section>
+
+{/* ==================== CHAPTER 04: WATERCOLOR SKETCHBOOK — SCALE WHEEL & A/B RADAR (Ref #2!) ==================== */}
+<section id="ch4-dream" class="watercolor-canvas text-[#171717] py-16 sm:py-24 px-4 sm:px-8 relative overflow-hidden">
+  <div class="max-w-5xl mx-auto space-y-20 relative z-10">
+    {/* ① Scale Pitch Wheel + Keyboard */}
+    <div>
+      <div class="flex flex-wrap items-center gap-4 mb-5">
+        <span class="font-hand text-5xl text-[#D93829] leading-none">①</span>
+        <div>
+          <h2 class="font-editorial text-3xl sm:text-5xl font-black">
+            12 音调色盘：<span class="italic font-normal text-[#1D4ED8]">东西方风味一秒切换</span>
+          </h2>
+          <p class="text-sm sm:text-base text-[#383633] mt-1">为什么闭眼就能分出 <InlineAudioChip client:load preset="pentatonic-run" label="东方五声" emotion="山水" color="#A8E6A3" /> 和 <InlineAudioChip client:load preset="blues-lick" label="布鲁斯蓝调" emotion="蓝调" color="#93C5FD" />？看左侧色轮点亮了哪几颗音，右边直接伸手弹！</p>
+        </div>
+      </div>
+
+      <MoodKeyboard client:load />
+    </div>
+
+    {/* Hand-drawn curved pencil arrow divider (inspired by Watercolor Ref!) */}
+    <div class="flex justify-center -my-10 pointer-events-none" aria-hidden="true">
+      <svg viewBox="0 0 200 60" class="w-44 h-14 text-[#D93829]/70">
+        <path d="M 30 8 C 85 4, 110 46, 158 44" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4" />
+        <path d="M 149 36 L 161 44 L 148 51" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+
+    {/* ② A/B/C Live Radar Comparator */}
+    <div>
+      <div class="flex flex-wrap items-center gap-4 mb-5">
+        <span class="font-hand text-5xl text-[#1D4ED8] leading-none">②</span>
+        <div>
+          <h2 class="font-editorial text-3xl sm:text-5xl font-black">
+            鉴赏家雷达：<span class="italic font-normal text-[#D93829]">同一旋律的 3 种命运</span>
+          </h2>
+          <p className="text-sm sm:text-base text-[#383633] mt-1">
+            真正的高低不在流派，而在编曲与诠释。边播放边点 A / B / C，看左侧雷达图如何实时变形！
+          </p>
+        </div>
+      </div>
+
+      <ABComparePlayer client:load />
+    </div>
+
+    {/* ③ Music DNA Branching Chart */}
+    <div id="ch5-dna">
+      <div class="flex flex-wrap items-center gap-4 mb-5">
+        <span class="font-hand text-5xl text-[#2E7D32] leading-none">③</span>
+        <div>
+          <h2 class="font-editorial text-3xl sm:text-5xl font-black">
+            全音乐基因树：<span class="italic font-normal text-[#2E7D32]">原来它们都是亲戚</span>
+          </h2>
+          <p class="text-sm sm:text-base text-[#383633] mt-1">
+            古典、爵士、摇滚、流行、日系配乐与古琴并不是孤岛——点击树上任意节点，直接听它们的血脉联系！
+          </p>
+        </div>
+      </div>
+
+      <MusicDNAChart client:load />
+    </div>
+  </div>
+</section>
+
+{/* ==================== CHAPTER 05: SCRAPBOOK POLAROIDS ==================== */}
+<section id="ch5-scrapbook" class="scrapbook-canvas py-16 sm:py-24 px-4 sm:px-8">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="inline-block font-mono-tech text-xs font-extrabold px-3 py-1 rounded-full bg-[#171717] text-[#F5D82B] mb-3 -rotate-2">
+          BONUS · 带着新耳朵听真世界
+        </span>
+        <h2 class="font-editorial text-4xl sm:text-5xl font-black text-[#171717]">
+          创刊号宝丽来实听手账
+        </h2>
+      </div>
+      <span class="font-hand text-3xl text-[#EB4946] rotate-2">Issue 01 complete ★</span>
+    </div>
+
+    <ScrapbookGallery client:load />
+
+    <footer class="mt-20 pt-8 border-t border-[#171717]/15 flex flex-wrap items-center justify-between gap-4 text-xs font-mono-tech text-[#524F49]">
+      <div class="flex items-center gap-2">
+        <span class="text-lg text-[#EB4946]">✦</span>
+        <strong class="text-[#171717]">SONORA 《声色志》</strong>
+        <span>· Pure Web Audio + Astro + MDX</span>
+      </div>
+      <a
+        href="#cover"
+        class="px-4 py-2 rounded-full bg-[#171717] text-[#F5D82B] font-bold hover:scale-105 transition-transform"
+      >
+        回到封面 ↑
+      </a>
+    </footer>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+{
+  "name": "sonora-zine",
+  "type": "module",
+  "version": "0.1.0",
+  "description": "SONORA ZINE 《声色志》— Youthful Colorful Interactive HTML Music Magazine",
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "build": "astro build",
+    "preview": "astro preview --port 4321",
+    "serve": "node serve.mjs"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^4.2.5",
+    "@astrojs/react": "^4.2.4",
+    "@nanostores/react": "^1.0.0",
+    "@tailwindcss/vite": "^4.1.4",
+    "astro": "^5.7.10",
+    "lucide-react": "^0.503.0",
+    "nanostores": "^1.0.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwindcss": "^4.1.4",
+    "tone": "^15.1.22"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "typescript": "^5.8.3"
+  }
+}

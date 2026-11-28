@@ -1,0 +1,65 @@
+---
+import '../styles/global.css';
+import FloatingAudioHUD from '../components/FloatingAudioHUD';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'SONORA 《声色志》· ISSUE 01 · 用颜色和图表听懂音乐',
+  description = '告别枯燥长文！用撞色、动态图表、迷你鼓机与和弦声波，3分钟拆穿音乐操控情绪的秘密。',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@700;900&family=Plus+Jakarta+Sans:wght@500;700;800&family=Syne:wght@800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#F5D82B] text-[#171717] selection:bg-[#171717] selection:text-[#F5D82B] pb-24">
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <!-- Minimal Playful Floating Top Strip (Zero Swiss Grid!) -->
+    <header class="fixed top-3 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1.5rem)] max-w-5xl pointer-events-none">
+      <div class="flex items-center justify-between gap-2">
+        <a
+          href="#cover"
+          class="pointer-events-auto inline-flex items-center gap-1.5 bg-[#171717] text-[#F5D82B] px-3.5 py-1.5 rounded-full font-display font-extrabold text-xs tracking-wider shadow-md hover:scale-105 transition-transform"
+        >
+          <span>✦ SONORA</span>
+          <span class="font-mono-tech text-[10px] text-white/75">01</span>
+        </a>
+
+        <nav class="pointer-events-auto hidden sm:flex items-center gap-1 bg-white/85 backdrop-blur-md px-2 py-1 rounded-full shadow-md text-xs font-bold">
+          <a href="#ch1-joy" class="px-2.5 py-1 rounded-full hover:bg-[#EB4946] hover:text-white transition-colors">声波和弦</a>
+          <a href="#ch2-groove" class="px-2.5 py-1 rounded-full hover:bg-[#528725] hover:text-white transition-colors">节奏时钟</a>
+          <a href="#ch3-epic" class="px-2.5 py-1 rounded-full hover:bg-[#CE4021] hover:text-white transition-colors">张力山脉</a>
+          <a href="#ch4-dream" class="px-2.5 py-1 rounded-full hover:bg-[#1D4ED8] hover:text-white transition-colors">音阶×雷达</a>
+          <a href="#ch5-dna" class="px-2.5 py-1 rounded-full hover:bg-[#171717] hover:text-[#F5D82B] transition-colors">基因树</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <FloatingAudioHUD client:load />
+  </body>
+</html>

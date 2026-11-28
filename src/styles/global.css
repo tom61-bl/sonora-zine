@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --pop-yellow: #F5D82B;
+    --pop-red: #EB4946;
+    --pop-green: #528725;
+    --pop-lime: #D9F99D;
+    --pop-terra: #CE4021;
+    --pop-cocoa: #341D12;
+    --ink: #171717;
+    --paper: #F7F4EE;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--pop-yellow);
+    color: var(--ink);
+    font-family: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display {
+  font-family: "Syne", "Noto Sans SC", sans-serif;
+}
+
+.font-editorial {
+  font-family: "Instrument Serif", "Noto Serif SC", Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.font-hand {
+  font-family: "Caveat", "Long Cang", "KaiTi", cursive;
+}
+
+/* Subtle Print Paper Grain */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Die-cut cartoon sticker shadow (Inspired by Tyler ref!) */
+.sticker {
+  filter: drop-shadow(0 0 0 #fff) drop-shadow(3px 4px 0 rgba(23, 23, 23, 0.25));
+  transition: transform 220ms cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+.sticker:hover {
+  transform: scale(1.09) rotate(-4deg);
+}
+
+/* Watercolor Airbrush Paper Canvas (Inspired by Services/Stages ref!) */
+.watercolor-canvas {
+  background-color: #F2F3F6;
+  background-image:
+    radial-gradient(ellipse at 10% 18%, rgba(132, 182, 236, 0.55) 0%, transparent 46%),
+    radial-gradient(ellipse at 86% 14%, rgba(254, 224, 182, 0.56) 0%, transparent 44%),
+    radial-gradient(ellipse at 48% 52%, rgba(246, 174, 170, 0.48) 0%, transparent 48%),
+    radial-gradient(ellipse at 16% 84%, rgba(154, 210, 222, 0.45) 0%, transparent 46%),
+    radial-gradient(ellipse at 84% 86%, rgba(176, 226, 200, 0.45) 0%, transparent 46%);
+}
+
+/* Crumpled collage paper */
+.scrapbook-canvas {
+  background-color: #EFECE3;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(245, 216, 43, 0.22) 0%, transparent 40%),
+    radial-gradient(circle at 82% 76%, rgba(235, 73, 70, 0.16) 0%, transparent 42%);
+}
+
+/* Hollow script accent */
+.text-hollow-dark {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #171717;
+}
+.text-hollow-yellow {
+  color: transparent;
+  -webkit-text-stroke: 2px #F5D82B;
+}
+
+/* Equalizer Bars */
+@keyframes eq-bounce {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+.eq-bar-1 { animation: eq-bounce 0.62s ease-in-out infinite; transform-origin: bottom; }
+.eq-bar-2 { animation: eq-bounce 0.46s ease-in-out 0.14s infinite; transform-origin: bottom; }
+.eq-bar-3 { animation: eq-bounce 0.7s ease-in-out 0.28s infinite; transform-origin: bottom; }
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(-3deg); }
+  50% { transform: translateY(-7px) rotate(2deg); }
+}
+.animate-float {
+  animation: float-slow 4.6s ease-in-out infinite;
+}
+
+.tactile-btn {
+  transition: transform 120ms cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 120ms ease;
+}
+.tactile-btn:active {
+  transform: scale(0.95);
+}
+
+.polaroid-card {
+  background: #FFFFFF;
+  box-shadow: 0 14px 32px -12px rgba(23, 23, 23, 0.24);
+  transition: transform 240ms cubic-bezier(0.2, 1.2, 0.3, 1), box-shadow 240ms ease;
+}
+.polaroid-card:hover {
+  transform: rotate(0deg) translateY(-6px) scale(1.03);
+  box-shadow: 0 24px 40px -12px rgba(23, 23, 23, 0.32);
+}
+
+/* Make inline Astro islands flow smoothly inside text */
+astro-island {
+  display: contents;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float, .eq-bar-1, .eq-bar-2, .eq-bar-3 {
+    animation: none;
+  }
+}
