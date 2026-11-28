@@ -128,6 +128,19 @@ astro-island {
   display: contents;
 }
 
+/* Hide scrollbars cleanly on mobile pill strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float, .eq-bar-1, .eq-bar-2, .eq-bar-3 {
     animation: none;

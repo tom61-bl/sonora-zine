@@ -38,6 +38,14 @@ const EDGES: [GenreDNAId, GenreDNAId][] = [
   ['guqin', 'ambient'],
 ];
 
+// Mobile-friendly vertical lineage branches (Zero horizontal scroll!)
+const MOBILE_BRANCHES: { label: string; chain: (GenreDNAId | GenreDNAId[])[] }[] = [
+  { label: '和声血脉', chain: ['bach', 'pop'] },
+  { label: '律动帝国', chain: ['africa', 'blues', ['jazz', 'rock']] },
+  { label: '光影色彩', chain: ['debussy', 'hisaishi'] },
+  { label: '留白哲学', chain: ['guqin', 'ambient'] },
+];
+
 export default function MusicDNAChart() {
   const [selected, setSelected] = useState<DNANode>(NODES[2]);
 
@@ -46,83 +54,134 @@ export default function MusicDNAChart() {
     playGenreDNA(node.id, node.title, node.color);
   };
 
-  const byId = Object.fromEntries(NODES.map((n) => [n.id, n]));
+  const byId = Object.fromEntries(NODES.map((n) => [n.id, n])) as Record<GenreDNAId, DNANode>;
+
+  const renderMobilePill = (id: GenreDNAId) => {
+    const n = byId[id];
+    const isSel = selected.id === id;
+    return (
+      <button
+        key={id}
+        type="button"
+        onClick={() => handleClick(n)}
+        className="tactile-btn flex-1 px-3 py-2.5 rounded-2xl text-left border-2 transition-all cursor-pointer"
+        style={{
+          backgroundColor: isSel ? n.color : '#FFFFFF',
+          borderColor: n.color,
+          color: isSel ? '#FFFFFF' : '#171717',
+        }}
+      >
+        <div className="font-extrabold text-xs sm:text-sm leading-tight">🔊 {n.title}</div>
+        <div className={`font-mono-tech text-[10px] mt-0.5 ${isSel ? 'text-white/85' : 'text-[#524F49]'}`}>
+          {n.sub}
+        </div>
+      </button>
+    );
+  };
 
   return (
     <div className="space-y-4">
-      <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-4 sm:p-6 shadow-xl overflow-x-auto">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <span className="font-mono-tech text-xs font-bold tracking-widest text-[#171717]/70">
-            MUSIC DNA TREE · 点击任意基因节点，直接听 2 秒流派血脉！
+      <div className="bg-white/82 backdrop-blur-sm rounded-3xl p-4 sm:p-6 shadow-xl">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span className="font-mono-tech text-[11px] sm:text-xs font-bold tracking-widest text-[#171717]/70">
+            MUSIC DNA TREE · 点任意流派直接听 2 秒血脉！
           </span>
-          <span className="font-hand text-2xl text-[#EB4946]">原来它们都是亲戚！</span>
+          <span className="font-hand text-xl sm:text-2xl text-[#EB4946]">原来它们都是亲戚！</span>
         </div>
 
-        <svg viewBox="0 0 640 405" className="w-full min-w-[520px] h-auto">
-          {/* Connecting curved gene lines */}
-          {EDGES.map(([aId, bId], i) => {
-            const a = byId[aId];
-            const b = byId[bId];
-            const mx = (a.x + b.x) / 2;
-            const active = selected.id === aId || selected.id === bId;
-            return (
-              <path
-                key={i}
-                d={`M ${a.x},${a.y} C ${mx},${a.y} ${mx},${b.y} ${b.x},${b.y}`}
-                fill="none"
-                stroke={active ? selected.color : '#171717'}
-                strokeOpacity={active ? 0.85 : 0.22}
-                strokeWidth={active ? 3.5 : 2}
-                strokeDasharray={active ? undefined : '6 5'}
-              />
-            );
-          })}
-
-          {/* Clickable Genre Sticker Pills */}
-          {NODES.map((n) => {
-            const isSel = selected.id === n.id;
-            return (
-              <g
-                key={n.id}
-                transform={`translate(${n.x}, ${n.y})`}
-                onClick={() => handleClick(n)}
-                className="cursor-pointer"
-              >
-                {isSel && <rect x="-82" y="-29" width="164" height="58" rx="29" fill={n.color} opacity="0.22" />}
-                <rect
-                  x="-74"
-                  y="-23"
-                  width="148"
-                  height="46"
-                  rx="23"
-                  fill={isSel ? n.color : '#FFFFFF'}
-                  stroke={n.color}
-                  strokeWidth="2.5"
+        {/* DESKTOP: Horizontal Interactive SVG Tree */}
+        <div className="hidden md:block">
+          <svg viewBox="0 0 640 405" className="w-full h-auto">
+            {EDGES.map(([aId, bId], i) => {
+              const a = byId[aId];
+              const b = byId[bId];
+              const mx = (a.x + b.x) / 2;
+              const active = selected.id === aId || selected.id === bId;
+              return (
+                <path
+                  key={i}
+                  d={`M ${a.x},${a.y} C ${mx},${a.y} ${mx},${b.y} ${b.x},${b.y}`}
+                  fill="none"
+                  stroke={active ? selected.color : '#171717'}
+                  strokeOpacity={active ? 0.85 : 0.22}
+                  strokeWidth={active ? 3.5 : 2}
+                  strokeDasharray={active ? undefined : '6 5'}
                 />
-                <text
-                  x="0"
-                  y="-2"
-                  textAnchor="middle"
-                  fontSize="12.5"
-                  fontWeight="800"
-                  fill={isSel ? '#FFFFFF' : '#171717'}
+              );
+            })}
+
+            {NODES.map((n) => {
+              const isSel = selected.id === n.id;
+              return (
+                <g
+                  key={n.id}
+                  transform={`translate(${n.x}, ${n.y})`}
+                  onClick={() => handleClick(n)}
+                  className="cursor-pointer"
                 >
-                  🔊 {n.title}
-                </text>
-                <text
-                  x="0"
-                  y="14"
-                  textAnchor="middle"
-                  fontSize="9.5"
-                  fontFamily="JetBrains Mono, monospace"
-                  fill={isSel ? 'rgba(255,255,255,0.88)' : '#524F49'}
-                >
-                  {n.sub}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
+                  {isSel && <rect x="-82" y="-29" width="164" height="58" rx="29" fill={n.color} opacity="0.22" />}
+                  <rect
+                    x="-74"
+                    y="-23"
+                    width="148"
+                    height="46"
+                    rx="23"
+                    fill={isSel ? n.color : '#FFFFFF'}
+                    stroke={n.color}
+                    strokeWidth="2.5"
+                  />
+                  <text
+                    x="0"
+                    y="-2"
+                    textAnchor="middle"
+                    fontSize="12.5"
+                    fontWeight="800"
+                    fill={isSel ? '#FFFFFF' : '#171717'}
+                  >
+                    🔊 {n.title}
+                  </text>
+                  <text
+                    x="0"
+                    y="14"
+                    textAnchor="middle"
+                    fontSize="9.5"
+                    fontFamily="JetBrains Mono, monospace"
+                    fill={isSel ? 'rgba(255,255,255,0.88)' : '#524F49'}
+                  >
+                    {n.sub}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+
+        {/* MOBILE: Native Vertical Visual Lineage Flow (Zero horizontal scroll!) */}
+        <div className="block md:hidden space-y-4">
+          {MOBILE_BRANCHES.map((branch) => (
+            <div key={branch.label} className="bg-[#F7F4EE]/85 rounded-2xl p-3">
+              <div className="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[#524F49] mb-2">
+                ✦ {branch.label}
+              </div>
+              <div className="flex flex-col items-stretch">
+                {branch.chain.map((step, sIdx) => (
+                  <React.Fragment key={sIdx}>
+                    {sIdx > 0 && (
+                      <div className="flex justify-center py-1 text-[#171717]/35 font-mono-tech text-xs">↓</div>
+                    )}
+                    {Array.isArray(step) ? (
+                      <div className="grid grid-cols-2 gap-2">
+                        {step.map((subId) => renderMobilePill(subId))}
+                      </div>
+                    ) : (
+                      renderMobilePill(step)
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
 
         {/* Active Node Insight Strip */}
         <div
@@ -130,8 +189,8 @@ export default function MusicDNAChart() {
           style={{ backgroundColor: selected.color }}
         >
           <Volume2 className="w-5 h-5 shrink-0" />
-          <div className="text-sm sm:text-base font-medium">
-            <strong className="mr-2">{selected.title}：</strong>
+          <div className="text-xs sm:text-base font-medium leading-relaxed">
+            <strong className="mr-1.5">{selected.title}：</strong>
             {selected.story}
           </div>
         </div>

@@ -223,29 +223,31 @@ export default function RhythmBeatGrid() {
   const activeAngle = currentStep >= 0 ? stepAngles[currentStep] : -Math.PI / 2;
 
   return (
-    <div className="space-y-6">
-      {/* Preset Stickers */}
-      <div className="flex flex-wrap items-center gap-2.5">
-        {PRESETS.map((p, i) => {
-          const active = i === presetIdx;
-          return (
-            <button
-              key={p.id}
-              type="button"
-              onClick={() => selectPreset(i)}
-              className={`tactile-btn px-4 py-2.5 rounded-full text-sm font-extrabold cursor-pointer transition-all ${
-                active
-                  ? 'bg-[#F5D82B] text-[#171717] scale-105 shadow-lg'
-                  : 'bg-black/25 text-white hover:bg-black/40'
-              }`}
-            >
-              {p.name}
-            </button>
-          );
-        })}
+    <div className="space-y-5 sm:space-y-6">
+      {/* Preset Stickers (2x2 clean grid on mobile, row on desktop) */}
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+          {PRESETS.map((p, i) => {
+            const active = i === presetIdx;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => selectPreset(i)}
+                className={`tactile-btn px-3 sm:px-4 py-2.5 rounded-full text-xs sm:text-sm font-extrabold cursor-pointer transition-all ${
+                  active
+                    ? 'bg-[#F5D82B] text-[#171717] scale-[1.03] shadow-lg'
+                    : 'bg-black/25 text-white hover:bg-black/40'
+                }`}
+              >
+                {p.name}
+              </button>
+            );
+          })}
+        </div>
 
-        <div className="ml-auto flex items-center gap-2.5">
-          <label className="flex items-center gap-2 bg-black/25 px-3 py-2 rounded-full font-mono-tech text-xs text-[#D9F99D]">
+        <div className="flex items-center justify-between sm:justify-end sm:ml-auto gap-2.5">
+          <label className="flex items-center gap-2 bg-black/25 px-3 py-2 rounded-full font-mono-tech text-xs text-[#D9F99D] flex-1 sm:flex-initial justify-between">
             <span>{bpm} BPM</span>
             <input
               type="range"
@@ -253,13 +255,13 @@ export default function RhythmBeatGrid() {
               max={152}
               value={bpm}
               onChange={(e) => setBpm(Number(e.target.value))}
-              className="w-16 accent-[#F5D82B] cursor-pointer"
+              className="w-24 sm:w-16 accent-[#F5D82B] cursor-pointer"
             />
           </label>
           <button
             type="button"
             onClick={togglePlay}
-            className="tactile-btn inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#171717] text-[#F5D82B] font-mono-tech text-xs font-bold cursor-pointer"
+            className="tactile-btn inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#171717] text-[#F5D82B] font-mono-tech text-xs font-bold cursor-pointer shrink-0"
           >
             {isPlaying ? <Square className="w-3.5 h-3.5 fill-current" /> : <Play className="w-3.5 h-3.5 fill-current" />}
             <span>{isPlaying ? '停止' : '启动'}</span>
@@ -268,13 +270,13 @@ export default function RhythmBeatGrid() {
       </div>
 
       {/* Asymmetric Split: Left = Euclidean Rhythm Clock Chart | Right = Tactile Pads */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
         {/* Circular Rhythm Geometry Chart */}
-        <div className="lg:col-span-5 bg-[#1B3309]/85 rounded-3xl p-5 flex flex-col items-center justify-center shadow-xl">
+        <div className="lg:col-span-5 bg-[#1B3309]/85 rounded-3xl p-4 sm:p-5 flex flex-col items-center justify-center shadow-xl">
           <div className="font-mono-tech text-[11px] uppercase tracking-widest text-[#D9F99D]/80 mb-1">
             RHYTHM GEOMETRY · {PRESETS[presetIdx].shapeName}
           </div>
-          <svg viewBox="0 0 240 240" className="w-56 h-56">
+          <svg viewBox="0 0 240 240" className="w-48 h-48 sm:w-56 sm:h-56">
             <circle cx={cx} cy={cy} r={radius} fill="none" stroke="rgba(255,255,255,0.18)" strokeWidth="2" strokeDasharray="4 4" />
             <circle cx={cx} cy={cy} r={radius * 0.62} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="1.5" />
 
@@ -329,27 +331,27 @@ export default function RhythmBeatGrid() {
           </p>
         </div>
 
-        {/* Interactive Pad Matrix */}
-        <div className="lg:col-span-7 bg-[#1B3309]/85 rounded-3xl p-5 sm:p-6 shadow-xl overflow-x-auto">
-          <div className="flex items-center justify-between mb-4">
-            <span className="font-mono-tech text-xs text-[#D9F99D]">点亮或关闭任意方块，实时改变左侧几何图形！</span>
+        {/* Interactive Pad Matrix — Zero Horizontal Scroll even on 375px Mobile! */}
+        <div className="lg:col-span-7 bg-[#1B3309]/85 rounded-3xl p-4 sm:p-6 shadow-xl">
+          <div className="flex items-center justify-between gap-2 mb-3.5">
+            <span className="font-mono-tech text-[11px] sm:text-xs text-[#D9F99D]">点方块改写节奏，实时变几何图</span>
             <button
               type="button"
               onClick={() => setGrid(Array.from({ length: 4 }, () => Array(stepsCount).fill(false)))}
-              className="inline-flex items-center gap-1 text-xs font-mono-tech text-white/65 hover:text-white cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs font-mono-tech text-white/70 hover:text-white cursor-pointer shrink-0"
             >
               <RotateCcw className="w-3.5 h-3.5" /> 清空
             </button>
           </div>
 
-          <div className="min-w-[400px] space-y-2.5">
+          <div className="space-y-2 sm:space-y-2.5 touch-manipulation">
             {TRACKS.map((t, rIdx) => (
               <div
                 key={t.id}
-                className="grid items-center gap-1.5"
-                style={{ gridTemplateColumns: `56px repeat(${stepsCount}, minmax(0, 1fr))` }}
+                className="grid items-center gap-1 sm:gap-1.5"
+                style={{ gridTemplateColumns: `34px repeat(${stepsCount}, minmax(0, 1fr))` }}
               >
-                <span className="font-mono-tech text-xs font-bold text-white/90">{t.name}</span>
+                <span className="font-mono-tech text-[11px] sm:text-xs font-bold text-white/90 truncate">{t.name}</span>
                 {Array.from({ length: stepsCount }).map((_, cIdx) => {
                   const on = grid[rIdx]?.[cIdx] ?? false;
                   const now = currentStep === cIdx;
@@ -357,14 +359,17 @@ export default function RhythmBeatGrid() {
                     <button
                       key={cIdx}
                       type="button"
-                      onClick={() => toggleCell(rIdx, cIdx)}
+                      onPointerDown={(e) => {
+                        e.preventDefault();
+                        toggleCell(rIdx, cIdx);
+                      }}
                       aria-label={`${t.name} ${cIdx + 1}`}
-                      className={`h-10 rounded-xl transition-all cursor-pointer ${
+                      className={`h-9 sm:h-11 rounded-lg sm:rounded-xl transition-all cursor-pointer ${
                         now ? 'scale-105 ring-2 ring-white' : ''
                       }`}
                       style={{
                         backgroundColor: on ? t.color : 'rgba(255,255,255,0.1)',
-                        opacity: on ? 1 : 0.75,
+                        opacity: on ? 1 : 0.78,
                       }}
                     />
                   );

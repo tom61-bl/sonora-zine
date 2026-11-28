@@ -7,8 +7,11 @@ export default function FloatingAudioHUD() {
   const state = useStore(audioState);
 
   return (
-    <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-1.5rem)] max-w-3xl">
-      <div className="bg-[#18181B]/95 backdrop-blur-md text-[#F5F1E8] border border-[#18181B] shadow-[4px_4px_0px_0px_rgba(24,24,27,0.35)] rounded-full px-4 py-2.5 flex items-center justify-between gap-3">
+    <div
+      className="fixed left-1/2 -translate-x-1/2 z-50 w-[calc(100%-1rem)] sm:w-[calc(100%-1.5rem)] max-w-3xl"
+      style={{ bottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
+    >
+      <div className="bg-[#18181B]/95 backdrop-blur-md text-[#F5F1E8] border border-white/15 shadow-2xl rounded-full px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-2.5 sm:gap-3">
         {/* Left: Status dot + Equalizer + Label */}
         <div className="flex items-center gap-3 min-w-0">
           <div

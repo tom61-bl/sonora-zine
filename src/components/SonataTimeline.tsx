@@ -234,21 +234,23 @@ export default function SonataTimeline() {
             const active = i === activeIdx;
             return (
               <g key={p.id} className="cursor-pointer" onClick={() => playAct(i)}>
+                {/* Generous invisible thumb tap area for mobile */}
+                <circle cx={p.x} cy={p.y} r="32" fill="transparent" />
                 {active && <circle cx={p.x} cy={p.y} r="22" fill="#F5D82B" opacity="0.24" />}
                 <circle
                   cx={p.x}
                   cy={p.y}
-                  r={active ? 10 : 7}
+                  r={active ? 11 : 8}
                   fill={active ? '#F5D82B' : '#CE4021'}
                   stroke="#FAF6EE"
                   strokeWidth="2.5"
                 />
                 <text
                   x={p.x}
-                  y={p.y - 16}
+                  y={p.y - 18}
                   textAnchor="middle"
                   fill="#FAF6EE"
-                  fontSize="12"
+                  fontSize="14"
                   fontFamily="JetBrains Mono, monospace"
                   fontWeight="700"
                 >
@@ -256,10 +258,10 @@ export default function SonataTimeline() {
                 </text>
                 <text
                   x={p.x}
-                  y={156}
+                  y={158}
                   textAnchor="middle"
-                  fill={active ? '#F5D82B' : 'rgba(250,246,238,0.6)'}
-                  fontSize="11"
+                  fill={active ? '#F5D82B' : 'rgba(250,246,238,0.7)'}
+                  fontSize="13.5"
                   fontWeight="700"
                 >
                   {p.num} {p.title.split(' · ')[0]}
@@ -294,13 +296,13 @@ export default function SonataTimeline() {
           </div>
 
           <div className="md:col-span-6">
-            <div className="flex flex-wrap gap-2 mb-3">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 mb-3">
               {ACTS.map((a, i) => (
                 <button
                   key={a.id}
                   type="button"
                   onClick={() => playAct(i)}
-                  className={`tactile-btn px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-colors ${
+                  className={`tactile-btn px-3 py-2 sm:py-1.5 rounded-full text-xs font-bold cursor-pointer transition-colors ${
                     i === activeIdx
                       ? 'bg-[#F5D82B] text-[#171717]'
                       : 'bg-white/10 text-white/85 hover:bg-white/20'

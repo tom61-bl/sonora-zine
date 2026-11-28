@@ -214,35 +214,37 @@ export default function EmotionChordLab() {
 
   return (
     <div className="space-y-6">
-      {/* Playful Floating Mood Stickers (No rigid bordered table!) */}
-      <div className="flex flex-wrap items-center gap-3">
-        {MOODS.map((m, i) => {
-          const active = i === idx;
-          return (
-            <button
-              key={m.id}
-              type="button"
-              onClick={() => playMood(i)}
-              className={`tactile-btn inline-flex items-center gap-2 px-5 py-3 rounded-full font-extrabold text-sm sm:text-base cursor-pointer transition-all ${
-                active
-                  ? 'scale-105 ring-4 ring-white shadow-xl -rotate-1'
-                  : 'opacity-90 hover:opacity-100 hover:-translate-y-0.5'
-              }`}
-              style={{
-                backgroundColor: active ? m.pillBg : 'rgba(255,255,255,0.16)',
-                color: active ? '#171717' : '#FFFFFF',
-              }}
-            >
-              <span className="text-lg">{m.emoji}</span>
-              <span>{m.name}</span>
-            </button>
-          );
-        })}
+      {/* Playful Floating Mood Stickers (Clean 2x2 on mobile, free-flow on desktop!) */}
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2.5">
+          {MOODS.map((m, i) => {
+            const active = i === idx;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => playMood(i)}
+                className={`tactile-btn inline-flex items-center justify-center sm:justify-start gap-2 px-4 sm:px-5 py-3 rounded-full font-extrabold text-sm sm:text-base cursor-pointer transition-all ${
+                  active
+                    ? 'scale-[1.03] sm:scale-105 ring-4 ring-white shadow-xl sm:-rotate-1'
+                    : 'opacity-90 hover:opacity-100 hover:-translate-y-0.5'
+                }`}
+                style={{
+                  backgroundColor: active ? m.pillBg : 'rgba(255,255,255,0.16)',
+                  color: active ? '#171717' : '#FFFFFF',
+                }}
+              >
+                <span className="text-lg">{m.emoji}</span>
+                <span>{m.name}</span>
+              </button>
+            );
+          })}
+        </div>
 
         <button
           type="button"
           onClick={() => (isPlaying ? stop() : playMood(idx))}
-          className="tactile-btn ml-auto inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#171717] text-[#F5D82B] font-mono-tech text-xs font-bold cursor-pointer hover:scale-105"
+          className="tactile-btn self-start sm:self-auto sm:ml-auto inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#171717] text-[#F5D82B] font-mono-tech text-xs font-bold cursor-pointer hover:scale-105"
         >
           {isPlaying ? <Square className="w-3.5 h-3.5 fill-current" /> : <Play className="w-3.5 h-3.5 fill-current" />}
           <span>{isPlaying ? '停止' : '重播当前情绪'}</span>

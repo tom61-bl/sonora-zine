@@ -117,6 +117,16 @@ export async function ensureAudioUnlocked(): Promise<AudioContext | null> {
   if (ctx.state === 'suspended') {
     await ctx.resume();
   }
+  // Unlock iOS Safari hardware audio pipeline with a silent 1-sample buffer
+  try {
+    const silent = ctx.createBuffer(1, 1, 22050);
+    const src = ctx.createBufferSource();
+    src.buffer = silent;
+    src.connect(ctx.destination);
+    src.start(0);
+  } catch {
+    // ignore
+  }
   if (!audioState.get().unlocked) {
     audioState.set({ ...audioState.get(), unlocked: true });
   }

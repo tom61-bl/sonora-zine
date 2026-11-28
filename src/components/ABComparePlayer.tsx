@@ -162,9 +162,9 @@ export default function ABComparePlayer() {
 
   const cur = VERSIONS.find((x) => x.id === version)!;
 
-  // 3-Axis Radar Chart Geometry (Top=和声, BottomRight=律动, BottomLeft=张力)
-  const cx = 110;
-  const cy = 108;
+  // 3-Axis Radar Chart Geometry (Wider viewBox so labels never clip on mobile!)
+  const cx = 135;
+  const cy = 112;
   const R = 74;
   const axisPoint = (angleDeg: number, pct: number) => {
     const rad = ((angleDeg - 90) * Math.PI) / 180;
@@ -178,13 +178,13 @@ export default function ABComparePlayer() {
   ].join(' ');
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
       {/* Left: Morphing 3-Axis Radar SVG Chart */}
-      <div className="lg:col-span-5 bg-white/75 backdrop-blur-sm rounded-3xl p-5 flex flex-col items-center shadow-lg">
+      <div className="lg:col-span-5 bg-white/75 backdrop-blur-sm rounded-3xl p-4 sm:p-5 flex flex-col items-center shadow-lg">
         <div className="font-mono-tech text-[11px] font-bold tracking-widest text-[#524F49] mb-1">
           SONIC RADAR · 编曲三维雷达图
         </div>
-        <svg viewBox="0 0 220 205" className="w-56 h-52">
+        <svg viewBox="0 0 270 212" className="w-60 h-48 sm:w-64 sm:h-52">
           {[33, 66, 100].map((lvl) => (
             <polygon
               key={lvl}
@@ -211,13 +211,13 @@ export default function ABComparePlayer() {
             style={{ transition: 'all 360ms ease' }}
           />
 
-          <text x={cx} y="20" textAnchor="middle" fontSize="11" fontWeight="800" fill="#171717">
+          <text x={cx} y="22" textAnchor="middle" fontSize="12" fontWeight="800" fill="#171717">
             和声色彩 {cur.metrics.harmony}
           </text>
-          <text x="192" y="168" textAnchor="middle" fontSize="11" fontWeight="800" fill="#171717">
+          <text x="225" y="176" textAnchor="middle" fontSize="12" fontWeight="800" fill="#171717">
             律动 {cur.metrics.groove}
           </text>
-          <text x="28" y="168" textAnchor="middle" fontSize="11" fontWeight="800" fill="#171717">
+          <text x="45" y="176" textAnchor="middle" fontSize="12" fontWeight="800" fill="#171717">
             张力 {cur.metrics.drama}
           </text>
         </svg>
