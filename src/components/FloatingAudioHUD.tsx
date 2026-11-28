@@ -30,7 +30,7 @@ export default function FloatingAudioHUD() {
           </div>
 
           <div className="min-w-0">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 flex-wrap">
               <span
                 className="font-mono-tech text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded-sm font-semibold shrink-0"
                 style={{
@@ -40,6 +40,18 @@ export default function FloatingAudioHUD() {
               >
                 {state.activeEmotion}
               </span>
+              {state.unlocked && (
+                <span className="hidden sm:inline-flex items-center gap-1 font-mono-tech text-[10px] text-white/65">
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      state.samplesLoadedCount >= state.samplesTotal ? 'bg-[#86EFAC]' : 'bg-[#F5D82B] animate-pulse'
+                    }`}
+                  />
+                  {state.samplesLoadedCount >= state.samplesTotal
+                    ? '真乐器采样就绪'
+                    : `加载真乐器采样 ${state.samplesLoadedCount}/${state.samplesTotal}`}
+                </span>
+              )}
             </div>
             <p className="text-xs sm:text-sm truncate text-[#F5F1E8]/90 mt-0.5 font-medium">
               {state.activeLabel}

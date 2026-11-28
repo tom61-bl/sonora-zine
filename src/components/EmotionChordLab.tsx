@@ -165,10 +165,12 @@ export default function EmotionChordLab() {
       const tid = window.setTimeout(() => {
         setStep(i);
         if (i % 2 === 0 || s.label !== target.steps[i - 1]?.label) {
-          playToneVoice(s.chord, target.timbre, 0, 0.72, 0.8);
-          playBassNote(s.bass, 0, 0.75, 0.75);
+          playToneVoice(s.chord, target.timbre, 0, 0.78, 0.8);
+          playBassNote(s.bass, 0, 0.8, 0.75);
         }
-        playToneVoice(s.mel, 'piano', 0, 0.35, 0.85);
+        // Real Violin lead for Minor melancholy, Real Grand Piano lead for others!
+        const leadTimbre = target.id === 'minor' ? 'violin' : target.id === 'zen' ? 'guqin' : 'piano';
+        playToneVoice(s.mel, leadTimbre, 0, 0.42, 0.88);
       }, i * stepMs);
       timers.current.push(tid);
     });

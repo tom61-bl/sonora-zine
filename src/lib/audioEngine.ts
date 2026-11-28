@@ -3,6 +3,8 @@ import { atom } from 'nanostores';
 export interface AudioState {
   unlocked: boolean;
   isPlaying: boolean;
+  samplesLoadedCount: number;
+  samplesTotal: number;
   activeSourceId: string | null;
   activeLabel: string;
   activeEmotion: string;
@@ -13,44 +15,43 @@ export interface AudioState {
 export const audioState = atom<AudioState>({
   unlocked: false,
   isPlaying: false,
+  samplesLoadedCount: 0,
+  samplesTotal: 7,
   activeSourceId: null,
   activeLabel: '点页面上任意彩色贴纸、图表或琴键发声',
   activeEmotion: 'READY',
   activeColor: '#EB4946',
-  volume: 82,
+  volume: 85,
 });
 
-export type TimbreType = 'piano' | 'rhodes' | 'guqin' | 'brass' | 'strings' | 'woodwind';
+export type TimbreType = 'piano' | 'violin' | 'strings' | 'brass' | 'woodwind' | 'guqin' | 'rhodes';
 
 type StopCallback = () => void;
 const stopCallbacks = new Map<string, StopCallback>();
 let oneShotTimeout: ReturnType<typeof setTimeout> | null = null;
 
-// Pure Web Audio API singleton — zero Tone.js scheduling errors, 100% reliable polyphony
+// Core Web Audio graph
 let ctx: AudioContext | null = null;
 let masterGain: GainNode | null = null;
 let reverbSend: GainNode | null = null;
 let noiseBuffer: AudioBuffer | null = null;
 const activeNodes = new Set<{ stop: () => void }>();
 
+// Real acoustic sampled instruments loaded via smplr (Steinway Piano + MusyngKite Orchestra)
+type SmplrInst = {
+  start: (ev: { note: string | number; time?: number; duration?: number; velocity?: number }) => unknown;
+  stop: () => void;
+  ready: Promise<void>;
+};
+
+const realSamplers = new Map<string, SmplrInst>();
+const samplerReady = new Map<string, boolean>();
+let samplersBootStarted = false;
+
 const SEMITONES: Record<string, number> = {
-  C: 0,
-  'C#': 1,
-  Db: 1,
-  D: 2,
-  'D#': 3,
-  Eb: 3,
-  E: 4,
-  F: 5,
-  'F#': 6,
-  Gb: 6,
-  G: 7,
-  'G#': 8,
-  Ab: 8,
-  A: 9,
-  'A#': 10,
-  Bb: 10,
-  B: 11,
+  C: 0, 'C#': 1, Db: 1, D: 2, 'D#': 3, Eb: 3,
+  E: 4, F: 5, 'F#': 6, Gb: 6, G: 7, 'G#': 8,
+  Ab: 8, A: 9, 'A#': 10, Bb: 10, B: 11,
 };
 
 export function noteToFreq(note: string): number {
@@ -85,39 +86,138 @@ function createNoiseBuffer(audioCtx: AudioContext): AudioBuffer {
   return buffer;
 }
 
+async function bootRealAcousticSamplers(audioCtx: AudioContext, dest: AudioNode) {
+  if (samplersBootStarted) return;
+  samplersBootStarted = true;
+
+  try {
+    const { SplendidGrandPiano, Soundfont, CacheStorage } = await import('smplr');
+    let storage: any;
+    try {
+      storage = CacheStorage('sonora-zine-acoustic-v1');
+    } catch {
+      storage = undefined;
+    }
+
+    const markReady = (key: string) => {
+      samplerReady.set(key, true);
+      const count = Array.from(samplerReady.values()).filter(Boolean).length;
+      audioState.set({ ...audioState.get(), samplesLoadedCount: count });
+    };
+
+    // 1. Real Steinway Concert Grand Piano (smart anchor notes for fast ~1s load + full keyboard coverage)
+    const piano = SplendidGrandPiano(audioCtx, {
+      destination: dest,
+      storage,
+      volume: 112,
+      decayTime: 0.6,
+      notesToLoad: {
+        notes: ['C2', 'G2', 'C3', 'E3', 'G3', 'C4', 'E4', 'G4', 'B4', 'C5', 'E5', 'G5'],
+        velocityRange: [76, 118],
+        fallback: 'nearest',
+      },
+    });
+    realSamplers.set('piano', piano);
+    piano.ready.then(() => markReady('piano')).catch(() => {});
+
+    // Helper for MusyngKite rich orchestral Soundfonts
+    const orchestralSpecs: { key: string; instrument: string; volume: number; notes: string[] }[] = [
+      {
+        key: 'violin',
+        instrument: 'violin',
+        volume: 105,
+        notes: ['G3', 'C4', 'E4', 'G4', 'C5', 'E5', 'G5'],
+      },
+      {
+        key: 'strings',
+        instrument: 'string_ensemble_1',
+        volume: 98,
+        notes: ['C3', 'G3', 'C4', 'E4', 'G4', 'C5'],
+      },
+      {
+        key: 'brass',
+        instrument: 'french_horn',
+        volume: 108,
+        notes: ['C3', 'Eb3', 'G3', 'C4', 'Eb4', 'G4'],
+      },
+      {
+        key: 'woodwind',
+        instrument: 'oboe',
+        volume: 104,
+        notes: ['C4', 'Eb4', 'G4', 'Bb4', 'C5'],
+      },
+      {
+        key: 'guqin',
+        instrument: 'koto',
+        volume: 105,
+        notes: ['C3', 'G3', 'C4', 'E4', 'G4', 'C5', 'E5'],
+      },
+      {
+        key: 'timpani',
+        instrument: 'timpani',
+        volume: 116,
+        notes: ['C2', 'G2', 'C3'],
+      },
+    ];
+
+    orchestralSpecs.forEach((spec) => {
+      const sf = Soundfont(audioCtx, {
+        kit: 'MusyngKite',
+        instrument: spec.instrument,
+        destination: dest,
+        storage,
+        volume: spec.volume,
+        notesToLoad: {
+          notes: spec.notes,
+          fallback: 'nearest',
+        },
+      });
+      realSamplers.set(spec.key, sf);
+      sf.ready.then(() => markReady(spec.key)).catch(() => {});
+    });
+  } catch {
+    // Graceful fallback to native Web Audio synth if offline
+  }
+}
+
 export async function ensureAudioUnlocked(): Promise<AudioContext | null> {
   if (typeof window === 'undefined') return null;
   if (!ctx) {
-    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     if (!AudioCtx) return null;
     ctx = new AudioCtx();
 
     const compressor = ctx.createDynamicsCompressor();
-    compressor.threshold.value = -16;
+    compressor.threshold.value = -14;
     compressor.knee.value = 18;
-    compressor.ratio.value = 4;
+    compressor.ratio.value = 3.5;
     compressor.attack.value = 0.005;
     compressor.release.value = 0.2;
 
     masterGain = ctx.createGain();
-    masterGain.gain.value = (audioState.get().volume / 100) * 0.85;
+    masterGain.gain.value = (audioState.get().volume / 100) * 0.92;
     masterGain.connect(compressor);
     compressor.connect(ctx.destination);
 
-    // Warm studio reverb bus (synchronously created -> ready on ms 0)
+    // Warm concert hall reverb bus
     const convolver = ctx.createConvolver();
     convolver.buffer = createImpulseResponse(ctx, 1.5, 2.6);
     reverbSend = ctx.createGain();
-    reverbSend.gain.value = 0.24;
+    reverbSend.gain.value = 0.22;
     reverbSend.connect(convolver);
     convolver.connect(masterGain);
 
     noiseBuffer = createNoiseBuffer(ctx);
+
+    // Start loading real Steinway Piano & Symphonic Orchestral samples immediately!
+    bootRealAcousticSamplers(ctx, masterGain);
   }
   if (ctx.state === 'suspended') {
     await ctx.resume();
   }
-  // Unlock iOS Safari hardware audio pipeline with a silent 1-sample buffer
+  // iOS Safari hardware audio unlock
   try {
     const silent = ctx.createBuffer(1, 1, 22050);
     const src = ctx.createBufferSource();
@@ -141,52 +241,56 @@ function trackNode(stopFn: () => void, cleanupAfterMs: number) {
   }, cleanupAfterMs);
 }
 
+// Plays real studio acoustic sample if loaded, otherwise seamless warm synth fallback!
 export function playToneVoice(
   notes: string | string[],
   timbre: TimbreType = 'piano',
   delaySec = 0,
   durationSec = 0.65,
-  velocity = 0.75
+  velocity = 0.8
 ) {
   if (!ctx || !masterGain || !reverbSend) return;
   const list = Array.isArray(notes) ? notes : [notes];
-  const now = ctx.currentTime + Math.max(0.008, delaySec);
+  const now = ctx.currentTime + Math.max(0.01, delaySec);
+
+  // Use REAL sampled acoustic instrument for classical / acoustic timbres when ready!
+  if (timbre !== 'rhodes' && samplerReady.get(timbre)) {
+    const sampler = realSamplers.get(timbre);
+    if (sampler) {
+      const midiVel = Math.max(35, Math.min(124, Math.round(velocity * 112)));
+      list.forEach((n) => {
+        try {
+          sampler.start({
+            note: n,
+            time: now,
+            duration: Math.max(0.18, durationSec),
+            velocity: midiVel,
+          });
+        } catch {
+          // ignore single-note errors
+        }
+      });
+      return;
+    }
+  }
+
+  // Warm FM Rhodes (intentionally electric) OR instant fallback while samples download
   const perVoiceScale = 1 / Math.sqrt(Math.max(1, list.length));
 
   list.forEach((n) => {
     if (!ctx || !masterGain || !reverbSend) return;
     const freq = noteToFreq(n);
-
     const env = ctx.createGain();
     const filter = ctx.createBiquadFilter();
     filter.type = 'lowpass';
 
     const oscs: OscillatorNode[] = [];
-    let peak = 0.34 * velocity * perVoiceScale;
-    let attack = 0.014;
-    let release = 0.45;
-    let sendWet = 0.22;
+    let peak = 0.3 * velocity * perVoiceScale;
+    let attack = 0.015;
+    let release = 0.5;
+    let sendWet = 0.25;
 
-    if (timbre === 'piano') {
-      const o1 = ctx.createOscillator();
-      const o2 = ctx.createOscillator();
-      o1.type = 'triangle';
-      o2.type = 'sine';
-      o1.frequency.setValueAtTime(freq, now);
-      o2.frequency.setValueAtTime(freq * 2, now);
-      const o2g = ctx.createGain();
-      o2g.gain.setValueAtTime(0.18, now);
-      o1.connect(filter);
-      o2.connect(o2g);
-      o2g.connect(filter);
-      oscs.push(o1, o2);
-      filter.frequency.setValueAtTime(Math.min(4800, freq * 6.5), now);
-      filter.frequency.exponentialRampToValueAtTime(Math.max(480, freq * 2.1), now + durationSec + 0.3);
-      attack = 0.01;
-      release = 0.55;
-      sendWet = 0.22;
-    } else if (timbre === 'rhodes') {
-      // Warm FM electric piano
+    if (timbre === 'rhodes') {
       const carrier = ctx.createOscillator();
       const mod = ctx.createOscillator();
       const modGain = ctx.createGain();
@@ -205,47 +309,8 @@ export function playToneVoice(
       attack = 0.016;
       release = 0.85;
       sendWet = 0.34;
-    } else if (timbre === 'guqin') {
-      // Plucked Chinese Guqin with gentle glide & woody resonance
-      const o1 = ctx.createOscillator();
-      const o2 = ctx.createOscillator();
-      o1.type = 'sawtooth';
-      o2.type = 'triangle';
-      o1.frequency.setValueAtTime(freq * 0.992, now);
-      o1.frequency.exponentialRampToValueAtTime(freq, now + 0.06);
-      o2.frequency.setValueAtTime(freq, now);
-      o1.connect(filter);
-      o2.connect(filter);
-      oscs.push(o1, o2);
-      filter.Q.value = 3.2;
-      filter.frequency.setValueAtTime(Math.min(3400, freq * 5.2), now);
-      filter.frequency.exponentialRampToValueAtTime(Math.max(280, freq * 1.15), now + durationSec + 0.6);
-      peak = 0.28 * velocity * perVoiceScale;
-      attack = 0.006;
-      release = 0.95;
-      sendWet = 0.38;
-    } else if (timbre === 'brass') {
-      // Bold orchestral horn / brass
-      const o1 = ctx.createOscillator();
-      const o2 = ctx.createOscillator();
-      o1.type = 'sawtooth';
-      o2.type = 'sawtooth';
-      o1.frequency.setValueAtTime(freq, now);
-      o2.frequency.setValueAtTime(freq * 1.004, now);
-      o1.connect(filter);
-      o2.connect(filter);
-      oscs.push(o1, o2);
-      filter.Q.value = 1.6;
-      filter.frequency.setValueAtTime(360, now);
-      filter.frequency.exponentialRampToValueAtTime(2100, now + 0.07);
-      filter.frequency.exponentialRampToValueAtTime(950, now + durationSec + 0.2);
-      peak = 0.24 * velocity * perVoiceScale;
-      attack = 0.032;
-      release = 0.32;
-      sendWet = 0.28;
-    } else if (timbre === 'strings') {
-      // Warm 3-voice detuned cinema strings
-      [-7, 0, 7].forEach((cents) => {
+    } else if (timbre === 'violin' || timbre === 'strings') {
+      [-6, 0, 6].forEach((cents) => {
         if (!ctx) return;
         const o = ctx.createOscillator();
         o.type = 'sawtooth';
@@ -254,31 +319,30 @@ export function playToneVoice(
         o.connect(filter);
         oscs.push(o);
       });
-      filter.frequency.setValueAtTime(1650, now);
-      peak = 0.18 * velocity * perVoiceScale;
-      attack = 0.14;
-      release = 0.7;
-      sendWet = 0.42;
-    } else {
-      // Woodwind / Oboe solo sigh
+      filter.frequency.setValueAtTime(1600, now);
+      peak = 0.16 * velocity * perVoiceScale;
+      attack = 0.12;
+      release = 0.6;
+      sendWet = 0.38;
+    } else if (timbre === 'brass') {
       const o1 = ctx.createOscillator();
-      const lfo = ctx.createOscillator();
-      const lfoGain = ctx.createGain();
       o1.type = 'sawtooth';
       o1.frequency.setValueAtTime(freq, now);
-      lfo.frequency.setValueAtTime(5.2, now);
-      lfoGain.gain.setValueAtTime(4.5, now);
-      lfo.connect(lfoGain);
-      lfoGain.connect(o1.frequency);
       o1.connect(filter);
-      oscs.push(o1, lfo);
-      filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(Math.min(2200, freq * 2.2), now);
-      filter.Q.value = 1.8;
-      peak = 0.36 * velocity * perVoiceScale;
-      attack = 0.05;
+      oscs.push(o1);
+      filter.frequency.setValueAtTime(1400, now);
+      peak = 0.22 * velocity * perVoiceScale;
+      attack = 0.03;
       release = 0.35;
-      sendWet = 0.35;
+    } else {
+      const o1 = ctx.createOscillator();
+      o1.type = 'triangle';
+      o1.frequency.setValueAtTime(freq, now);
+      o1.connect(filter);
+      oscs.push(o1);
+      filter.frequency.setValueAtTime(Math.min(3600, freq * 5), now);
+      attack = 0.01;
+      release = 0.55;
     }
 
     env.gain.setValueAtTime(0.0001, now);
@@ -315,7 +379,26 @@ export function playToneVoice(
 
 export function playBassNote(note: string, delaySec = 0, durationSec = 0.65, velocity = 0.8) {
   if (!ctx || !masterGain) return;
-  const now = ctx.currentTime + Math.max(0.008, delaySec);
+  const now = ctx.currentTime + Math.max(0.01, delaySec);
+
+  // Use real Steinway piano low bass resonance when ready for classical acoustic warmth!
+  if (samplerReady.get('piano')) {
+    const piano = realSamplers.get('piano');
+    if (piano) {
+      try {
+        piano.start({
+          note,
+          time: now,
+          duration: Math.max(0.3, durationSec),
+          velocity: Math.round(velocity * 95),
+        });
+        return;
+      } catch {
+        // fallback below
+      }
+    }
+  }
+
   const freq = noteToFreq(note);
   const o1 = ctx.createOscillator();
   const o2 = ctx.createOscillator();
@@ -331,7 +414,7 @@ export function playBassNote(note: string, delaySec = 0, durationSec = 0.65, vel
   filter.frequency.setValueAtTime(420, now);
 
   env.gain.setValueAtTime(0.0001, now);
-  env.gain.linearRampToValueAtTime(0.32 * velocity, now + 0.015);
+  env.gain.linearRampToValueAtTime(0.3 * velocity, now + 0.015);
   env.gain.exponentialRampToValueAtTime(0.0001, now + durationSec + 0.25);
 
   o1.connect(filter);
@@ -343,19 +426,24 @@ export function playBassNote(note: string, delaySec = 0, durationSec = 0.65, vel
   o2.start(now);
   o1.stop(now + durationSec + 0.3);
   o2.stop(now + durationSec + 0.3);
-
-  trackNode(() => {
-    try {
-      const t = ctx ? ctx.currentTime : 0;
-      env.gain.cancelScheduledValues(t);
-      env.gain.setTargetAtTime(0.0001, t, 0.02);
-    } catch { /* ignore */ }
-  }, (delaySec + durationSec + 0.4) * 1000);
 }
 
 export function playDrum(type: 'kick' | 'snare' | 'hihat' | 'clap' | 'timpani', delaySec = 0) {
   if (!ctx || !masterGain || !noiseBuffer) return;
-  const now = ctx.currentTime + Math.max(0.006, delaySec);
+  const now = ctx.currentTime + Math.max(0.008, delaySec);
+
+  // Real orchestral Timpani sample!
+  if (type === 'timpani' && samplerReady.get('timpani')) {
+    const timp = realSamplers.get('timpani');
+    if (timp) {
+      try {
+        timp.start({ note: 'C2', time: now, duration: 0.9, velocity: 112 });
+        return;
+      } catch {
+        // fallback below
+      }
+    }
+  }
 
   if (type === 'kick' || type === 'timpani') {
     const osc = ctx.createOscillator();
@@ -386,7 +474,6 @@ export function playDrum(type: 'kick' | 'snare' | 'hihat' | 'clap' | 'timpani', 
     filter.Q.value = 0.8;
     env.gain.setValueAtTime(0.32, now);
     env.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-    // Add snare body tone
     const body = ctx.createOscillator();
     const bodyEnv = ctx.createGain();
     body.type = 'triangle';
@@ -404,7 +491,6 @@ export function playDrum(type: 'kick' | 'snare' | 'hihat' | 'clap' | 'timpani', 
     env.gain.setValueAtTime(0.18, now);
     env.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
   } else {
-    // clap
     filter.type = 'bandpass';
     filter.frequency.setValueAtTime(1300, now);
     filter.Q.value = 1.5;
@@ -476,6 +562,9 @@ export function stopAllAudio() {
   });
   activeNodes.forEach((h) => h.stop());
   activeNodes.clear();
+  realSamplers.forEach((sampler) => {
+    try { sampler.stop(); } catch { /* ignore */ }
+  });
 
   audioState.set({
     ...audioState.get(),
@@ -490,7 +579,7 @@ export function setMasterVolume(val: number) {
   const clamped = Math.max(0, Math.min(100, val));
   audioState.set({ ...audioState.get(), volume: clamped });
   if (masterGain && ctx) {
-    masterGain.gain.setTargetAtTime((clamped / 100) * 0.85, ctx.currentTime, 0.02);
+    masterGain.gain.setTargetAtTime((clamped / 100) * 0.92, ctx.currentTime, 0.02);
   }
 }
 
@@ -514,19 +603,20 @@ export async function playInlinePreset(preset: InlinePresetKey, label: string, e
 
   switch (preset) {
     case 'major-triad': {
-      activateSource(sourceId, { label, emotion, color }, 1700);
-      playToneVoice('C4', 'piano', 0, 0.35);
-      playToneVoice('E4', 'piano', 0.15, 0.35);
-      playToneVoice('G4', 'piano', 0.3, 0.35);
-      playToneVoice(['C4', 'E4', 'G4', 'C5'], 'piano', 0.5, 0.9);
+      activateSource(sourceId, { label, emotion, color }, 1900);
+      playToneVoice('C4', 'piano', 0, 0.5);
+      playToneVoice('E4', 'piano', 0.15, 0.5);
+      playToneVoice('G4', 'piano', 0.3, 0.5);
+      playToneVoice(['C4', 'E4', 'G4', 'C5'], 'piano', 0.5, 1.1);
       break;
     }
     case 'minor-triad': {
-      activateSource(sourceId, { label, emotion, color }, 1800);
-      playToneVoice('C4', 'piano', 0, 0.38);
-      playToneVoice('Eb4', 'piano', 0.17, 0.38);
-      playToneVoice('G4', 'piano', 0.34, 0.38);
-      playToneVoice(['C4', 'Eb4', 'G4', 'C5'], 'strings', 0.55, 1.0);
+      activateSource(sourceId, { label, emotion, color }, 2000);
+      playToneVoice('C4', 'piano', 0, 0.5);
+      playToneVoice('Eb4', 'piano', 0.17, 0.5);
+      playToneVoice('G4', 'piano', 0.34, 0.5);
+      playToneVoice(['C4', 'Eb4', 'G4', 'C5'], 'strings', 0.55, 1.2);
+      playToneVoice('Eb5', 'violin', 0.55, 1.2, 0.85);
       break;
     }
     case 'jazz-maj9': {
@@ -540,40 +630,40 @@ export async function playInlinePreset(preset: InlinePresetKey, label: string, e
       break;
     }
     case 'mixue-motif': {
-      activateSource(sourceId, { label, emotion, color }, 2600);
+      activateSource(sourceId, { label, emotion, color }, 2700);
       const notes: [string, number, number][] = [
-        ['C4', 0, 0.12], ['D4', 0.13, 0.12], ['E4', 0.26, 0.22],
-        ['G4', 0.5, 0.22], ['G4', 0.74, 0.22], ['A4', 0.98, 0.16],
-        ['G4', 1.16, 0.22], ['E4', 1.4, 0.22], ['C4', 1.64, 0.22],
-        ['D4', 1.88, 0.15], ['E4', 2.04, 0.2], ['E4', 2.26, 0.2], ['D4', 2.48, 0.35],
+        ['C4', 0, 0.16], ['D4', 0.13, 0.16], ['E4', 0.26, 0.28],
+        ['G4', 0.5, 0.28], ['G4', 0.74, 0.28], ['A4', 0.98, 0.2],
+        ['G4', 1.16, 0.28], ['E4', 1.4, 0.28], ['C4', 1.64, 0.28],
+        ['D4', 1.88, 0.18], ['E4', 2.04, 0.24], ['E4', 2.26, 0.24], ['D4', 2.48, 0.45],
       ];
       notes.forEach(([n, t, d]) => playToneVoice(n, 'piano', t, d));
-      playBassNote('C2', 0.26, 0.9);
-      playBassNote('G2', 1.64, 0.9);
+      playBassNote('C2', 0.26, 1.0);
+      playBassNote('G2', 1.64, 1.0);
       break;
     }
     case 'beethoven-fate': {
-      activateSource(sourceId, { label, emotion, color }, 2700);
+      activateSource(sourceId, { label, emotion, color }, 2800);
       const hit = (notes: string[], t: number, d: number) => {
-        playToneVoice(notes, 'brass', t, d, 0.9);
-        playToneVoice(notes, 'strings', t, d, 0.7);
+        playToneVoice(notes, 'brass', t, d, 0.95);
+        playToneVoice(notes, 'strings', t, d, 0.85);
       };
-      hit(['G3', 'G4'], 0, 0.14);
-      hit(['G3', 'G4'], 0.17, 0.14);
-      hit(['G3', 'G4'], 0.34, 0.14);
-      hit(['Eb3', 'Eb4'], 0.53, 0.72);
+      hit(['G3', 'G4'], 0, 0.15);
+      hit(['G3', 'G4'], 0.17, 0.15);
+      hit(['G3', 'G4'], 0.34, 0.15);
+      hit(['Eb3', 'Eb4'], 0.53, 0.78);
       playDrum('timpani', 0.53);
-      hit(['F3', 'F4'], 1.35, 0.14);
-      hit(['F3', 'F4'], 1.52, 0.14);
-      hit(['F3', 'F4'], 1.69, 0.14);
-      hit(['D3', 'D4'], 1.88, 0.78);
+      hit(['F3', 'F4'], 1.35, 0.15);
+      hit(['F3', 'F4'], 1.52, 0.15);
+      hit(['F3', 'F4'], 1.69, 0.15);
+      hit(['D3', 'D4'], 1.88, 0.84);
       playDrum('timpani', 1.88);
       break;
     }
     case 'pentatonic-run': {
-      activateSource(sourceId, { label, emotion, color }, 2200);
+      activateSource(sourceId, { label, emotion, color }, 2300);
       ['C4', 'D4', 'E4', 'G4', 'A4', 'C5', 'A4', 'G4', 'E4'].forEach((n, i) => {
-        playToneVoice(n, 'guqin', i * 0.19, i === 8 ? 0.9 : 0.38);
+        playToneVoice(n, 'guqin', i * 0.19, i === 8 ? 1.0 : 0.45);
       });
       break;
     }
@@ -589,44 +679,45 @@ export async function playInlinePreset(preset: InlinePresetKey, label: string, e
       break;
     }
     case 'tritone-tension': {
-      activateSource(sourceId, { label, emotion, color }, 2100);
-      playToneVoice(['B3', 'F4'], 'brass', 0, 0.9, 0.8);
-      playToneVoice(['C4', 'E4', 'G4'], 'strings', 0.98, 1.0, 0.85);
+      activateSource(sourceId, { label, emotion, color }, 2200);
+      playToneVoice(['B3', 'F4'], 'brass', 0, 0.9, 0.85);
+      playToneVoice(['C4', 'E4', 'G4'], 'strings', 0.98, 1.1, 0.9);
+      playToneVoice('E5', 'violin', 0.98, 1.1, 0.85);
       break;
     }
     case 'modulation-lift': {
-      activateSource(sourceId, { label, emotion, color }, 2400);
-      playToneVoice(['C4', 'E4', 'G4'], 'piano', 0, 0.4);
-      playToneVoice(['F4', 'A4', 'C5'], 'piano', 0.45, 0.4);
-      playToneVoice(['G4', 'B4', 'D5'], 'piano', 0.9, 0.42);
-      playToneVoice(['Db4', 'F4', 'Ab4', 'Db5'], 'piano', 1.42, 0.95);
-      playToneVoice(['Db3', 'Ab3', 'F4'], 'strings', 1.42, 0.95);
+      activateSource(sourceId, { label, emotion, color }, 2500);
+      playToneVoice(['C4', 'E4', 'G4'], 'piano', 0, 0.45);
+      playToneVoice(['F4', 'A4', 'C5'], 'piano', 0.45, 0.45);
+      playToneVoice(['G4', 'B4', 'D5'], 'piano', 0.9, 0.45);
+      playToneVoice(['Db4', 'F4', 'Ab4', 'Db5'], 'piano', 1.42, 1.0);
+      playToneVoice(['Db3', 'Ab3', 'F4'], 'strings', 1.42, 1.0);
+      playToneVoice('F5', 'violin', 1.42, 1.0, 0.85);
       playDrum('timpani', 1.42);
       break;
     }
   }
 }
 
-// Signature 2-second genre snippets for the Music DNA Tree chart
 export type GenreDNAId = 'bach' | 'pop' | 'africa' | 'blues' | 'jazz' | 'rock' | 'debussy' | 'hisaishi' | 'guqin' | 'ambient';
 
 export async function playGenreDNA(id: GenreDNAId, label: string, color: string) {
   const audioCtx = await ensureAudioUnlocked();
   if (!audioCtx) return;
 
-  activateSource(`dna-${id}`, { label: `基因溯源 · ${label}`, emotion: 'DNA 试听', color }, 2200);
+  activateSource(`dna-${id}`, { label: `基因溯源 · ${label}`, emotion: 'DNA 试听', color }, 2300);
 
   switch (id) {
     case 'bach': {
-      ['C4', 'E4', 'G4', 'C5', 'E5', 'G4', 'C5', 'E5'].forEach((n, i) => playToneVoice(n, 'piano', i * 0.14, 0.25));
-      playBassNote('C2', 0, 1.1);
+      ['C4', 'E4', 'G4', 'C5', 'E5', 'G4', 'C5', 'E5'].forEach((n, i) => playToneVoice(n, 'piano', i * 0.14, 0.35));
+      playBassNote('C2', 0, 1.2);
       break;
     }
     case 'pop': {
-      playToneVoice(['C4', 'E4', 'G4'], 'piano', 0, 0.4);
-      playToneVoice(['G3', 'B3', 'D4'], 'piano', 0.42, 0.4);
-      playToneVoice(['A3', 'C4', 'E4'], 'piano', 0.84, 0.4);
-      playToneVoice(['F3', 'A3', 'C4'], 'piano', 1.26, 0.6);
+      playToneVoice(['C4', 'E4', 'G4'], 'piano', 0, 0.45);
+      playToneVoice(['G3', 'B3', 'D4'], 'piano', 0.42, 0.45);
+      playToneVoice(['A3', 'C4', 'E4'], 'piano', 0.84, 0.45);
+      playToneVoice(['F3', 'A3', 'C4'], 'piano', 1.26, 0.65);
       playDrum('kick', 0); playDrum('snare', 0.42); playDrum('kick', 0.84); playDrum('snare', 1.26);
       break;
     }
@@ -657,28 +748,26 @@ export async function playGenreDNA(id: GenreDNAId, label: string, color: string)
       break;
     }
     case 'debussy': {
-      // Whole-tone dreamy cloud
-      ['C4', 'D4', 'E4', 'Gb4', 'Ab4', 'Bb4'].forEach((n, i) => playToneVoice(n, 'rhodes', i * 0.18, 0.8, 0.7));
+      ['C4', 'D4', 'E4', 'Gb4', 'Ab4', 'Bb4'].forEach((n, i) => playToneVoice(n, 'piano', i * 0.18, 0.95, 0.72));
       break;
     }
     case 'hisaishi': {
-      // Pentatonic bright nostalgia
-      playToneVoice(['F4', 'A4', 'C5'], 'piano', 0, 0.45);
-      playToneVoice('G5', 'piano', 0.25, 0.25);
-      playToneVoice(['G4', 'B4', 'D5'], 'piano', 0.52, 0.45);
-      playToneVoice('A5', 'piano', 0.78, 0.35);
-      playToneVoice(['E4', 'G4', 'C5', 'E5'], 'strings', 1.12, 0.9);
+      playToneVoice(['F4', 'A4', 'C5'], 'piano', 0, 0.5);
+      playToneVoice('G5', 'piano', 0.25, 0.35);
+      playToneVoice(['G4', 'B4', 'D5'], 'piano', 0.52, 0.5);
+      playToneVoice('A5', 'violin', 0.78, 0.55, 0.85);
+      playToneVoice(['E4', 'G4', 'C5', 'E5'], 'strings', 1.12, 1.0);
       break;
     }
     case 'guqin': {
-      playToneVoice('D4', 'guqin', 0, 0.7);
-      playToneVoice('E4', 'guqin', 0.42, 0.7);
-      playToneVoice('A4', 'guqin', 0.92, 1.1);
+      playToneVoice('D4', 'guqin', 0, 0.8);
+      playToneVoice('E4', 'guqin', 0.42, 0.8);
+      playToneVoice('A4', 'guqin', 0.92, 1.2);
       break;
     }
     case 'ambient': {
-      playToneVoice(['C4', 'G4', 'D5'], 'strings', 0, 1.6, 0.7);
-      playToneVoice('E5', 'rhodes', 0.75, 1.2, 0.5);
+      playToneVoice(['C4', 'G4', 'D5'], 'strings', 0, 1.6, 0.75);
+      playToneVoice('E5', 'piano', 0.75, 1.2, 0.6);
       break;
     }
   }

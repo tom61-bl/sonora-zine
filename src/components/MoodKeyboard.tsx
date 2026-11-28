@@ -71,15 +71,16 @@ const SCALES = [
 ];
 
 const TIMBRES: { id: TimbreType; label: string }[] = [
-  { id: 'guqin', label: '东方古琴' },
-  { id: 'rhodes', label: '爵士电钢' },
-  { id: 'piano', label: '温暖钢琴' },
-  { id: 'brass', label: '交响铜管' },
+  { id: 'piano', label: '🎹 施坦威钢琴' },
+  { id: 'violin', label: '🎻 小提琴' },
+  { id: 'guqin', label: '🎋 东方拨弦' },
+  { id: 'rhodes', label: '🍸 爵士电钢' },
+  { id: 'brass', label: '🎺 交响圆号' },
 ];
 
 export default function MoodKeyboard() {
   const [scaleIdx, setScaleIdx] = useState(0);
-  const [timbre, setTimbre] = useState<TimbreType>('guqin');
+  const [timbre, setTimbre] = useState<TimbreType>('piano');
   const [pressedNote, setPressedNote] = useState<string | null>(null);
 
   const scale = SCALES[scaleIdx];

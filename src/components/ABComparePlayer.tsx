@@ -117,11 +117,11 @@ export default function ABComparePlayer() {
       playDrum('hihat');
       if (i % 4 === 2) playDrum('snare');
     } else {
-      playToneVoice(p.mel, 'brass', 0, 0.4, 0.9);
-      playToneVoice(p.mel, 'piano', 0, 0.32, 0.8);
+      playToneVoice(p.mel, 'violin', 0, 0.48, 0.92);
+      playToneVoice(p.mel, 'brass', 0, 0.42, 0.8);
       if (i % 2 === 0) {
-        playToneVoice(p.tri, 'strings', 0, 0.78, 0.85);
-        playBassNote(p.bass, 0, 0.78, 0.9);
+        playToneVoice(p.tri, 'strings', 0, 0.82, 0.85);
+        playBassNote(p.bass, 0, 0.82, 0.9);
         playDrum('timpani');
       }
       if (i % 4 === 2) playDrum('clap');
