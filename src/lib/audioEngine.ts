@@ -16,7 +16,7 @@ export const audioState = atom<AudioState>({
   unlocked: false,
   isPlaying: false,
   samplesLoadedCount: 0,
-  samplesTotal: 7,
+  samplesTotal: 8,
   activeSourceId: null,
   activeLabel: '点页面上任意彩色贴纸、图表或琴键发声',
   activeEmotion: 'READY',
@@ -157,6 +157,12 @@ async function bootRealAcousticSamplers(audioCtx: AudioContext, dest: AudioNode)
         instrument: 'timpani',
         volume: 116,
         notes: ['C2', 'G2', 'C3'],
+      },
+      {
+        key: 'cello',
+        instrument: 'cello',
+        volume: 108,
+        notes: ['C2', 'Eb2', 'G2', 'C3', 'G3'],
       },
     ];
 
@@ -643,21 +649,22 @@ export async function playInlinePreset(preset: InlinePresetKey, label: string, e
       break;
     }
     case 'beethoven-fate': {
-      activateSource(sourceId, { label, emotion, color }, 2800);
-      const hit = (notes: string[], t: number, d: number) => {
-        playToneVoice(notes, 'brass', t, d, 0.95);
-        playToneVoice(notes, 'strings', t, d, 0.85);
+      activateSource(sourceId, { label, emotion, color }, 2900);
+      const hit = (notes: string[], low: string, t: number, d: number) => {
+        playToneVoice(notes, 'piano', t, d, 0.98);
+        playToneVoice(notes, 'strings', t, d, 0.72);
+        playBassNote(low, t, d, 0.92);
       };
-      hit(['G3', 'G4'], 0, 0.15);
-      hit(['G3', 'G4'], 0.17, 0.15);
-      hit(['G3', 'G4'], 0.34, 0.15);
-      hit(['Eb3', 'Eb4'], 0.53, 0.78);
-      playDrum('timpani', 0.53);
-      hit(['F3', 'F4'], 1.35, 0.15);
-      hit(['F3', 'F4'], 1.52, 0.15);
-      hit(['F3', 'F4'], 1.69, 0.15);
-      hit(['D3', 'D4'], 1.88, 0.84);
-      playDrum('timpani', 1.88);
+      hit(['G3', 'G4'], 'G2', 0, 0.16);
+      hit(['G3', 'G4'], 'G2', 0.18, 0.16);
+      hit(['G3', 'G4'], 'G2', 0.36, 0.16);
+      hit(['Eb3', 'Eb4'], 'Eb2', 0.56, 0.85);
+      playDrum('timpani', 0.56);
+      hit(['F3', 'F4'], 'F2', 1.42, 0.16);
+      hit(['F3', 'F4'], 'F2', 1.6, 0.16);
+      hit(['F3', 'F4'], 'F2', 1.78, 0.16);
+      hit(['D3', 'D4'], 'D2', 1.98, 0.9);
+      playDrum('timpani', 1.98);
       break;
     }
     case 'pentatonic-run': {
@@ -680,9 +687,11 @@ export async function playInlinePreset(preset: InlinePresetKey, label: string, e
     }
     case 'tritone-tension': {
       activateSource(sourceId, { label, emotion, color }, 2200);
-      playToneVoice(['B3', 'F4'], 'brass', 0, 0.9, 0.85);
-      playToneVoice(['C4', 'E4', 'G4'], 'strings', 0.98, 1.1, 0.9);
-      playToneVoice('E5', 'violin', 0.98, 1.1, 0.85);
+      playToneVoice(['B3', 'F4'], 'piano', 0, 0.9, 0.92);
+      playToneVoice(['B3', 'F4'], 'strings', 0, 0.9, 0.75);
+      playToneVoice(['C4', 'E4', 'G4'], 'piano', 0.98, 1.15, 0.9);
+      playToneVoice(['C4', 'E4', 'G4'], 'strings', 0.98, 1.15, 0.82);
+      playToneVoice('E5', 'violin', 0.98, 1.15, 0.85);
       break;
     }
     case 'modulation-lift': {

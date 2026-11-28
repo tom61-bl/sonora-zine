@@ -118,13 +118,12 @@ export default function ABComparePlayer() {
       if (i % 4 === 2) playDrum('snare');
     } else {
       playToneVoice(p.mel, 'violin', 0, 0.48, 0.92);
-      playToneVoice(p.mel, 'brass', 0, 0.42, 0.8);
+      playToneVoice(p.mel, 'piano', 0, 0.44, 0.88);
       if (i % 2 === 0) {
         playToneVoice(p.tri, 'strings', 0, 0.82, 0.85);
-        playBassNote(p.bass, 0, 0.82, 0.9);
+        playBassNote(p.bass, 0, 0.82, 0.92);
         playDrum('timpani');
       }
-      if (i % 4 === 2) playDrum('clap');
     }
 
     idxRef.current = (i + 1) % PHRASE.length;

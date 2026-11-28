@@ -27,9 +27,9 @@ export default function SoundStartBanner() {
         2200
       );
       ['C4', 'E4', 'G4', 'B4', 'D5', 'G5'].forEach((n, i) => {
-        playToneVoice(n, 'rhodes', i * 0.09, 0.9, 0.85);
+        playToneVoice(n, 'piano', i * 0.09, 1.1, 0.88);
       });
-      playBassNote('C2', 0, 1.3, 0.75);
+      playBassNote('C2', 0, 1.4, 0.82);
     }
     window.setTimeout(() => setPop(false), 700);
   };

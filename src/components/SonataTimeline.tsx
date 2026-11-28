@@ -28,32 +28,33 @@ const ACTS: Act[] = [
     title: '呈示部 · 命运敲门',
     en: 'EXPOSITION',
     tension: 70,
-    layers: { brass: 85, strings: 75, woodwind: 25, timpani: 70 },
-    punchline: '铜管 + 弦乐猛砸“哒哒哒—咚”四音动机，紧接着温柔第二主题出场——矛盾立起！',
+    layers: { brass: 92, strings: 75, woodwind: 25, timpani: 70 },
+    punchline: '施坦威钢琴八度强音 + 弦乐猛砸“哒哒哒—咚”四音动机，紧接着温柔第二主题出场——矛盾立起！',
     playCue: () => {
-      const hit = (notes: string[], t: number, d: number) => {
-        playToneVoice(notes, 'brass', t, d, 0.9);
-        playToneVoice(notes, 'strings', t, d, 0.75);
+      const hit = (notes: string[], low: string, t: number, d: number) => {
+        playToneVoice(notes, 'piano', t, d, 0.98);
+        playToneVoice(notes, 'strings', t, d, 0.68);
+        playBassNote(low, t, d, 0.9);
       };
-      hit(['G3', 'G4'], 0, 0.14);
-      hit(['G3', 'G4'], 0.17, 0.14);
-      hit(['G3', 'G4'], 0.34, 0.14);
-      hit(['Eb3', 'Eb4'], 0.52, 0.65);
-      playDrum('timpani', 0.52);
+      hit(['G3', 'G4'], 'G2', 0, 0.15);
+      hit(['G3', 'G4'], 'G2', 0.17, 0.15);
+      hit(['G3', 'G4'], 'G2', 0.34, 0.15);
+      hit(['Eb3', 'Eb4'], 'Eb2', 0.54, 0.72);
+      playDrum('timpani', 0.54);
 
-      hit(['F3', 'F4'], 1.28, 0.14);
-      hit(['F3', 'F4'], 1.45, 0.14);
-      hit(['F3', 'F4'], 1.62, 0.14);
-      hit(['D3', 'D4'], 1.8, 0.68);
-      playDrum('timpani', 1.8);
+      hit(['F3', 'F4'], 'F2', 1.32, 0.15);
+      hit(['F3', 'F4'], 'F2', 1.49, 0.15);
+      hit(['F3', 'F4'], 'F2', 1.66, 0.15);
+      hit(['D3', 'D4'], 'D2', 1.86, 0.76);
+      playDrum('timpani', 1.86);
 
-      // Gentle 2nd theme answer
-      playToneVoice('Bb4', 'piano', 2.55, 0.2);
-      playToneVoice('Eb5', 'piano', 2.75, 0.2);
-      playToneVoice('F5', 'piano', 2.95, 0.2);
-      playToneVoice('G5', 'piano', 3.15, 0.55);
-      playToneVoice(['Eb3', 'G3', 'Bb3'], 'strings', 2.55, 1.0, 0.65);
-      return 3850;
+      // Gentle 2nd theme answer on real piano + solo violin
+      playToneVoice('Bb4', 'piano', 2.65, 0.28);
+      playToneVoice('Eb5', 'piano', 2.86, 0.28);
+      playToneVoice('F5', 'piano', 3.07, 0.28);
+      playToneVoice('G5', 'piano', 3.28, 0.65);
+      playToneVoice(['Eb3', 'G3', 'Bb3'], 'strings', 2.65, 1.1, 0.65);
+      return 3980;
     },
   },
   {
@@ -62,29 +63,29 @@ const ACTS: Act[] = [
     title: '展开部 · 风暴厮杀',
     en: 'DEVELOPMENT',
     tension: 96,
-    layers: { brass: 98, strings: 95, woodwind: 45, timpani: 95 },
-    punchline: '动机被撕碎、疯狂转调、减七和弦碰撞——全乐队像雷暴一样把张力推到 96%！',
+    layers: { brass: 98, strings: 94, woodwind: 42, timpani: 95 },
+    punchline: '动机被撕碎、钢琴与弦乐疯狂转调撞击、减七和弦翻涌——戏剧张力一路飙升到 96%！',
     playCue: () => {
-      const hits: [string[], number, number][] = [
-        [['F3', 'Ab3', 'C4'], 0, 0.13],
-        [['F3', 'Ab3', 'C4'], 0.15, 0.13],
-        [['F3', 'Ab3', 'C4'], 0.3, 0.13],
-        [['D3', 'Ab3', 'B3'], 0.48, 0.4],
-        [['G3', 'B3', 'D4'], 0.94, 0.13],
-        [['G3', 'B3', 'D4'], 1.09, 0.13],
-        [['G3', 'B3', 'D4'], 1.24, 0.13],
-        [['Ab3', 'C4', 'Eb4'], 1.42, 0.42],
-        [['B3', 'D4', 'F4', 'Ab4'], 1.92, 0.85],
+      const hits: [string[], string, number, number][] = [
+        [['F3', 'Ab3', 'C4', 'F4'], 'F2', 0, 0.15],
+        [['F3', 'Ab3', 'C4', 'F4'], 'F2', 0.16, 0.15],
+        [['F3', 'Ab3', 'C4', 'F4'], 'F2', 0.32, 0.15],
+        [['D3', 'Ab3', 'B3', 'F4'], 'D2', 0.5, 0.45],
+        [['G3', 'B3', 'D4', 'G4'], 'G2', 0.98, 0.15],
+        [['G3', 'B3', 'D4', 'G4'], 'G2', 1.14, 0.15],
+        [['G3', 'B3', 'D4', 'G4'], 'G2', 1.3, 0.15],
+        [['Ab3', 'C4', 'Eb4', 'Ab4'], 'Ab2', 1.48, 0.48],
+        [['B3', 'D4', 'F4', 'Ab4'], 'G2', 2.0, 0.95],
       ];
-      hits.forEach(([n, t, d]) => {
-        playToneVoice(n, 'brass', t, d, 0.92);
-        playToneVoice(n, 'strings', t, d, 0.8);
+      hits.forEach(([n, low, t, d]) => {
+        playToneVoice(n, 'piano', t, d, 0.96);
+        playToneVoice(n, 'strings', t, d, 0.76);
+        playBassNote(low, t, d, 0.88);
       });
-      playDrum('timpani', 0.48);
-      playDrum('timpani', 1.42);
-      playDrum('timpani', 1.92);
-      playBassNote('G1', 1.92, 0.9, 0.9);
-      return 2950;
+      playDrum('timpani', 0.5);
+      playDrum('timpani', 1.48);
+      playDrum('timpani', 2.0);
+      return 3100;
     },
   },
   {
@@ -93,23 +94,24 @@ const ACTS: Act[] = [
     title: '再现部 · 孤独双簧管',
     en: 'RECAPITULATION',
     tension: 44,
-    layers: { brass: 30, strings: 35, woodwind: 96, timpani: 20 },
-    punchline: '急刹车！轰鸣突然消失，只剩一把孤独的双簧管在废墟里轻叹——全曲最催泪留白！',
+    layers: { brass: 38, strings: 32, woodwind: 96, timpani: 20 },
+    punchline: '急刹车！钢琴强音轰鸣突然消失，只剩一把真实双簧管在废墟里轻叹——全曲最催泪留白！',
     playCue: () => {
-      playToneVoice(['G3', 'G4'], 'brass', 0, 0.14, 0.85);
-      playToneVoice(['G3', 'G4'], 'brass', 0.16, 0.14, 0.85);
-      playToneVoice(['G3', 'G4'], 'brass', 0.32, 0.14, 0.85);
-      playToneVoice(['Eb3', 'Eb4'], 'brass', 0.5, 0.55, 0.85);
-      // Sudden lonely oboe solo!
+      playToneVoice(['G3', 'G4'], 'piano', 0, 0.15, 0.95);
+      playToneVoice(['G3', 'G4'], 'piano', 0.17, 0.15, 0.95);
+      playToneVoice(['G3', 'G4'], 'piano', 0.34, 0.15, 0.95);
+      playToneVoice(['Eb3', 'Eb4'], 'piano', 0.52, 0.62, 0.95);
+      playBassNote('Eb2', 0.52, 0.62, 0.88);
+      // Sudden lonely real Oboe solo!
       const solo: [string, number, number][] = [
-        ['G4', 1.25, 0.42],
-        ['Ab4', 1.72, 0.22],
-        ['G4', 1.98, 0.22],
-        ['F4', 2.24, 0.24],
-        ['Eb4', 2.52, 0.85],
+        ['G4', 1.3, 0.45],
+        ['Ab4', 1.78, 0.24],
+        ['G4', 2.05, 0.24],
+        ['F4', 2.32, 0.26],
+        ['Eb4', 2.62, 0.95],
       ];
-      solo.forEach(([n, t, d]) => playToneVoice(n, 'woodwind', t, d, 0.9));
-      return 3550;
+      solo.forEach(([n, t, d]) => playToneVoice(n, 'woodwind', t, d, 0.92));
+      return 3700;
     },
   },
   {
@@ -118,18 +120,23 @@ const ACTS: Act[] = [
     title: '尾声 · 英雄凯旋',
     en: 'CODA',
     tension: 92,
-    layers: { brass: 96, strings: 92, woodwind: 70, timpani: 98 },
-    punchline: '小调翻盘大调！定音鼓连锤 + 铜管冲破云层，完成从挣扎到胜利的终极升华。',
+    layers: { brass: 96, strings: 92, woodwind: 68, timpani: 98 },
+    punchline: '小调翻盘大调！定音鼓连锤 + 钢琴与小提琴齐奏冲破云层，完成从挣扎到胜利的终极升华。',
     playCue: () => {
-      playToneVoice(['C3', 'G3', 'C4', 'Eb4'], 'strings', 0, 0.45, 0.85);
+      playToneVoice(['C3', 'G3', 'C4', 'Eb4'], 'piano', 0, 0.5, 0.92);
+      playToneVoice(['C3', 'G3', 'C4', 'Eb4'], 'strings', 0, 0.5, 0.78);
       playDrum('timpani', 0);
-      playToneVoice(['G3', 'B3', 'D4', 'G4'], 'brass', 0.48, 0.45, 0.9);
-      playDrum('timpani', 0.48);
-      playToneVoice(['C3', 'G3', 'C4', 'E4'], 'strings', 0.96, 0.45, 0.92);
-      playToneVoice(['C3', 'G3', 'C4', 'E4', 'G4'], 'brass', 1.44, 1.0, 0.98);
-      playBassNote('C2', 1.44, 1.1, 0.95);
-      playDrum('timpani', 1.44);
-      return 2700;
+      playToneVoice(['G3', 'B3', 'D4', 'G4'], 'piano', 0.5, 0.5, 0.95);
+      playToneVoice(['G3', 'B3', 'D4', 'G4'], 'strings', 0.5, 0.5, 0.8);
+      playDrum('timpani', 0.5);
+      playToneVoice(['C3', 'G3', 'C4', 'E4'], 'piano', 1.0, 0.52, 0.96);
+      playToneVoice('E5', 'violin', 1.0, 0.52, 0.88);
+      playToneVoice(['C3', 'G3', 'C4', 'E4', 'G4', 'C5'], 'piano', 1.5, 1.15, 1.0);
+      playToneVoice(['C3', 'G3', 'C4', 'E4'], 'strings', 1.5, 1.15, 0.88);
+      playToneVoice('C5', 'violin', 1.5, 1.15, 0.92);
+      playBassNote('C2', 1.5, 1.15, 0.95);
+      playDrum('timpani', 1.5);
+      return 2850;
     },
   },
 ];
@@ -275,9 +282,9 @@ export default function SonataTimeline() {
         <div className="mt-5 pt-5 border-t border-white/10 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
           <div className="md:col-span-6 grid grid-cols-2 gap-3">
             {[
-              { name: '🎺 铜管 Brass', val: current.layers.brass, color: '#F5D82B' },
+              { name: '🎹 钢琴 Piano', val: current.layers.brass, color: '#F5D82B' },
               { name: '🎻 弦乐 Strings', val: current.layers.strings, color: '#FF7A59' },
-              { name: '🎷 木管 Woodwind', val: current.layers.woodwind, color: '#93C5FD' },
+              { name: '🎷 双簧管 Oboe', val: current.layers.woodwind, color: '#93C5FD' },
               { name: '🥁 定音鼓 Timpani', val: current.layers.timpani, color: '#F9A8D4' },
             ].map((bar) => (
               <div key={bar.name}>
