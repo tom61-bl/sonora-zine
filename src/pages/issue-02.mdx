@@ -87,11 +87,11 @@ import InstrumentQuizAndScrapbook from '../components/issue02/InstrumentQuizAndS
 
 {/* ==================== SIX PARALLEL INSTRUMENT FAMILIES ==================== */}
 <FamilyRelayStage client:load familyId="strings" />
-<FamilyRelayStage client:load familyId="woodwinds" />
-<FamilyRelayStage client:load familyId="brass" />
-<FamilyRelayStage client:load familyId="keys" />
-<FamilyRelayStage client:load familyId="percussion" />
-<FamilyRelayStage client:load familyId="rock" />
+<FamilyRelayStage client:visible familyId="woodwinds" />
+<FamilyRelayStage client:visible familyId="brass" />
+<FamilyRelayStage client:visible familyId="keys" />
+<FamilyRelayStage client:visible familyId="percussion" />
+<FamilyRelayStage client:visible familyId="rock" />
 
 {/* ==================== INTERACTIVE TOOL: MELODY × INSTRUMENT JUKEBOX ==================== */}
 <section
@@ -112,7 +112,7 @@ import InstrumentQuizAndScrapbook from '../components/issue02/InstrumentQuizAndS
       <span class="font-hand text-3xl text-[#275851] -rotate-2">Jazz · Pop · Classical!</span>
     </div>
 
-    <MelodyTimbrePlayer client:load />
+    <MelodyTimbrePlayer client:visible />
   </div>
 </section>
 
@@ -137,7 +137,7 @@ import InstrumentQuizAndScrapbook from '../components/issue02/InstrumentQuizAndS
       </div>
     </div>
 
-    <ChemistryLab client:load />
+    <ChemistryLab client:visible />
   </div>
 </section>
 
@@ -148,7 +148,7 @@ import InstrumentQuizAndScrapbook from '../components/issue02/InstrumentQuizAndS
   style="background: linear-gradient(180deg, #1E131D 0%, #120B12 100%);"
 >
   <div class="max-w-5xl mx-auto">
-    <InstrumentQuizAndScrapbook client:load />
+    <InstrumentQuizAndScrapbook client:visible />
 
     <footer class="mt-20 pt-8 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 text-xs font-mono-tech text-[#F3EDE0]/70">
       <div class="flex items-center gap-2">

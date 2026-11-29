@@ -3,7 +3,7 @@ import { Volume2, Award, ExternalLink, Check, RotateCcw } from 'lucide-react';
 import {
   activateSource,
   ensureAudioUnlocked,
-  ensureInstrumentLoaded,
+  ensureInstrumentFast,
   playToneVoice,
   type TimbreType,
 } from '../../lib/audioEngine';
@@ -126,7 +126,7 @@ export default function InstrumentQuizAndScrapbook() {
 
   const playQuestion = async (q: Question) => {
     await ensureAudioUnlocked();
-    await ensureInstrumentLoaded(q.answerId);
+    await ensureInstrumentFast(q.answerId, 1200);
     activateSource(`quiz-${q.id}`, { label: `盲听考场 · 第 ${q.id} 题`, emotion: 'QUIZ', color: q.color }, 2200);
     q.notes.forEach((n, i) => {
       playToneVoice(n, q.answerId, i * 0.3, i === q.notes.length - 1 ? 0.75 : 0.34, 0.9);

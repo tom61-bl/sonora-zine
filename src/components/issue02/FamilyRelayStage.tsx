@@ -3,7 +3,7 @@ import { Play, Square, Repeat, Loader2 } from 'lucide-react';
 import {
   activateSource,
   ensureAudioUnlocked,
-  ensureInstrumentLoaded,
+  ensureInstrumentFast,
   markSourceStopped,
   playToneVoice,
   preloadInstruments,
@@ -75,7 +75,7 @@ export default function FamilyRelayStage({ familyId }: Props) {
     const inst = family.instruments[instIdx];
     setLoading(true);
     await ensureAudioUnlocked();
-    await ensureInstrumentLoaded(inst.id);
+    await ensureInstrumentFast(inst.id, 1200);
     setLoading(false);
 
     const pat = family.rhythms[rIdx];

@@ -84,39 +84,40 @@ let smplrModuleCache: typeof import('smplr') | null = null;
 let smplrStorage: any = undefined;
 let coreBootStarted = false;
 
+// Lightweight 3-4 anchor notes per instrument on FluidR3_GM (~45-90KB per instrument -> <0.6s load!)
 const SOUNDFONT_MAP: Record<string, { instrument: string; volume: number; notes: string[] }> = {
-  violin: { instrument: 'violin', volume: 108, notes: ['G3', 'C4', 'E4', 'G4', 'C5', 'E5', 'G5'] },
-  viola: { instrument: 'viola', volume: 110, notes: ['C3', 'G3', 'C4', 'E4', 'G4', 'C5'] },
-  cello: { instrument: 'cello', volume: 112, notes: ['C2', 'G2', 'C3', 'E3', 'G3', 'C4'] },
-  contrabass: { instrument: 'contrabass', volume: 118, notes: ['E1', 'A1', 'C2', 'E2', 'G2', 'C3'] },
-  strings: { instrument: 'string_ensemble_1', volume: 98, notes: ['C3', 'G3', 'C4', 'E4', 'G4', 'C5'] },
-  harp: { instrument: 'orchestral_harp', volume: 110, notes: ['C3', 'G3', 'C4', 'E4', 'G4', 'C5', 'G5'] },
+  violin: { instrument: 'violin', volume: 108, notes: ['G3', 'E4', 'C5', 'G5'] },
+  viola: { instrument: 'viola', volume: 110, notes: ['C3', 'C4', 'G4'] },
+  cello: { instrument: 'cello', volume: 112, notes: ['C2', 'C3', 'G3'] },
+  contrabass: { instrument: 'contrabass', volume: 118, notes: ['E1', 'C2', 'G2'] },
+  strings: { instrument: 'string_ensemble_1', volume: 98, notes: ['C3', 'C4', 'G4'] },
+  harp: { instrument: 'orchestral_harp', volume: 110, notes: ['C3', 'C4', 'G4', 'C5'] },
 
-  piccolo: { instrument: 'piccolo', volume: 96, notes: ['C5', 'E5', 'G5', 'C6', 'E6'] },
-  flute: { instrument: 'flute', volume: 108, notes: ['C4', 'E4', 'G4', 'C5', 'E5', 'G5'] },
-  clarinet: { instrument: 'clarinet', volume: 106, notes: ['G3', 'C4', 'E4', 'G4', 'C5', 'E5'] },
-  oboe: { instrument: 'oboe', volume: 106, notes: ['C4', 'Eb4', 'G4', 'Bb4', 'C5', 'E5'] },
-  bassoon: { instrument: 'bassoon', volume: 114, notes: ['C2', 'G2', 'C3', 'E3', 'G3', 'C4'] },
+  piccolo: { instrument: 'piccolo', volume: 96, notes: ['C5', 'G5', 'C6'] },
+  flute: { instrument: 'flute', volume: 108, notes: ['C4', 'G4', 'C5'] },
+  clarinet: { instrument: 'clarinet', volume: 106, notes: ['G3', 'E4', 'C5'] },
+  oboe: { instrument: 'oboe', volume: 106, notes: ['C4', 'G4', 'C5'] },
+  bassoon: { instrument: 'bassoon', volume: 114, notes: ['C2', 'C3', 'G3'] },
 
-  trumpet: { instrument: 'trumpet', volume: 106, notes: ['G3', 'C4', 'E4', 'G4', 'C5', 'E5'] },
-  french_horn: { instrument: 'french_horn', volume: 110, notes: ['C3', 'Eb3', 'G3', 'C4', 'Eb4', 'G4'] },
-  trombone: { instrument: 'trombone', volume: 110, notes: ['G2', 'C3', 'E3', 'G3', 'C4'] },
-  tuba: { instrument: 'tuba', volume: 118, notes: ['C1', 'G1', 'C2', 'E2', 'G2', 'C3'] },
+  trumpet: { instrument: 'trumpet', volume: 106, notes: ['C4', 'G4', 'C5'] },
+  french_horn: { instrument: 'french_horn', volume: 110, notes: ['C3', 'G3', 'C4'] },
+  trombone: { instrument: 'trombone', volume: 110, notes: ['G2', 'E3', 'C4'] },
+  tuba: { instrument: 'tuba', volume: 118, notes: ['C1', 'C2', 'G2'] },
 
-  harpsichord: { instrument: 'harpsichord', volume: 106, notes: ['C3', 'G3', 'C4', 'E4', 'G4', 'C5'] },
-  organ: { instrument: 'church_organ', volume: 104, notes: ['C2', 'G2', 'C3', 'E3', 'G3', 'C4', 'G4'] },
-  celesta: { instrument: 'celesta', volume: 112, notes: ['C4', 'E4', 'G4', 'C5', 'E5', 'G5'] },
-  guqin: { instrument: 'koto', volume: 108, notes: ['C3', 'G3', 'C4', 'E4', 'G4', 'C5', 'E5'] },
+  harpsichord: { instrument: 'harpsichord', volume: 106, notes: ['C3', 'C4', 'G4'] },
+  organ: { instrument: 'church_organ', volume: 104, notes: ['C2', 'C3', 'C4'] },
+  celesta: { instrument: 'celesta', volume: 112, notes: ['C4', 'C5', 'G5'] },
+  guqin: { instrument: 'koto', volume: 108, notes: ['C3', 'C4', 'G4', 'C5'] },
 
-  timpani: { instrument: 'timpani', volume: 118, notes: ['C2', 'F2', 'G2', 'C3'] },
-  marimba: { instrument: 'marimba', volume: 114, notes: ['C3', 'G3', 'C4', 'E4', 'G4', 'C5'] },
-  vibraphone: { instrument: 'vibraphone', volume: 108, notes: ['C4', 'E4', 'G4', 'C5', 'E5'] },
-  tubular_bells: { instrument: 'tubular_bells', volume: 110, notes: ['C4', 'E4', 'G4', 'C5'] },
+  timpani: { instrument: 'timpani', volume: 118, notes: ['C2', 'G2'] },
+  marimba: { instrument: 'marimba', volume: 114, notes: ['C3', 'C4', 'G4'] },
+  vibraphone: { instrument: 'vibraphone', volume: 108, notes: ['C4', 'G4', 'C5'] },
+  tubular_bells: { instrument: 'tubular_bells', volume: 110, notes: ['C4', 'G4', 'C5'] },
 
-  acoustic_guitar: { instrument: 'acoustic_guitar_steel', volume: 110, notes: ['E2', 'A2', 'D3', 'G3', 'C4', 'E4', 'G4'] },
-  clean_guitar: { instrument: 'electric_guitar_clean', volume: 108, notes: ['E2', 'A2', 'D3', 'G3', 'C4', 'E4', 'G4'] },
-  distortion_guitar: { instrument: 'distortion_guitar', volume: 102, notes: ['E2', 'G2', 'A2', 'C3', 'E3', 'G3', 'A3', 'C4', 'E4'] },
-  electric_bass: { instrument: 'electric_bass_finger', volume: 118, notes: ['E1', 'G1', 'A1', 'C2', 'E2', 'G2', 'A2', 'C3'] },
+  acoustic_guitar: { instrument: 'acoustic_guitar_steel', volume: 110, notes: ['A2', 'G3', 'E4'] },
+  clean_guitar: { instrument: 'electric_guitar_clean', volume: 108, notes: ['A2', 'G3', 'E4'] },
+  distortion_guitar: { instrument: 'distortion_guitar', volume: 102, notes: ['E2', 'E3', 'C4'] },
+  electric_bass: { instrument: 'electric_bass_finger', volume: 118, notes: ['E1', 'C2', 'A2'] },
 };
 
 const SEMITONES: Record<string, number> = {
@@ -200,8 +201,8 @@ export async function ensureInstrumentLoaded(timbre: TimbreType): Promise<boolea
           volume: 112,
           decayTime: 0.6,
           notesToLoad: {
-            notes: ['C2', 'G2', 'C3', 'E3', 'G3', 'C4', 'E4', 'G4', 'B4', 'C5', 'E5', 'G5'],
-            velocityRange: [76, 118],
+            notes: ['C2', 'C3', 'C4', 'G4', 'C5', 'G5'],
+            velocityRange: [84, 114],
             fallback: 'nearest',
           },
         });
@@ -211,7 +212,7 @@ export async function ensureInstrumentLoaded(timbre: TimbreType): Promise<boolea
         const spec = SOUNDFONT_MAP[key];
         if (!spec) return;
         const sf = mod.Soundfont(audioCtx, {
-          kit: 'MusyngKite',
+          kit: 'FluidR3_GM',
           instrument: spec.instrument,
           destination: masterGain,
           storage: smplrStorage,
@@ -240,18 +241,31 @@ export async function ensureInstrumentLoaded(timbre: TimbreType): Promise<boolea
   return !!samplerReady.get(key);
 }
 
-export async function preloadInstruments(timbres: TimbreType[]) {
+export async function ensureInstrumentFast(timbre: TimbreType, maxWaitMs = 1200): Promise<boolean> {
+  const key = normalizeTimbreKey(timbre);
+  if (key === 'rhodes' || key === 'djembe' || key === 'rock_drums' || samplerReady.get(key)) return true;
+  return Promise.race([
+    ensureInstrumentLoaded(timbre),
+    new Promise<boolean>((resolve) => window.setTimeout(() => resolve(false), maxWaitMs)),
+  ]);
+}
+
+export async function preloadInstruments(timbres: TimbreType[], maxWaitMs = 1500) {
   await ensureAudioUnlocked();
-  await Promise.allSettled(timbres.map((t) => ensureInstrumentLoaded(t)));
+  await Promise.race([
+    Promise.allSettled(timbres.map((t) => ensureInstrumentLoaded(t))),
+    new Promise<void>((resolve) => window.setTimeout(resolve, maxWaitMs)),
+  ]);
 }
 
 function bootCoreSamplers() {
   if (coreBootStarted) return;
   coreBootStarted = true;
-  const core: TimbreType[] = ['piano', 'violin', 'strings', 'cello', 'french_horn', 'oboe', 'guqin', 'timpani'];
-  core.forEach((t) => {
-    void ensureInstrumentLoaded(t);
-  });
+  // Do NOT flood 8 instruments at once! Only warm up piano quietly after 1.5s if idle,
+  // so whatever instrument the user actually clicked gets 100% of network bandwidth first.
+  window.setTimeout(() => {
+    void ensureInstrumentLoaded('piano');
+  }, 1500);
 }
 
 export async function ensureAudioUnlocked(): Promise<AudioContext | null> {
@@ -627,7 +641,7 @@ export function playDrum(type: 'kick' | 'snare' | 'hihat' | 'clap' | 'timpani', 
 export async function playConcertTuning() {
   const audioCtx = await ensureAudioUnlocked();
   if (!audioCtx) return;
-  await Promise.allSettled([ensureInstrumentLoaded('oboe'), ensureInstrumentLoaded('strings'), ensureInstrumentLoaded('violin')]);
+  await preloadInstruments(['oboe', 'strings', 'violin'], 1200);
   activateSource('concert-tuning', { label: '音乐厅开场仪式 · 双簧管吹响标准音 A440 → 弦乐齐声调音', emotion: 'A440 调音', color: '#8F262E' }, 3100);
   playToneVoice('A4', 'oboe', 0, 1.4, 0.9);
   playToneVoice(['A3', 'E4', 'A4'], 'strings', 0.85, 1.8, 0.78);

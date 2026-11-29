@@ -3,7 +3,7 @@ import { Play, Square, Loader2, Shuffle } from 'lucide-react';
 import {
   activateSource,
   ensureAudioUnlocked,
-  ensureInstrumentLoaded,
+  ensureInstrumentFast,
   markSourceStopped,
   playToneVoice,
   registerStopHandler,
@@ -187,7 +187,7 @@ export default function MelodyTimbrePlayer() {
 
     setLoading(true);
     await ensureAudioUnlocked();
-    await ensureInstrumentLoaded(inst.id);
+    await ensureInstrumentFast(inst.id, 1200);
     setLoading(false);
 
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
@@ -216,7 +216,7 @@ export default function MelodyTimbrePlayer() {
     instRef.current = inst;
     setLoading(true);
     await ensureAudioUnlocked();
-    await ensureInstrumentLoaded(inst.id);
+    await ensureInstrumentFast(inst.id, 1200);
     setLoading(false);
 
     if (!playingRef.current) {
