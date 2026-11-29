@@ -10,6 +10,8 @@ export interface CanonicalTrack {
   bilibiliQuery: string;
   youtubeQuery: string;
   localAudioFile: string;
+  previewUrl: string;
+  artworkUrl: string;
   tag: string;
 }
 
@@ -95,37 +97,43 @@ export const CANONICAL_TRACKS: Record<GenreId, CanonicalTrack[]> = {
     {
       id: 'bach-bwv1007',
       title: '《G 大调第一无伴奏大提琴组曲》前奏曲 BWV 1007',
-      artist: '巴赫 · 推荐卡萨尔斯 / 马友友录音',
+      artist: '巴赫 · 马友友大提琴实录',
       year: 'c.1720',
       cueTime: '00:00 — 01:10',
       listeningNote: '留意单旋律大提琴如何用连绵分解琶音，在人耳里同时撑起低音根音与上方和声两层空间。',
       bilibiliQuery: '巴赫 G大调第一无伴奏大提琴组曲 马友友',
       youtubeQuery: 'Bach Cello Suite No 1 Prelude Yo-Yo Ma',
       localAudioFile: 'bach-bwv1007.mp3',
+      previewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/92/5e/0a/925e0a0d-f33d-a493-f50a-2fa9bcbdd746/mzaf_352011344661116690.plus.aac.p.m4a',
+      artworkUrl: 'https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/0c/f5/ed/0cf5ed24-02ba-03f4-8c83-ff41dcba5be3/884977621860.jpg/100x100bb.jpg',
       tag: '巴洛克复调',
     },
     {
       id: 'beethoven-sym5',
       title: '《c 小调第五交响曲》第一乐章 Op.67',
-      artist: '贝多芬 · 推荐小克莱伯指挥维也纳爱乐',
+      artist: '贝多芬 · 小克莱伯指挥维也纳爱乐',
       year: '1808',
       cueTime: '03:00 附近',
       listeningNote: '全乐队在急促撞击后突然收声，双簧管在彻底寂静里吹出一段短暂却刺骨的孤独独白。',
       bilibiliQuery: '贝多芬第五交响曲 小克莱伯 维也纳爱乐',
       youtubeQuery: 'Beethoven Symphony 5 Carlos Kleiber Vienna Philharmonic',
       localAudioFile: 'beethoven-sym5.mp3',
+      previewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/db/19/f5/db19f52a-08d9-1ef4-74bd-c49ccd58ad50/mzaf_11373277724482988321.plus.aac.p.m4a',
+      artworkUrl: 'https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/b7/b0/a5/b7b0a5d5-e487-4dcb-f0b5-04d16c78f693/22UMGIM89320.rgb.jpg/100x100bb.jpg',
       tag: '古典奏鸣曲式',
     },
     {
       id: 'debussy-lamer',
       title: '《大海》第一乐章《从黎明到正午的海上》',
-      artist: '德彪西 · 推荐阿巴多 / 布列兹指挥版',
+      artist: '德彪西 · 阿巴多指挥琉森节日管弦乐团',
       year: '1905',
       cueTime: '02:15 — 04:00',
       listeningNote: '听法国印象派如何放弃直白主旋律，改用木管碎片、竖琴水纹与弦乐颤音拼出海面光影。',
       bilibiliQuery: '德彪西 大海 阿巴多',
       youtubeQuery: 'Debussy La Mer Claudio Abbado',
       localAudioFile: 'debussy-lamer.mp3',
+      previewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/44/a3/5f/44a35f25-a448-2428-dc0a-c050eabced27/mzaf_11675513778415829055.plus.aac.p.m4a',
+      artworkUrl: 'https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/7f/27/8a/7f278a9c-f0ad-2b1d-52b3-7f027e0e41d9/07UMGIM11265.rgb.jpg/100x100bb.jpg',
       tag: '印象派色块',
     },
   ],
@@ -140,6 +148,8 @@ export const CANONICAL_TRACKS: Record<GenreId, CanonicalTrack[]> = {
       bilibiliQuery: 'Miles Davis So What Kind of Blue',
       youtubeQuery: 'Miles Davis So What official audio',
       localAudioFile: 'miles-sowhat.mp3',
+      previewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/54/e8/0a/54e80a8b-1d60-6b59-e908-6fd65c4ff783/mzaf_2469862574651846302.plus.aac.p.m4a',
+      artworkUrl: 'https://is1-ssl.mzstatic.com/image/thumb/Music/7f/9f/d6/mzi.vtnaewef.jpg/100x100bb.jpg',
       tag: '调式爵士',
     },
     {
@@ -152,6 +162,8 @@ export const CANONICAL_TRACKS: Record<GenreId, CanonicalTrack[]> = {
       bilibiliQuery: 'Dave Brubeck Take Five 原版',
       youtubeQuery: 'Dave Brubeck Take Five official',
       localAudioFile: 'brubeck-takefive.mp3',
+      previewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview123/v4/b6/dc/9c/b6dc9c11-2180-3e5d-eec1-154b60cf2d71/mzaf_212953303484588533.plus.aac.p.m4a',
+      artworkUrl: 'https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/7a/e3/06/7ae30672-0c73-a4d4-0a74-624eefc2843b/dj.ytdbjvto.jpg/100x100bb.jpg',
       tag: '5/4 奇数摇摆',
     },
     {
@@ -164,6 +176,8 @@ export const CANONICAL_TRACKS: Record<GenreId, CanonicalTrack[]> = {
       bilibiliQuery: 'Bill Evans Waltz for Debby Village Vanguard',
       youtubeQuery: 'Bill Evans Trio Waltz for Debby 1961',
       localAudioFile: 'evans-debby.mp3',
+      previewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ae/17/11/ae1711e1-7ffe-7b30-3f4f-c78317420680/mzaf_16522061115425350454.plus.aac.p.m4a',
+      artworkUrl: 'https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/c5/be/2e/c5be2e1a-3783-0d3b-3342-c8b7a1f06a67/09CMGIM01516.rgb.jpg/100x100bb.jpg',
       tag: '室内乐三重奏',
     },
   ],
@@ -178,6 +192,8 @@ export const CANONICAL_TRACKS: Record<GenreId, CanonicalTrack[]> = {
       bilibiliQuery: 'The Beatles A Day in the Life',
       youtubeQuery: 'The Beatles A Day in the Life remastered',
       localAudioFile: 'beatles-aday.mp3',
+      previewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2b/59/67/2b5967b0-a5ee-bf1c-2898-180985b27caa/mzaf_2648972463908296657.plus.aac.p.m4a',
+      artworkUrl: 'https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/6f/79/8d/6f798d84-7475-8525-fc91-f7b51b2b5a9b/00602567725428.rgb.jpg/100x100bb.jpg',
       tag: '录音室艺术摇滚',
     },
     {
@@ -190,6 +206,8 @@ export const CANONICAL_TRACKS: Record<GenreId, CanonicalTrack[]> = {
       bilibiliQuery: 'Pink Floyd Time Dark Side of the Moon',
       youtubeQuery: 'Pink Floyd Time official audio',
       localAudioFile: 'pinkfloyd-time.mp3',
+      previewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a2/73/36/a27336b7-07c8-207a-74fd-9926910f9903/mzaf_10065953245083721782.plus.aac.p.m4a',
+      artworkUrl: 'https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3e/76/b0/3e76b0e3-762b-2286-a019-8afb19cee541/886445635829.jpg/100x100bb.jpg',
       tag: '前卫概念专辑',
     },
     {
@@ -202,6 +220,8 @@ export const CANONICAL_TRACKS: Record<GenreId, CanonicalTrack[]> = {
       bilibiliQuery: 'Queen Bohemian Rhapsody 官方',
       youtubeQuery: 'Queen Bohemian Rhapsody official video',
       localAudioFile: 'queen-bohemian.mp3',
+      previewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4b/83/09/4b8309c3-e3b2-10bd-ea80-ec017d832503/mzaf_9752264660400108875.plus.aac.p.m4a',
+      artworkUrl: 'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8b/0a/ea/8b0aea60-6f4a-195b-5958-cdf459c2333b/602527644271.jpg/100x100bb.jpg',
       tag: '摇滚歌剧',
     },
   ],
@@ -216,6 +236,8 @@ export const CANONICAL_TRACKS: Record<GenreId, CanonicalTrack[]> = {
       bilibiliQuery: 'Michael Jackson Billie Jean 官方',
       youtubeQuery: 'Michael Jackson Billie Jean official video',
       localAudioFile: 'mj-billiejean.mp3',
+      previewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/dc/bc/8a/dcbc8a3e-4ce1-c00d-cc02-eda2212053c7/mzaf_8347559338388601510.plus.aac.p.m4a',
+      artworkUrl: 'https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/32/4f/fd/324ffda2-9e51-8f6a-0c2d-c6fd2b41ac55/074643811224.jpg/100x100bb.jpg',
       tag: '流行制作范本',
     },
     {
@@ -228,6 +250,8 @@ export const CANONICAL_TRACKS: Record<GenreId, CanonicalTrack[]> = {
       bilibiliQuery: 'Marvin Gaye Whats Going On',
       youtubeQuery: 'Marvin Gaye Whats Going On official audio',
       localAudioFile: 'marvin-whatsgoingon.mp3',
+      previewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/08/f3/f4/08f3f452-b24f-e25b-92bc-15850f1bdc6a/mzaf_14002930736666872327.plus.aac.p.m4a',
+      artworkUrl: 'https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/76/36/2d/76362d74-cb7a-8ef9-104e-cde1d858e9a9/20UMGIM95279.rgb.jpg/100x100bb.jpg',
       tag: '灵歌与 R&B',
     },
     {
@@ -240,6 +264,8 @@ export const CANONICAL_TRACKS: Record<GenreId, CanonicalTrack[]> = {
       bilibiliQuery: 'Kendrick Lamar Alright',
       youtubeQuery: 'Kendrick Lamar Alright official audio',
       localAudioFile: 'kendrick-alright.mp3',
+      previewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3b/27/4e/3b274eab-c2de-84c5-a68d-4f78f3269bac/mzaf_16117050990489545534.plus.aac.p.m4a',
+      artworkUrl: 'https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/b5/a6/91/b5a69171-5232-3d5b-9c15-8963802f83dd/15UMGIM15814.rgb.jpg/100x100bb.jpg',
       tag: '当代爵士嘻哈',
     },
   ],
@@ -254,6 +280,8 @@ export const CANONICAL_TRACKS: Record<GenreId, CanonicalTrack[]> = {
       bilibiliQuery: '管平湖 流水 古琴 原版录音',
       youtubeQuery: 'Guan Pinghu Flowing Water Guqin',
       localAudioFile: 'guan-liushui.mp3',
+      previewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bc/ee/c7/bceec7f9-f142-9479-a84b-9b4febb1d404/mzaf_14830094778466662743.plus.aac.p.m4a',
+      artworkUrl: 'https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a5/3c/b8/a53cb8cb-d25b-354c-de9c-6faa8838751e/mzi.swodudty.jpg/100x100bb.jpg',
       tag: '东亚古琴美学',
     },
     {
@@ -266,6 +294,8 @@ export const CANONICAL_TRACKS: Record<GenreId, CanonicalTrack[]> = {
       bilibiliQuery: 'Piazzolla Libertango 1974 原版',
       youtubeQuery: 'Astor Piazzolla Libertango 1974 original',
       localAudioFile: 'piazzolla-libertango.mp3',
+      previewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/6c/f6/92/6cf692c3-fbab-7794-0a4b-5c36e6f6bda9/mzaf_2209387271080923862.plus.aac.p.m4a',
+      artworkUrl: 'https://is1-ssl.mzstatic.com/image/thumb/Music/db/5a/96/mzi.bgdhitza.tif/100x100bb.jpg',
       tag: '拉美新探戈',
     },
     {
@@ -278,6 +308,8 @@ export const CANONICAL_TRACKS: Record<GenreId, CanonicalTrack[]> = {
       bilibiliQuery: 'Ravi Shankar Raga Bhimpalasi 西塔琴',
       youtubeQuery: 'Ravi Shankar Raga Bhimpalasi sitar',
       localAudioFile: 'ravi-raga.mp3',
+      previewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/43/47/83/434783ad-6814-1329-3e71-c30ab921f2bb/mzaf_4668479193611205262.plus.aac.p.m4a',
+      artworkUrl: 'https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/7c/3d/d1/7c3dd109-253d-8da3-b558-621db021ad71/00724356691957.jpg/100x100bb.jpg',
       tag: '南亚拉格微分音',
     },
   ],
@@ -285,13 +317,15 @@ export const CANONICAL_TRACKS: Record<GenreId, CanonicalTrack[]> = {
     {
       id: 'sakamoto-merry',
       title: '《Merry Christmas Mr. Lawrence》',
-      artist: '坂本龙一 · 1983 电影原声带',
+      artist: '坂本龙一 · 钢琴三重奏实录',
       year: '1983',
       cueTime: '00:00 — 01:40 主题显现',
       listeningNote: '东方五声调式与西洋弦乐、原声钢琴的绝美相遇。克制工整的分解织体下，藏着宿命般的凛冽与温柔。',
       bilibiliQuery: '坂本龙一 Merry Christmas Mr Lawrence 原声',
       youtubeQuery: 'Ryuichi Sakamoto Merry Christmas Mr Lawrence original',
       localAudioFile: 'sakamoto-merry.mp3',
+      previewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/63/17/3a/63173a81-6a6f-ba01-b8cd-79e175d85aad/mzaf_10811865013596982214.plus.aac.p.m4a',
+      artworkUrl: 'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8d/e6/38/8de63807-64c3-7312-43b7-6bd9e2406378/881036000079_cover.jpg/100x100bb.jpg',
       tag: '东方影乐诗意',
     },
     {
@@ -304,6 +338,8 @@ export const CANONICAL_TRACKS: Record<GenreId, CanonicalTrack[]> = {
       bilibiliQuery: 'Hans Zimmer Cornfield Chase 星际穿越 原声',
       youtubeQuery: 'Hans Zimmer Cornfield Chase Interstellar OST',
       localAudioFile: 'zimmer-cornfield.mp3',
+      previewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3a/ee/23/3aee2300-f6f7-a006-e20f-28092e814cbe/mzaf_1624587954644600228.plus.aac.p.m4a',
+      artworkUrl: 'https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/f4/5b/73/f45b735a-8d7a-9713-b217-0f8e1593c28b/794043201943.jpg/100x100bb.jpg',
       tag: '极简管风琴史诗',
     },
     {
@@ -316,6 +352,8 @@ export const CANONICAL_TRACKS: Record<GenreId, CanonicalTrack[]> = {
       bilibiliQuery: '久石让 Summer 菊次郎的夏天 原声',
       youtubeQuery: 'Joe Hisaishi Summer Kikujiro OST',
       localAudioFile: 'hisaishi-summer.mp3',
+      previewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/72/15/1d/72151daa-4bc4-e757-003b-03d8bfdb5474/mzaf_8123774891067663580.plus.aac.p.m4a',
+      artworkUrl: 'https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/53/3c/79/533c7931-cf83-b3d5-515d-935e770568ba/20UMGIM02999.rgb.jpg/100x100bb.jpg',
       tag: '原声弦乐叙事',
     },
     {
@@ -328,6 +366,8 @@ export const CANONICAL_TRACKS: Record<GenreId, CanonicalTrack[]> = {
       bilibiliQuery: 'Daft Punk Giorgio by Moroder',
       youtubeQuery: 'Daft Punk Giorgio by Moroder official audio',
       localAudioFile: 'daftpunk-giorgio.mp3',
+      previewUrl: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/df/06/62/df066260-84b2-afd6-8ac2-42ce1db00900/mzaf_7704112998481229652.plus.aac.p.m4a',
+      artworkUrl: 'https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/e8/43/5f/e8435ffa-b6b9-b171-40ab-4ff3959ab661/886443919266.jpg/100x100bb.jpg',
       tag: '模拟合成 × 真乐队',
     },
   ],

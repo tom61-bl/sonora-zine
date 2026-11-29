@@ -1,5 +1,6 @@
-import React, { useRef, useState } from 'react';
-import { ExternalLink, Disc3, Play, Square, Clock, Sparkles } from 'lucide-react';
+import React, { useState } from 'react';
+import { useStore } from '@nanostores/react';
+import { ExternalLink, Disc3, Play, Square, Clock, Sparkles, Loader2, Volume2 } from 'lucide-react';
 import {
   CANONICAL_TRACKS,
   CLASSICAL_ERAS,
@@ -12,8 +13,84 @@ import {
   SCREEN_SOUND_SCHOOLS,
   type GenreId,
 } from './genreData';
+import { realTrackState, toggleRealTrack } from './realAudioPlayer';
 
-/* ==================== SHARED: REAL RECORDING STICKER RACK (NO FAKE MIDI) ==================== */
+const GENRE_META_LABEL: Record<GenreId, { label: string; color: string }> = {
+  classical: { label: '古典音乐', color: '#1E4AD8' },
+  jazz: { label: '爵士乐', color: '#FFCB1F' },
+  rock: { label: '摇滚乐', color: '#F2353C' },
+  pop: { label: '流行与嘻哈', color: '#FF5AA5' },
+  world: { label: '世界传统', color: '#00A66C' },
+  screen: { label: '电子与配乐', color: '#0088E8' },
+};
+
+/* ==================== COVER: 6-GENRE INSTANT REAL-RECORDING SAMPLER ==================== */
+export function Issue03CoverSampler() {
+  const playback = useStore(realTrackState);
+
+  const featured: { genreId: GenreId; trackIndex: number; chipLabel: string; bg: string; text: string }[] = [
+    { genreId: 'classical', trackIndex: 1, chipLabel: '01 贝多芬命运', bg: '#1E4AD8', text: '#FFFFFF' },
+    { genreId: 'jazz', trackIndex: 0, chipLabel: '02 Miles Davis', bg: '#FFCB1F', text: '#171717' },
+    { genreId: 'rock', trackIndex: 2, chipLabel: '03 Queen 歌剧', bg: '#F2353C', text: '#FFFFFF' },
+    { genreId: 'pop', trackIndex: 0, chipLabel: '04 Billie Jean', bg: '#FF5AA5', text: '#171717' },
+    { genreId: 'world', trackIndex: 0, chipLabel: '05 管平湖古琴', bg: '#00A66C', text: '#FFFFFF' },
+    { genreId: 'screen', trackIndex: 1, chipLabel: '06 星际穿越', bg: '#0088E8', text: '#FFFFFF' },
+  ];
+
+  return (
+    <div className="mt-6 bg-[#171717] text-[#FAF8F3] rounded-[1.75rem] p-4 sm:p-5 border-2 border-[#171717] shadow-[6px_6px_0_rgba(23,23,23,0.28)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div className="inline-flex items-center gap-2 text-xs font-extrabold text-[#FFEB2B]">
+          <Volume2 className="w-4 h-4" />
+          <span>立即开声 · 19 首权威真实录音全站直听（非电子假音）</span>
+        </div>
+        <span className="font-mono-tech text-[10px] text-white/60">
+          OFFICIAL 30s STUDIO PREVIEWS
+        </span>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {featured.map((item) => {
+          const track = CANONICAL_TRACKS[item.genreId][item.trackIndex];
+          const isCurrent = playback.activeTrackId === track.id;
+          const isPlaying = isCurrent && playback.status === 'playing';
+          const isLoading = isCurrent && playback.status === 'loading';
+          return (
+            <button
+              key={track.id}
+              type="button"
+              onClick={() =>
+                toggleRealTrack({
+                  id: track.id,
+                  title: track.title,
+                  artist: track.artist,
+                  previewUrl: track.previewUrl,
+                  localAudioFile: track.localAudioFile,
+                  color: item.bg,
+                  genreLabel: GENRE_META_LABEL[item.genreId].label,
+                })
+              }
+              className={`tactile-btn touch-manipulation inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-extrabold border-2 transition-all ${
+                isCurrent ? 'border-[#FFEB2B] scale-[1.03]' : 'border-white/20 hover:border-white'
+              }`}
+              style={{ backgroundColor: item.bg, color: item.text }}
+            >
+              {isLoading ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : isPlaying ? (
+                <Square className="w-3 h-3 fill-current" />
+              ) : (
+                <Play className="w-3 h-3 fill-current" />
+              )}
+              <span>{item.chipLabel}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* ==================== SHARED: REAL RECORDING STICKER RACK (OFFICIAL 30s REAL STUDIO AUDIO) ==================== */
 export function RealRecordingRack({
   genreId,
   accentBg,
@@ -26,55 +103,27 @@ export function RealRecordingRack({
   labelColor?: string;
 }) {
   const tracks = CANONICAL_TRACKS[genreId];
-  const [playingId, setPlayingId] = useState<string | null>(null);
-  const [missingNotice, setMissingNotice] = useState<string | null>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-
-  const tryLocalPreview = (id: string, filename: string) => {
-    setMissingNotice(null);
-    if (playingId === id) {
-      audioRef.current?.pause();
-      setPlayingId(null);
-      return;
-    }
-    if (audioRef.current) {
-      audioRef.current.pause();
-    }
-    const base = import.meta.env.BASE_URL.endsWith('/')
-      ? import.meta.env.BASE_URL
-      : `${import.meta.env.BASE_URL}/`;
-    const audio = new Audio(`${base}audio/issue03/${filename}`);
-    audioRef.current = audio;
-    audio.onended = () => setPlayingId(null);
-    audio.onerror = () => {
-      setPlayingId(null);
-      setMissingNotice(id);
-    };
-    audio
-      .play()
-      .then(() => setPlayingId(id))
-      .catch(() => {
-        setPlayingId(null);
-        setMissingNotice(id);
-      });
-  };
+  const playback = useStore(realTrackState);
+  const meta = GENRE_META_LABEL[genreId];
 
   return (
     <div className="mt-8">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#171717] text-white text-xs font-extrabold tracking-wider">
           <Disc3 className="w-4 h-4 animate-spin" style={{ animationDuration: '9s', color: labelColor }} />
-          <span>权威真实原声带 · 拒绝电子假音</span>
+          <span>权威真实原声带 · 点击直接试听 30 秒原版录音</span>
         </div>
         <span className="font-mono-tech text-[11px] font-bold opacity-80">
-          REAL RECORDINGS ONLY · 精准听点导航
+          REAL STUDIO AUDIO · 拒绝电子假音
         </span>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {tracks.map((track, idx) => {
-          const isPlaying = playingId === track.id;
-          const isMissing = missingNotice === track.id;
+          const isCurrent = playback.activeTrackId === track.id;
+          const isPlaying = isCurrent && playback.status === 'playing';
+          const isLoading = isCurrent && playback.status === 'loading';
+          const isError = isCurrent && playback.status === 'error';
           const biliUrl = `https://search.bilibili.com/all?keyword=${encodeURIComponent(track.bilibiliQuery)}`;
           const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(track.youtubeQuery)}`;
           const tilt = idx % 2 === 0 ? 'md:-rotate-[0.6deg]' : 'md:rotate-[0.6deg]';
@@ -82,25 +131,41 @@ export function RealRecordingRack({
           return (
             <div
               key={track.id}
-              className={`bg-[#FAF8F3] text-[#171717] rounded-[1.75rem] p-5 shadow-[6px_6px_0_rgba(23,23,23,0.18)] border-2 border-[#171717] flex flex-col justify-between transition-transform hover:rotate-0 hover:-translate-y-1 ${tilt}`}
+              className={`bg-[#FAF8F3] text-[#171717] rounded-[1.75rem] p-5 shadow-[6px_6px_0_rgba(23,23,23,0.18)] border-2 border-[#171717] flex flex-col justify-between transition-all hover:rotate-0 hover:-translate-y-1 ${tilt} ${
+                isPlaying ? 'ring-4 ring-[#FFEB2B]' : ''
+              }`}
             >
               <div>
-                <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <span
-                    className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold"
-                    style={{ backgroundColor: accentBg, color: accentText }}
-                  >
-                    {track.tag}
-                  </span>
-                  <span className="font-mono-tech text-[11px] font-bold text-[#171717]/60">
-                    {track.year}
-                  </span>
+                <div className="flex items-start justify-between gap-3 mb-3">
+                  <div className="flex flex-col gap-1.5 min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span
+                        className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold"
+                        style={{ backgroundColor: accentBg, color: accentText }}
+                      >
+                        {track.tag}
+                      </span>
+                      <span className="font-mono-tech text-[11px] font-bold text-[#171717]/60">
+                        {track.year}
+                      </span>
+                    </div>
+                    <h4 className="font-editorial font-black text-lg leading-snug">
+                      {track.title}
+                    </h4>
+                  </div>
+
+                  {/* Mini Vinyl Sleeve Cover Thumbnail */}
+                  <img
+                    src={track.artworkUrl}
+                    alt={track.title}
+                    loading="lazy"
+                    className={`w-12 h-12 rounded-xl border-2 border-[#171717] object-cover shrink-0 shadow-[2px_2px_0_#171717] ${
+                      isPlaying ? 'animate-pulse' : ''
+                    }`}
+                  />
                 </div>
 
-                <h4 className="font-editorial font-black text-lg leading-snug mb-1">
-                  {track.title}
-                </h4>
-                <p className="text-xs font-bold text-[#171717]/65 mb-3">{track.artist}</p>
+                <p className="text-xs font-bold text-[#171717]/65 mb-2.5">{track.artist}</p>
 
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[#171717]/8 text-[11px] font-mono-tech font-bold text-[#171717] mb-3">
                   <Clock className="w-3.5 h-3.5 shrink-0" />
@@ -112,41 +177,85 @@ export function RealRecordingRack({
                 </p>
               </div>
 
-              <div className="space-y-2 pt-3 border-t border-dashed border-[#171717]/20">
-                <div className="flex flex-wrap gap-1.5">
+              <div className="space-y-2.5 pt-3 border-t border-dashed border-[#171717]/20">
+                {/* Primary Direct Real-Audio Play Button */}
+                <button
+                  type="button"
+                  onClick={() =>
+                    toggleRealTrack({
+                      id: track.id,
+                      title: track.title,
+                      artist: track.artist,
+                      previewUrl: track.previewUrl,
+                      localAudioFile: track.localAudioFile,
+                      color: accentBg,
+                      genreLabel: meta.label,
+                    })
+                  }
+                  className="tactile-btn touch-manipulation w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border-2 border-[#171717] font-extrabold text-xs sm:text-sm shadow-[3px_3px_0_#171717] transition-all"
+                  style={
+                    isPlaying || isLoading
+                      ? { backgroundColor: '#171717', color: '#FFEB2B' }
+                      : { backgroundColor: accentBg, color: accentText }
+                  }
+                >
+                  {isLoading ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>正在载入原版录音…</span>
+                    </>
+                  ) : isPlaying ? (
+                    <>
+                      <Square className="w-3.5 h-3.5 fill-current" />
+                      <span>
+                        正在播放原声 · {Math.floor(playback.currentTime)}s / {Math.round(playback.duration)}s
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <Play className="w-4 h-4 fill-current" />
+                      <span>立即试听真实原声 (30s)</span>
+                    </>
+                  )}
+                </button>
+
+                {/* Live Progress Bar when active */}
+                {isPlaying && (
+                  <div className="h-2 rounded-full bg-[#171717]/15 overflow-hidden">
+                    <div
+                      className="h-full rounded-full transition-all duration-200"
+                      style={{ width: `${playback.progress}%`, backgroundColor: accentBg }}
+                    />
+                  </div>
+                )}
+
+                {isError && playback.errorMsg && (
+                  <p className="text-[11px] font-bold text-[#F2353C] leading-tight">
+                    {playback.errorMsg}
+                  </p>
+                )}
+
+                {/* Full-Length External Links */}
+                <div className="flex gap-1.5">
                   <a
                     href={biliUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="tactile-btn flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-full bg-[#171717] text-white text-[11px] font-extrabold hover:bg-[#333]"
+                    className="tactile-btn flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-full bg-white border border-[#171717]/30 text-[#171717] text-[11px] font-bold hover:bg-[#FFEB2B]"
                   >
-                    <span>B站原声</span>
+                    <span>B站完整版</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                   <a
                     href={ytUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="tactile-btn flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-full bg-white border-2 border-[#171717] text-[#171717] text-[11px] font-extrabold hover:bg-[#FFEB2B]"
+                    className="tactile-btn flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-full bg-white border border-[#171717]/30 text-[#171717] text-[11px] font-bold hover:bg-[#FFEB2B]"
                   >
                     <span>YouTube</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
-                  <button
-                    type="button"
-                    onClick={() => tryLocalPreview(track.id, track.localAudioFile)}
-                    title={`本地原声槽位：public/audio/issue03/${track.localAudioFile}`}
-                    className="tactile-btn touch-manipulation inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-full bg-[#171717]/10 text-[#171717] text-[11px] font-bold hover:bg-[#171717]/20"
-                  >
-                    {isPlaying ? <Square className="w-3 h-3 fill-current" /> : <Play className="w-3 h-3 fill-current" />}
-                    <span>本地槽位</span>
-                  </button>
                 </div>
-                {isMissing && (
-                  <p className="text-[10px] font-mono-tech text-[#171717]/65 leading-tight">
-                    未检测到本地原声切片，请直接点击上方 B站 / YouTube 听完整真实录音。
-                  </p>
-                )}
               </div>
             </div>
           );
