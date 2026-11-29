@@ -75,7 +75,7 @@ export default function FamilyRelayStage({ familyId }: Props) {
     const inst = family.instruments[instIdx];
     setLoading(true);
     await ensureAudioUnlocked();
-    await ensureInstrumentFast(inst.id, 1200);
+    await ensureInstrumentFast(inst.id, 12000);
     setLoading(false);
 
     const pat = family.rhythms[rIdx];
@@ -156,6 +156,12 @@ export default function FamilyRelayStage({ familyId }: Props) {
     <section
       id={family.anchorId}
       style={bgStyle}
+      onPointerEnter={() => {
+        // Quietly warm up this chapter's real instruments when user enters the section!
+        if (typeof window !== 'undefined') {
+          void preloadInstruments(family.instruments.slice(0, 3).map((i) => i.id), 12000);
+        }
+      }}
       className="relative overflow-hidden py-16 sm:py-24 px-4 sm:px-8 text-[#F3EDE0] transition-all duration-700"
     >
       {/* Giant subtle collage display background word */}

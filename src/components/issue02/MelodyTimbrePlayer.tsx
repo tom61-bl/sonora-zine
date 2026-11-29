@@ -187,7 +187,7 @@ export default function MelodyTimbrePlayer() {
 
     setLoading(true);
     await ensureAudioUnlocked();
-    await ensureInstrumentFast(inst.id, 1200);
+    await ensureInstrumentFast(inst.id, 12000);
     setLoading(false);
 
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
@@ -216,7 +216,7 @@ export default function MelodyTimbrePlayer() {
     instRef.current = inst;
     setLoading(true);
     await ensureAudioUnlocked();
-    await ensureInstrumentFast(inst.id, 1200);
+    await ensureInstrumentFast(inst.id, 12000);
     setLoading(false);
 
     if (!playingRef.current) {

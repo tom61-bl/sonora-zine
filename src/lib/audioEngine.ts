@@ -110,6 +110,7 @@ const SOUNDFONT_MAP: Record<string, { instrument: string; volume: number; notes:
   guqin: { instrument: 'koto', volume: 108, notes: ['C3', 'C4', 'G4', 'C5'] },
 
   timpani: { instrument: 'timpani', volume: 118, notes: ['C2', 'G2'] },
+  taiko_drum: { instrument: 'taiko_drum', volume: 120, notes: ['C2', 'G2', 'C3', 'G3'] },
   marimba: { instrument: 'marimba', volume: 114, notes: ['C3', 'C4', 'G4'] },
   vibraphone: { instrument: 'vibraphone', volume: 108, notes: ['C4', 'G4', 'C5'] },
   tubular_bells: { instrument: 'tubular_bells', volume: 110, notes: ['C4', 'G4', 'C5'] },
@@ -178,7 +179,10 @@ async function getSmplrModule() {
 
 export async function ensureInstrumentLoaded(timbre: TimbreType): Promise<boolean> {
   const key = normalizeTimbreKey(timbre);
-  if (key === 'rhodes' || key === 'djembe' || key === 'rock_drums') return true;
+  if (key === 'rhodes' || key === 'rock_drums') return true;
+  if (key === 'djembe') {
+    return ensureInstrumentLoaded('taiko_drum' as TimbreType);
+  }
   if (samplerReady.get(key)) return true;
 
   const audioCtx = await ensureAudioUnlocked();
@@ -241,16 +245,17 @@ export async function ensureInstrumentLoaded(timbre: TimbreType): Promise<boolea
   return !!samplerReady.get(key);
 }
 
-export async function ensureInstrumentFast(timbre: TimbreType, maxWaitMs = 1200): Promise<boolean> {
+// Always wait for the real acoustic sample (generous 12s cap, never prematurely drop to electronic synth!)
+export async function ensureInstrumentFast(timbre: TimbreType, maxWaitMs = 12000): Promise<boolean> {
   const key = normalizeTimbreKey(timbre);
-  if (key === 'rhodes' || key === 'djembe' || key === 'rock_drums' || samplerReady.get(key)) return true;
+  if (key === 'rhodes' || key === 'rock_drums' || samplerReady.get(key)) return true;
   return Promise.race([
     ensureInstrumentLoaded(timbre),
     new Promise<boolean>((resolve) => window.setTimeout(() => resolve(false), maxWaitMs)),
   ]);
 }
 
-export async function preloadInstruments(timbres: TimbreType[], maxWaitMs = 1500) {
+export async function preloadInstruments(timbres: TimbreType[], maxWaitMs = 12000) {
   await ensureAudioUnlocked();
   await Promise.race([
     Promise.allSettled(timbres.map((t) => ensureInstrumentLoaded(t))),
@@ -325,52 +330,40 @@ function trackNode(stopFn: () => void, cleanupAfterMs: number) {
   }, cleanupAfterMs);
 }
 
-// Authentic West African Djembe hand-drum voice (Bass / Tone / Slap)
+// Authentic acoustic skin hand-drum voice using real sampled Taiko/Skin drum + crisp hand slap
 export function playDjembeHit(stroke: 'bass' | 'tone' | 'slap', delaySec = 0) {
   if (!ctx || !masterGain || !noiseBuffer) return;
   const now = ctx.currentTime + Math.max(0.008, delaySec);
 
-  const osc = ctx.createOscillator();
-  const env = ctx.createGain();
-  osc.type = 'triangle';
-
-  if (stroke === 'bass') {
-    osc.frequency.setValueAtTime(118, now);
-    osc.frequency.exponentialRampToValueAtTime(68, now + 0.14);
-    env.gain.setValueAtTime(0.68, now);
-    env.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
-  } else if (stroke === 'tone') {
-    osc.frequency.setValueAtTime(255, now);
-    osc.frequency.exponentialRampToValueAtTime(188, now + 0.08);
-    env.gain.setValueAtTime(0.46, now);
-    env.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-  } else {
-    // Crisp high-pitched skin slap
-    osc.frequency.setValueAtTime(420, now);
-    osc.frequency.exponentialRampToValueAtTime(280, now + 0.05);
-    env.gain.setValueAtTime(0.32, now);
-    env.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-
-    const src = ctx.createBufferSource();
-    src.buffer = noiseBuffer;
-    const f = ctx.createBiquadFilter();
-    f.type = 'bandpass';
-    f.frequency.setValueAtTime(2400, now);
-    f.Q.value = 1.6;
-    const ng = ctx.createGain();
-    ng.gain.setValueAtTime(0.38, now);
-    ng.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
-    src.connect(f);
-    f.connect(ng);
-    ng.connect(masterGain);
-    src.start(now);
-    src.stop(now + 0.12);
+  const skin = realSamplers.get('taiko_drum');
+  if (skin && samplerReady.get('taiko_drum')) {
+    const note = stroke === 'bass' ? 'C2' : stroke === 'tone' ? 'G3' : 'D4';
+    const vel = stroke === 'bass' ? 118 : stroke === 'tone' ? 105 : 96;
+    try {
+      skin.start({ note, time: now, duration: stroke === 'bass' ? 0.55 : 0.28, velocity: vel });
+    } catch {
+      // ignore
+    }
+    if (stroke === 'slap') {
+      // Add subtle palm-on-skin transient
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuffer;
+      const f = ctx.createBiquadFilter();
+      f.type = 'bandpass';
+      f.frequency.setValueAtTime(2200, now);
+      f.Q.value = 1.4;
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.22, now);
+      ng.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+      src.connect(f);
+      f.connect(ng);
+      ng.connect(masterGain);
+      src.start(now);
+      src.stop(now + 0.08);
+    }
+    return;
   }
-
-  osc.connect(env);
-  env.connect(masterGain);
-  osc.start(now);
-  osc.stop(now + 0.4);
+  void ensureInstrumentLoaded('djembe');
 }
 
 // Plays real studio acoustic sample if loaded, triggers lazy load if not yet loaded, with seamless fallback!
@@ -420,7 +413,7 @@ export function playToneVoice(
             sampler.start({
               note: n,
               time: now,
-              duration: Math.max(0.18, durationSec),
+              duration: Math.max(0.22, durationSec),
               velocity: midiVel,
             });
           } catch {
@@ -430,8 +423,23 @@ export function playToneVoice(
         return;
       }
     } else {
-      // Kick off on-demand background load for this instrument
-      void ensureInstrumentLoaded(timbre);
+      // NEVER fall back to electronic sawtooth/triangle for real acoustic instruments!
+      // Load the real sample on-demand and play it cleanly once ready.
+      void ensureInstrumentLoaded(timbre).then((ok) => {
+        if (!ok || !ctx) return;
+        const sampler = realSamplers.get(key);
+        if (!sampler) return;
+        const tNow = ctx.currentTime + 0.015;
+        const midiVel = Math.max(35, Math.min(124, Math.round(velocity * 114)));
+        list.forEach((n) => {
+          try {
+            sampler.start({ note: n, time: tNow, duration: Math.max(0.22, durationSec), velocity: midiVel });
+          } catch {
+            // ignore
+          }
+        });
+      });
+      return;
     }
   }
 
