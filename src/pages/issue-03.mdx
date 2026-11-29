@@ -1,0 +1,470 @@
+---
+layout: ../layouts/MagazineLayout.astro
+title: 'SONORA 《声色志》· ISSUE 03：音乐版图——六大音乐题材的严谨解剖'
+description: '一种大颜色代表一类音乐题材！面向青年的彩色拼贴音乐志：古典、爵士、摇滚、流行嘻哈、世界传统与电子配乐的严谨科普、互动图表与权威真实原声带。'
+activeIssue: '03'
+bodyBg: 'bg-[#FAF8F3] text-[#171717]'
+---
+
+import {
+  ClassicalEraTimeline,
+  JazzAnatomyChart,
+  RockSubgenreMap,
+  PopStructureChart,
+  WorldMusicAtlas,
+  ScreenSoundChart,
+  RealRecordingRack,
+} from '../components/issue03/GenreChapterVisuals';
+import GenreMatrixLab from '../components/issue03/GenreMatrixLab';
+import GenreQuizAndArchive from '../components/issue03/GenreQuizAndArchive';
+
+{/* ==================== COVER: JAPANESE YOUTH POP-ZINE COLOR COLLAGE ==================== */}
+<section
+  id="cover"
+  class="relative overflow-x-clip bg-[#FFEB2B] text-[#171717] pt-24 pb-20 sm:pt-28 sm:pb-28 px-4 sm:px-8 border-b-4 border-[#171717]"
+>
+  {/* Oversized Organic Collage Blobs (Inspired by Japanese Youth Editorial Zine) */}
+  <div
+    class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 sm:w-[28rem] sm:h-[28rem] rounded-full bg-[#1E4AD8] opacity-95"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none absolute -bottom-28 -left-20 w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-[#FF5AA5] opacity-95"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none hidden md:block absolute top-36 right-44 w-28 h-52 rounded-full bg-[#00A66C] rotate-12 border-2 border-[#171717]"
+    aria-hidden="true"
+  />
+
+  <div class="max-w-6xl mx-auto relative z-10">
+    {/* Zine Issue Stamps */}
+    <div class="flex flex-wrap items-center gap-2 mb-6">
+      <span class="px-3.5 py-1 rounded-full bg-[#171717] text-[#FFEB2B] font-mono-tech text-xs font-extrabold tracking-widest">
+        SONORA ZINE · ISSUE 03
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-[#FAF8F3] border-2 border-[#171717] font-mono-tech text-xs font-extrabold -rotate-2">
+        6 COLORS = 6 GENRES
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-[#F2353C] text-white border-2 border-[#171717] font-mono-tech text-xs font-extrabold rotate-1">
+        REAL AUDIO ONLY
+      </span>
+    </div>
+
+    {/* Giant Bleeding Display Title + Collage Paper Card */}
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[17vw] sm:text-[9.5rem] leading-[0.84] tracking-tighter text-[#171717]/14 select-none">
+        ATLAS
+      </div>
+      <h1 class="font-editorial font-black text-5xl sm:text-7xl lg:text-8xl leading-[1.06] -mt-5 sm:-mt-10 relative z-10 text-[#171717]">
+        音乐版图<span class="text-[#F2353C]">·</span>03
+      </h1>
+      <p class="mt-3 inline-block bg-[#FAF8F3] border-2 border-[#171717] shadow-[5px_5px_0_#171717] px-4 py-2 rounded-2xl font-extrabold text-base sm:text-xl -rotate-1">
+        六大音乐题材的严谨解剖，用六种大颜色拼出听觉地图
+      </p>
+    </div>
+
+    {/* Editorial Opening Lead + 6 Color Swatch Collage Index */}
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+      <div class="lg:col-span-6 bg-[#FAF8F3] rounded-[2rem] p-5 sm:p-7 border-2 border-[#171717] shadow-[8px_8px_0_#171717]">
+        <p class="text-sm sm:text-base leading-relaxed font-medium text-[#171717]/90">
+          流派从来不是唱片店货架上冰冷的分类贴纸。当巴赫把四条独立旋律织进教堂穹顶，当迈尔斯·戴维斯在纽约午夜的小号里留出整拍空白，当管平湖的指尖在七弦古琴上划出江涛余韵，人类其实在用六套截然不同的声学语法书写时间。
+        </p>
+        <p class="text-sm sm:text-base leading-relaxed font-medium text-[#171717]/90 mt-3">
+          这一期我们把每种题材涂成一块鲜明的高饱和色块，配齐互动结构图表与权威真实原声入口。拒绝用廉价电子音冒充真乐队，戴上耳机，按颜色翻页。
+        </p>
+      </div>
+
+      {/* 6 Big Color Genre Jump Pills */}
+      <div class="lg:col-span-6 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+        {[
+          { href: '#ch1-classical', num: '01', name: '古典音乐', en: 'CLASSICAL', bg: '#1E4AD8', text: '#FFFFFF' },
+          { href: '#ch2-jazz', num: '02', name: '爵士乐', en: 'JAZZ', bg: '#FFCB1F', text: '#171717' },
+          { href: '#ch3-rock', num: '03', name: '摇滚乐', en: 'ROCK', bg: '#F2353C', text: '#FFFFFF' },
+          { href: '#ch4-pop', num: '04', name: '流行与嘻哈', en: 'POP · RAP', bg: '#FF5AA5', text: '#171717' },
+          { href: '#ch5-world', num: '05', name: '世界传统', en: 'WORLD', bg: '#00A66C', text: '#FFFFFF' },
+          { href: '#ch6-screen', num: '06', name: '电子与配乐', en: 'SCREEN', bg: '#0088E8', text: '#FFFFFF' },
+        ].map((item, idx) => (
+          <a
+            href={item.href}
+            class={`tactile-btn rounded-[1.5rem] p-3.5 border-2 border-[#171717] shadow-[4px_4px_0_#171717] flex flex-col justify-between transition-transform hover:rotate-0 hover:-translate-y-1 ${
+              idx % 2 === 0 ? '-rotate-1' : 'rotate-1'
+            }`}
+            style={`background-color: ${item.bg}; color: ${item.text};`}
+          >
+            <span class="font-mono-tech text-[10px] font-extrabold opacity-80">
+              CH {item.num} · {item.en}
+            </span>
+            <span class="font-editorial font-black text-xl mt-2">{item.name}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== CH 01 · CLASSICAL (COBALT BLUE #1E4AD8) ==================== */}
+<section
+  id="ch1-classical"
+  class="relative overflow-x-clip bg-[#1E4AD8] text-white py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#171717]"
+>
+  {/* Collage Cutout Shapes */}
+  <div
+    class="pointer-events-none absolute -top-20 right-6 w-52 h-52 sm:w-80 sm:h-80 rounded-full bg-[#FFEB2B] opacity-90"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none hidden lg:block absolute bottom-12 -left-16 w-48 h-96 rounded-full bg-[#FAF8F3]/12 rotate-12"
+    aria-hidden="true"
+  />
+
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.85] tracking-tighter text-white/14 select-none">
+        CLASSICAL
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#FFEB2B] text-[#171717] border-2 border-[#171717] font-mono-tech text-xs font-extrabold">
+          CH 01 · 皇家钴蓝
+        </span>
+        <h2 class="font-editorial font-black text-4xl sm:text-6xl text-white">
+          古典音乐：写在纸上的时间建筑
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-8">
+      <div class="lg:col-span-8 bg-[#FAF8F3] text-[#171717] rounded-[2rem] p-5 sm:p-7 border-2 border-[#171717] shadow-[7px_7px_0_rgba(23,23,23,0.28)] space-y-3.5 text-sm sm:text-base leading-relaxed">
+        <p>
+          西方古典音乐最惊人的发明是精确到分毫的书面记谱法。当声音被固定在五线谱上，作曲家得以像建筑师画施工图那样，提前设计出持续一小时的张力起落与上百件乐器的精密咬合。三百年后，维也纳或东京的乐团翻开同一本总谱，贝多芬当年写下的雷霆依旧能分秒不差地在空气里复活。
+        </p>
+        <p>
+          顺着时间轴往下走，这门艺术经历了四次彻底换血。巴洛克时代痴迷复调对位，几条旋律线彼此缠绕，连一把无伴奏大提琴都能靠快速分解琶音撑出立体的教堂空间；古典主义确立了奏鸣曲式的戏剧冲突，让两个性格相反的主题在展开部正面对撞；浪漫派将乐团扩军至百人，用厚重铜管和半音阶倾泻个人狂喜与绝望；到了二十世纪初，德彪西把海面光影拆成木管与弦乐的印象派色块，彻底松开了大小调的引力绳索。
+        </p>
+      </div>
+      <div class="lg:col-span-4 bg-[#FFEB2B] text-[#171717] rounded-[2rem] p-5 border-2 border-[#171717] shadow-[7px_7px_0_rgba(23,23,23,0.28)] flex flex-col justify-between rotate-1">
+        <div class="font-mono-tech text-xs font-extrabold uppercase tracking-wider">主编听觉笔记</div>
+        <p class="font-editorial font-black text-2xl leading-snug my-3">
+          听古典不必背诵乐章编号，只需盯紧一个短小动机怎样在乐器之间传递、变形与爆发。
+        </p>
+        <span class="font-mono-tech text-[11px] font-bold">KEY: 复调 · 奏鸣曲式 · 管弦色彩</span>
+      </div>
+    </div>
+
+    <ClassicalEraTimeline client:visible />
+    <RealRecordingRack client:visible genreId="classical" accentBg="#1E4AD8" accentText="#FFFFFF" labelColor="#FFEB2B" />
+  </div>
+</section>
+
+{/* ==================== CH 02 · JAZZ (AMBER SUNBURST #FFCB1F) ==================== */}
+<section
+  id="ch2-jazz"
+  class="relative overflow-x-clip bg-[#FFCB1F] text-[#171717] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#171717]"
+>
+  {/* Collage Cutout Shapes (Inspired by Yellow Spread in Ref!) */}
+  <div
+    class="pointer-events-none absolute -top-24 -left-20 w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-[#FAF8F3] opacity-75"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none hidden md:block absolute top-28 -right-14 w-56 h-56 rounded-full bg-[#1E4AD8] border-2 border-[#171717]"
+    aria-hidden="true"
+  />
+
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[16vw] sm:text-[9rem] leading-[0.85] tracking-tighter text-[#171717]/12 select-none">
+        SWING
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#171717] text-[#FFCB1F] font-mono-tech text-xs font-extrabold">
+          CH 02 · 琥珀炽黄
+        </span>
+        <h2 class="font-editorial font-black text-4xl sm:text-6xl text-[#171717]">
+          爵士乐：午夜舞台上的即时对话
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-8">
+      <div class="lg:col-span-8 bg-[#FAF8F3] text-[#171717] rounded-[2rem] p-5 sm:p-7 border-2 border-[#171717] shadow-[7px_7px_0_#171717] space-y-3.5 text-sm sm:text-base leading-relaxed">
+        <p>
+          十九世纪末的新奥尔良港口，非洲奴工的蓝调呐喊与切分律动撞上了欧洲军乐队的铜管与钢琴和声，爵士乐就在街头游行与小酒馆里破土而出。它的灵魂藏在摇摆拍那几毫秒的微妙延迟里：同样是两个八分音符，古典乐手力求均分如尺，爵士鼓手却把后半拍轻轻往后拉长，踩镲清脆一响，整条街的肩膀就跟着晃动起来。
+        </p>
+        <p>
+          和声色彩同样迷人。爵士乐手习惯在基础三和弦上层层加盖七音、九音甚至十三音，把干净的黑白琴键调出微醺的琥珀光泽。更不可复制的是现场即兴的规则：全队先齐奏一遍主题定下暗号，随后小号、萨克斯、钢琴依次接过聚光灯，在同一个和声循环里即席写诗，最后甚至和鼓手打起四小节一换的闪电接力。哪怕同一批乐手连演两晚，你也永远听不到完全相同的第二次。
+        </p>
+      </div>
+      <div class="lg:col-span-4 bg-[#171717] text-[#FAF8F3] rounded-[2rem] p-5 border-2 border-[#171717] shadow-[7px_7px_0_rgba(23,23,23,0.28)] flex flex-col justify-between -rotate-1">
+        <div class="font-mono-tech text-xs font-extrabold text-[#FFCB1F] uppercase">主编听觉笔记</div>
+        <p class="font-editorial font-black text-2xl leading-snug my-3">
+          听懂爵士最快的方法，是盯着低音提琴稳步前行的步行贝斯，再看独奏乐手怎样在它头顶翻跟头。
+        </p>
+        <span class="font-mono-tech text-[11px] text-[#FFCB1F]">KEY: 摇摆拍 · 九和弦 · 轮转即兴</span>
+      </div>
+    </div>
+
+    <JazzAnatomyChart client:visible />
+    <RealRecordingRack client:visible genreId="jazz" accentBg="#FFCB1F" accentText="#171717" labelColor="#FFCB1F" />
+  </div>
+</section>
+
+{/* ==================== CH 03 · ROCK (ELECTRIC VERMILION RED #F2353C) ==================== */}
+<section
+  id="ch3-rock"
+  class="relative overflow-x-clip bg-[#F2353C] text-white py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#171717]"
+>
+  <div
+    class="pointer-events-none absolute -bottom-24 -right-20 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#171717] opacity-90"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none hidden md:block absolute top-16 right-12 w-32 h-32 rounded-3xl bg-[#FFEB2B] rotate-12 border-2 border-[#171717]"
+    aria-hidden="true"
+  />
+
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.85] tracking-tighter text-white/16 select-none">
+        DISTORT
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#171717] text-[#FFEB2B] font-mono-tech text-xs font-extrabold">
+          CH 03 · 炽烈电红
+        </span>
+        <h2 class="font-editorial font-black text-4xl sm:text-6xl text-white">
+          摇滚乐：当电流把情绪推向过载
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-8">
+      <div class="lg:col-span-8 bg-[#FAF8F3] text-[#171717] rounded-[2rem] p-5 sm:p-7 border-2 border-[#171717] shadow-[7px_7px_0_#171717] space-y-3.5 text-sm sm:text-base leading-relaxed">
+        <p>
+          摇滚乐诞生于一次美丽的声学事故。五十年代的芝加哥蓝调乐手把电吉他音箱音量拧到尽头，电子管承受不住过大电流，把原本圆润的正弦波削成了带毛刺的方波。这种被工程师视作故障的失真音色，意外释放出前所未有的物理压迫感，让电吉他从伴奏配角一跃成为青年反叛的扩音器。
+        </p>
+        <p>
+          此后半个世纪，摇滚分裂出性格迥异的星系。朋克把编曲砍到只剩三个强力和弦，用两分钟直球冲撞撕碎繁文缛节；前卫摇滚走上另一端，将古典交响乐章、钟表声景与概念叙事搬进黑胶唱片；硬摇滚与重金属不断加厚低频失真墙，另类摇滚则学会在低语主歌与炸裂副歌之间制造剧烈情绪落差。
+        </p>
+      </div>
+      <div class="lg:col-span-4 bg-[#171717] text-white rounded-[2rem] p-5 border-2 border-[#171717] shadow-[7px_7px_0_#FFEB2B] flex flex-col justify-between rotate-1">
+        <div class="font-mono-tech text-xs font-extrabold text-[#FFEB2B] uppercase">主编听觉笔记</div>
+        <p class="font-editorial font-black text-2xl leading-snug my-3">
+          强力和弦省掉了决定悲喜的三音，只保留根音与五音，在失真音箱里轰鸣得格外纯粹坚硬。
+        </p>
+        <span class="font-mono-tech text-[11px] text-[#FF5AA5]">KEY: 过载失真 · 强力和弦 · Riff 连复段</span>
+      </div>
+    </div>
+
+    <RockSubgenreMap client:visible />
+    <RealRecordingRack client:visible genreId="rock" accentBg="#F2353C" accentText="#FFFFFF" labelColor="#FFEB2B" />
+  </div>
+</section>
+
+{/* ==================== CH 04 · POP, R&B & HIP-HOP (HOT PINK #FF63A8 × VIOLET #8E3CC8) ==================== */}
+<section
+  id="ch4-pop"
+  class="relative overflow-x-clip bg-[#FF63A8] text-[#171717] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#171717]"
+>
+  {/* Pink + Violet Collage Split (Directly echoing the "move" spread in user ref!) */}
+  <div
+    class="pointer-events-none absolute top-0 right-0 w-1/2 h-72 bg-[#8E3CC8] rounded-bl-[6rem] opacity-90"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none absolute -bottom-20 left-10 w-64 h-64 rounded-full bg-[#FFEB2B] opacity-85"
+    aria-hidden="true"
+  />
+
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.85] tracking-tighter text-white/30 select-none">
+        GROOVE
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#171717] text-[#FF63A8] font-mono-tech text-xs font-extrabold">
+          CH 04 · 糖果热粉 × 紫罗兰
+        </span>
+        <h2 class="font-editorial font-black text-4xl sm:text-6xl text-[#171717] bg-[#FAF8F3]/90 px-4 py-1 rounded-2xl border-2 border-[#171717]">
+          流行、R&B 与嘻哈：三分钟的情绪引擎
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-8">
+      <div class="lg:col-span-8 bg-[#FAF8F3] text-[#171717] rounded-[2rem] p-5 sm:p-7 border-2 border-[#171717] shadow-[7px_7px_0_#171717] space-y-3.5 text-sm sm:text-base leading-relaxed">
+        <p>
+          别小看一首三分钟的流行金曲。从黑胶单曲时代留下的时长限制出发，现代录音室工业打磨出了一套近乎心理学的编排工艺：前七秒必须丢出过耳不忘的节奏动机，主歌故意抽空乐器让人声贴近耳膜，导歌用上行和声拉高气压，等到第五十五秒副歌炸开时，叠满的和声人声与低频鼓点精准击中多巴胺开关。
+        </p>
+        <p>
+          如果说流行乐擅长提纯旋律钩子，R&B 便守护着黑人教堂灵歌滚烫的人声转音与深沉脉动；而诞生于七十年代纽约布朗克斯街头的嘻哈，干脆用双唱盘与采样器改写了作曲定义。制作人把老灵魂乐与爵士黑胶里最迷人的几秒切片重组，说唱歌手则在节拍缝隙里编织高密度内部押韵，把都市生活写成了最具当代气息的节奏诗。
+        </p>
+      </div>
+      <div class="lg:col-span-4 bg-[#8E3CC8] text-white rounded-[2rem] p-5 border-2 border-[#171717] shadow-[7px_7px_0_#171717] flex flex-col justify-between -rotate-1">
+        <div class="font-mono-tech text-xs font-extrabold text-[#FFEB2B] uppercase">主编听觉笔记</div>
+        <p class="font-editorial font-black text-2xl leading-snug my-3">
+          顶级流行与嘻哈制作从不靠音符数量取胜，而是把每一轨鼓点与留白都擦亮到极致。
+        </p>
+        <span class="font-mono-tech text-[11px] text-[#FFEB2B]">KEY: 钩子工程 · 灵歌转音 · 采样切片</span>
+      </div>
+    </div>
+
+    <PopStructureChart client:visible />
+    <RealRecordingRack client:visible genreId="pop" accentBg="#FF5AA5" accentText="#171717" labelColor="#FF5AA5" />
+  </div>
+</section>
+
+{/* ==================== CH 05 · FOLK & WORLD (EMERALD GREEN #00A66C) ==================== */}
+<section
+  id="ch5-world"
+  class="relative overflow-x-clip bg-[#00A66C] text-white py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#171717]"
+>
+  {/* Emerald + Sky + Coral Collage (Directly echoing the "enjoy" spread in user ref!) */}
+  <div
+    class="pointer-events-none absolute -top-20 -left-16 w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-[#38BDF8] opacity-85"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none hidden md:block absolute bottom-24 -right-20 w-72 h-72 rounded-full bg-[#F2353C] opacity-85"
+    aria-hidden="true"
+  />
+
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.85] tracking-tighter text-white/18 select-none">
+        WORLD
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#FFEB2B] text-[#171717] border-2 border-[#171717] font-mono-tech text-xs font-extrabold">
+          CH 05 · 翡翠原野绿
+        </span>
+        <h2 class="font-editorial font-black text-4xl sm:text-6xl text-white">
+          民族音乐与世界传统：十二平均律之外
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-8">
+      <div class="lg:col-span-8 bg-[#FAF8F3] text-[#171717] rounded-[2rem] p-5 sm:p-7 border-2 border-[#171717] shadow-[7px_7px_0_#171717] space-y-3.5 text-sm sm:text-base leading-relaxed">
+        <p>
+          钢琴键盘把一个八度工整切成十二份，这让西方和声得以自由转调，却也让习惯现代流媒体的耳朵误以为世界只有这一把标尺。只要推开这扇门，地球各地的古老音乐传统会立刻刷新你的听觉坐标。
+        </p>
+        <p>
+          中国古琴把重心放在一音落定之后的余韵里，右手弹响只是开端，左手在丝弦上轻轻揉滑出的吟猱走音，才构成了水墨般的山水线条；印度拉格拒绝频繁换和弦，让西塔琴在恒定低音嗡鸣之上雕刻出比半音更细腻的微分音程；西非鼓手把二拍与三拍编织成多重交错的复节奏网，直接牵引肌肉律动；而在布宜诺斯艾利斯，皮亚佐拉拉响班多钮手风琴，让街头探戈切分律动长出了交响般的锐利锋芒。
+        </p>
+      </div>
+      <div class="lg:col-span-4 bg-[#FFEB2B] text-[#171717] rounded-[2rem] p-5 border-2 border-[#171717] shadow-[7px_7px_0_#171717] flex flex-col justify-between rotate-1">
+        <div class="font-mono-tech text-xs font-extrabold uppercase">主编听觉笔记</div>
+        <p class="font-editorial font-black text-2xl leading-snug my-3">
+          西方乐理偏爱纵向叠和弦，东方与南亚传统则把全部想象力倾注在单音的横向游走里。
+        </p>
+        <span class="font-mono-tech text-[11px] font-bold">KEY: 五声留白 · 微分音 · 复节奏</span>
+      </div>
+    </div>
+
+    <WorldMusicAtlas client:visible />
+    <RealRecordingRack client:visible genreId="world" accentBg="#00A66C" accentText="#FFFFFF" labelColor="#00D492" />
+  </div>
+</section>
+
+{/* ==================== CH 06 · ELECTRONIC & SCREEN MUSIC (ELECTRIC CYAN-BLUE #0088E8) ==================== */}
+<section
+  id="ch6-screen"
+  class="relative overflow-x-clip bg-[#0088E8] text-white py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#171717]"
+>
+  <div
+    class="pointer-events-none absolute -top-24 right-10 w-64 h-64 sm:w-88 sm:h-88 rounded-full bg-[#C8F93B] opacity-90"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none hidden md:block absolute bottom-16 -left-16 w-60 h-60 rounded-full bg-[#3B28CC] opacity-90"
+    aria-hidden="true"
+  />
+
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.85] tracking-tighter text-white/18 select-none">
+        SIGNAL
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#C8F93B] text-[#171717] border-2 border-[#171717] font-mono-tech text-xs font-extrabold">
+          CH 06 · 电光天蓝
+        </span>
+        <h2 class="font-editorial font-black text-4xl sm:text-6xl text-white">
+          电子音乐与影视配乐：雕塑声音空间
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-8">
+      <div class="lg:col-span-8 bg-[#FAF8F3] text-[#171717] rounded-[2rem] p-5 sm:p-7 border-2 border-[#171717] shadow-[7px_7px_0_#171717] space-y-3.5 text-sm sm:text-base leading-relaxed">
+        <p>
+          二十世纪下半叶，模拟合成器与多轨录音台让音乐人第一次拥有了捏塑波形本身的权力。电子音乐不再受限于木头共鸣箱或人类肺活量，滤波器轻轻一拧，低音就能像潮水般漫过整座舞池，颗粒合成与磁带延迟则能把细微环境声拉成失重的氛围穹顶。
+        </p>
+        <p>
+          同一时期，银幕与游戏成了当代人最亲密的交响音乐厅。优秀的配乐大师从不拘泥门户：坂本龙一把东方五声旋律放进清冷西洋弦乐，久石让用原声钢琴与拨奏弦乐点亮夏日光斑，汉斯·季默请出伦敦圣殿教堂的百年巨型管风琴托举深空敬畏，Daft Punk 则让复古模拟合成器与真实录音室大乐队同台飙戏。而电子游戏更进一步，用分轨实时切换让音乐随玩家的每一次拔剑与转身一起呼吸。
+        </p>
+      </div>
+      <div class="lg:col-span-4 bg-[#C8F93B] text-[#171717] rounded-[2rem] p-5 border-2 border-[#171717] shadow-[7px_7px_0_#171717] flex flex-col justify-between -rotate-1">
+        <div class="font-mono-tech text-xs font-extrabold uppercase">主编听觉笔记</div>
+        <p class="font-editorial font-black text-2xl leading-snug my-3">
+          最顶级的电影与游戏配乐，永远离不开真实乐器在空气里震动出的呼吸温度。
+        </p>
+        <span class="font-mono-tech text-[11px] font-bold">KEY: 滤波器 · 银幕动机 · 动态分轨</span>
+      </div>
+    </div>
+
+    <ScreenSoundChart client:visible />
+    <RealRecordingRack client:visible genreId="screen" accentBg="#0088E8" accentText="#FFFFFF" labelColor="#C8F93B" />
+  </div>
+</section>
+
+{/* ==================== FINALE 1: 6-AXIS RADAR COMPARATOR (BUBBLE INFOGRAPHIC SPREAD!) ==================== */}
+<section
+  id="radar-lab"
+  class="relative overflow-x-clip bg-[#FFEB2B] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#171717]"
+>
+  <div
+    class="pointer-events-none absolute -top-16 left-1/3 w-72 h-72 rounded-full bg-[#00A66C]/35"
+    aria-hidden="true"
+  />
+  <div class="max-w-5xl mx-auto relative z-10">
+    <GenreMatrixLab client:visible />
+  </div>
+</section>
+
+{/* ==================== FINALE 2: QUIZ + MILESTONE VINYL ARCHIVE ==================== */}
+<section
+  id="quiz-archive"
+  class="relative overflow-x-clip bg-[#FAF8F3] py-16 sm:py-24 px-4 sm:px-8"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <GenreQuizAndArchive client:visible />
+
+    {/* Zine Colophon / Issue Footer */}
+    <footer class="mt-14 pt-8 border-t-2 border-dashed border-[#171717]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#171717]/75">
+      <div>
+        <div class="font-display font-extrabold text-base text-[#171717]">
+          ✦ SONORA ZINE 《声色志》· ISSUE 03
+        </div>
+        <p class="mt-1">
+          一种大颜色代表一类音乐题材。保持好奇，破除流派偏见，把耳朵交给真实的空气震动。
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a
+          href="../"
+          class="tactile-btn px-4 py-2 rounded-full bg-[#FFEB2B] border-2 border-[#171717] font-extrabold text-[#171717]"
+        >
+          ← 翻回 01 情绪
+        </a>
+        <a
+          href="../issue-02/"
+          class="tactile-btn px-4 py-2 rounded-full bg-[#171717] text-white font-extrabold"
+        >
+          ← 翻回 02 乐器
+        </a>
+      </div>
+    </footer>
+  </div>
+</section>

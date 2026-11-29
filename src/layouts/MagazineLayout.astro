@@ -11,7 +11,7 @@ interface NavLink {
 interface Props {
   title?: string;
   description?: string;
-  activeIssue?: '01' | '02';
+  activeIssue?: '01' | '02' | '03';
   bodyBg?: string;
   navItems?: NavLink[];
 }
@@ -47,7 +47,24 @@ const defaultNav02: NavLink[] = [
   { href: '#chemistry', label: '炼金台', hoverBg: 'hover:bg-[#171717] hover:text-[#F3EDE0]' },
 ];
 
-const links = navItems ?? (activeIssue === '02' ? defaultNav02 : defaultNav01);
+const defaultNav03: NavLink[] = [
+  { href: '#ch1-classical', label: '古典', hoverBg: 'hover:bg-[#1E4AD8] hover:text-white' },
+  { href: '#ch2-jazz', label: '爵士', hoverBg: 'hover:bg-[#FFCB1F] hover:text-[#171717]' },
+  { href: '#ch3-rock', label: '摇滚', hoverBg: 'hover:bg-[#F2353C] hover:text-white' },
+  { href: '#ch4-pop', label: '流行嘻哈', hoverBg: 'hover:bg-[#FF5AA5] hover:text-[#171717]' },
+  { href: '#ch5-world', label: '世界', hoverBg: 'hover:bg-[#00A66C] hover:text-white' },
+  { href: '#ch6-screen', label: '电子配乐', hoverBg: 'hover:bg-[#0088E8] hover:text-white' },
+  { href: '#radar-lab', label: '雷达', hoverBg: 'hover:bg-[#171717] hover:text-[#FFEB2B]' },
+  { href: '#quiz-archive', label: '考场', hoverBg: 'hover:bg-[#8E3CC8] hover:text-white' },
+];
+
+const links =
+  navItems ??
+  (activeIssue === '03'
+    ? defaultNav03
+    : activeIssue === '02'
+      ? defaultNav02
+      : defaultNav01);
 ---
 
 <!doctype html>
@@ -88,6 +105,14 @@ const links = navItems ?? (activeIssue === '02' ? defaultNav02 : defaultNav01);
             }`}
           >
             02 乐器
+          </a>
+          <a
+            href={`${base}issue-03/`}
+            class={`px-2.5 sm:px-3 py-1 rounded-full font-display font-extrabold text-[11px] sm:text-xs transition-colors ${
+              activeIssue === '03' ? 'bg-[#FF5AA5] text-[#171717]' : 'text-white/75 hover:text-white'
+            }`}
+          >
+            03 题材
           </a>
         </div>
 
