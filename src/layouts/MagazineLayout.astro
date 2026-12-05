@@ -11,7 +11,7 @@ interface NavLink {
 interface Props {
   title?: string;
   description?: string;
-  activeIssue?: '01' | '02' | '03';
+  activeIssue?: '01' | '02' | '03' | '04';
   bodyBg?: string;
   navItems?: NavLink[];
 }
@@ -58,13 +58,24 @@ const defaultNav03: NavLink[] = [
   { href: '#quiz-archive', label: '考场', hoverBg: 'hover:bg-[#8E3CC8] hover:text-white' },
 ];
 
+const defaultNav04: NavLink[] = [
+  { href: '#prologue', label: '年表', hoverBg: 'hover:bg-[#171717] hover:text-[#FFCB1F]' },
+  { href: '#act1-slavonic', label: '斯拉夫', hoverBg: 'hover:bg-[#C82829] hover:text-white' },
+  { href: '#act2-rococo', label: '洛可可', hoverBg: 'hover:bg-[#0D8A72] hover:text-white' },
+  { href: '#intermission', label: '中场', hoverBg: 'hover:bg-[#5B2C6F] hover:text-white' },
+  { href: '#act3-sym4', label: '第四交响', hoverBg: 'hover:bg-[#16388C] hover:text-white' },
+  { href: '#encore-universe', label: '全宇宙', hoverBg: 'hover:bg-[#FFCB1F] hover:text-[#171717]' },
+];
+
 const links =
   navItems ??
-  (activeIssue === '03'
-    ? defaultNav03
-    : activeIssue === '02'
-      ? defaultNav02
-      : defaultNav01);
+  (activeIssue === '04'
+    ? defaultNav04
+    : activeIssue === '03'
+      ? defaultNav03
+      : activeIssue === '02'
+        ? defaultNav02
+        : defaultNav01);
 ---
 
 <!doctype html>
@@ -113,6 +124,14 @@ const links =
             }`}
           >
             03 题材
+          </a>
+          <a
+            href={`${base}issue-04/`}
+            class={`px-2.5 sm:px-3 py-1 rounded-full font-display font-extrabold text-[11px] sm:text-xs transition-colors ${
+              activeIssue === '04' ? 'bg-[#C82829] text-white' : 'text-white/75 hover:text-white'
+            }`}
+          >
+            04 老柴
           </a>
         </div>
 
