@@ -57,7 +57,11 @@ export type TimbreType =
   | 'electric_bass'
   | 'rock_drums'
   | 'strings'
-  | 'rhodes';
+  | 'rhodes'
+  | 'alto_sax'
+  | 'tenor_sax'
+  | 'acoustic_bass'
+  | 'muted_trumpet';
 
 type StopCallback = () => void;
 const stopCallbacks = new Map<string, StopCallback>();
@@ -119,6 +123,11 @@ const SOUNDFONT_MAP: Record<string, { instrument: string; volume: number; notes:
   clean_guitar: { instrument: 'electric_guitar_clean', volume: 108, notes: ['A2', 'G3', 'E4'] },
   distortion_guitar: { instrument: 'distortion_guitar', volume: 102, notes: ['E2', 'E3', 'C4'] },
   electric_bass: { instrument: 'electric_bass_finger', volume: 118, notes: ['E1', 'C2', 'A2'] },
+
+  alto_sax: { instrument: 'alto_sax', volume: 108, notes: ['D3', 'C4', 'G4', 'D5'] },
+  tenor_sax: { instrument: 'tenor_sax', volume: 110, notes: ['C3', 'G3', 'E4', 'B4'] },
+  acoustic_bass: { instrument: 'acoustic_bass', volume: 120, notes: ['E1', 'C2', 'G2', 'D3'] },
+  muted_trumpet: { instrument: 'muted_trumpet', volume: 106, notes: ['G3', 'E4', 'C5'] },
 };
 
 const SEMITONES: Record<string, number> = {
@@ -654,6 +663,91 @@ export async function playConcertTuning() {
   playToneVoice('A4', 'oboe', 0, 1.4, 0.9);
   playToneVoice(['A3', 'E4', 'A4'], 'strings', 0.85, 1.8, 0.78);
   playToneVoice('A4', 'violin', 1.15, 1.5, 0.75);
+}
+
+export interface AcousticPhraseNote {
+  note: string | string[];
+  time: number; // offset in seconds from phrase start (>= 0)
+  duration: number; // base duration in seconds
+  velocity?: number; // 0.0 - 1.0 (default 0.84)
+  timbre?: TimbreType; // optional per-note timbre override for multi-instrument phrases
+}
+
+export interface AcousticPhraseMeta {
+  sourceId?: string;
+  label: string;
+  emotion: string;
+  color: string;
+  legatoFactor?: number; // default 1.15 for natural acoustic legato overlap
+}
+
+/**
+ * Plays a humanized phrase strictly using real sampled acoustic instruments (FluidR3_GM / Steinway).
+ * Awaits ensureInstrumentFast(timbre, 12000) and NEVER falls back to electronic synth oscillators.
+ */
+export async function playAcousticPhrase(
+  timbre: TimbreType,
+  notesWithTiming: AcousticPhraseNote[],
+  meta: AcousticPhraseMeta
+): Promise<boolean> {
+  const audioCtx = await ensureAudioUnlocked();
+  if (!audioCtx || !notesWithTiming.length) return false;
+
+  const sanitizeTimbre = (t: TimbreType): TimbreType => (t === 'rhodes' ? 'piano' : t);
+  const baseTimbre = sanitizeTimbre(timbre);
+
+  const uniqueTimbres = Array.from(
+    new Set<TimbreType>([
+      baseTimbre,
+      ...notesWithTiming.map((n) => sanitizeTimbre(n.timbre ?? baseTimbre)),
+    ])
+  );
+
+  const loadedFlags = await Promise.all(uniqueTimbres.map((t) => ensureInstrumentFast(t, 12000)));
+  if (!loadedFlags.some(Boolean)) return false;
+
+  const legato = meta.legatoFactor ?? 1.15;
+  const maxEndSec = notesWithTiming.reduce(
+    (acc, n) => Math.max(acc, Math.max(0, n.time) + Math.max(0.15, n.duration) * legato),
+    0.6
+  );
+
+  const sourceId = meta.sourceId ?? `acoustic-phrase-${baseTimbre}`;
+  activateSource(
+    sourceId,
+    { label: meta.label, emotion: meta.emotion, color: meta.color },
+    Math.ceil((maxEndSec + 0.55) * 1000)
+  );
+
+  const baseNow = audioCtx.currentTime + 0.02;
+
+  notesWithTiming.forEach((item) => {
+    const tType = sanitizeTimbre(item.timbre ?? baseTimbre);
+    const key = normalizeTimbreKey(tType);
+    if (!samplerReady.get(key)) return;
+    const sampler = realSamplers.get(key);
+    if (!sampler) return;
+
+    const noteList = Array.isArray(item.note) ? item.note : [item.note];
+    const baseVel = item.velocity ?? 0.84;
+    const humanizedVel = Math.max(
+      40,
+      Math.min(124, Math.round(baseVel * (0.94 + Math.random() * 0.12) * 114))
+    );
+    const microTiming = item.time > 0 ? (Math.random() - 0.5) * 0.014 : 0;
+    const startTime = Math.max(audioCtx.currentTime + 0.008, baseNow + Math.max(0, item.time) + microTiming);
+    const dur = Math.max(0.22, item.duration * legato);
+
+    noteList.forEach((n) => {
+      try {
+        sampler.start({ note: n, time: startTime, duration: dur, velocity: humanizedVel });
+      } catch {
+        // ignore individual note scheduling errors
+      }
+    });
+  });
+
+  return true;
 }
 
 export function registerStopHandler(sourceId: string, cb: StopCallback) {

@@ -1,0 +1,453 @@
+---
+layout: ../layouts/MagazineLayout.astro
+title: 'SONORA 《声色志》· ISSUE 07：莫扎特——光影之下的神童与戏剧大师'
+description: '破除胎教音乐迷思，走进莫扎特优雅表象下的惊人对位功力、珍稀小调悲剧感与人类歌剧巅峰。配备三大真实采样乐器互动图表与权威真实录音听单。'
+activeIssue: '07'
+bodyBg: 'bg-[#121728] text-[#F5EFE6]'
+---
+
+import MozartKeyPalette from '../components/issue07/MozartKeyPalette';
+import FigaroEnsembleStage from '../components/issue07/FigaroEnsembleStage';
+import MozartLifeTimeline from '../components/issue07/MozartLifeTimeline';
+
+{/* ==================== COVER: VIENNA OPERA HOUSE CHIAROSCURO ==================== */}
+<section
+  id="cover"
+  class="relative overflow-x-clip bg-gradient-to-b from-[#5C1B24] via-[#2D172B] to-[#1B233A] text-[#F5EFE6] pt-24 pb-20 sm:pt-32 sm:pb-28 px-4 sm:px-8"
+>
+  {/* Dramatic Opera House Spotlight & Shadow Orbs */}
+  <div
+    class="pointer-events-none absolute -top-28 -right-24 w-80 h-80 sm:w-[32rem] sm:h-[32rem] rounded-full bg-[#E8C587]/22 blur-3xl"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none absolute top-1/3 -left-24 w-72 h-72 sm:w-[26rem] sm:h-[26rem] rounded-full bg-[#8E1F32]/45 blur-3xl"
+    aria-hidden="true"
+  />
+  {/* Delicate Staff-Line Ornament SVG */}
+  <svg
+    class="pointer-events-none absolute right-0 top-20 w-72 sm:w-[32rem] opacity-15 text-[#E8C587]"
+    viewBox="0 0 420 180"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path d="M0 30 C 120 10, 260 65, 420 28" stroke="currentColor" strokeWidth="1.2" />
+    <path d="M0 54 C 130 34, 270 89, 420 52" stroke="currentColor" strokeWidth="1.2" />
+    <path d="M0 78 C 140 58, 280 113, 420 76" stroke="currentColor" strokeWidth="1.2" />
+    <path d="M0 102 C 150 82, 290 137, 420 100" stroke="currentColor" strokeWidth="1.2" />
+    <path d="M0 126 C 160 106, 300 161, 420 124" stroke="currentColor" strokeWidth="1.2" />
+  </svg>
+
+  <div class="max-w-6xl mx-auto relative z-10">
+    {/* Issue Masthead Pills */}
+    <div class="flex flex-wrap items-center gap-2.5 mb-7">
+      <span class="px-3.5 py-1 rounded-full bg-[#E8C587] text-[#171219] font-mono-tech text-[11px] font-extrabold tracking-[0.18em]">
+        SONORA ZINE · ISSUE 07
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-black/35 backdrop-blur-md text-[#F3DFB8] font-mono-tech text-[11px] font-bold tracking-wider">
+        VIENNA OPERA SPECIAL · 1756—1791
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-[#8E1F32]/80 text-[#FFE1E5] font-mono-tech text-[11px] font-bold">
+        PURE ACOUSTIC SAMPLES + CANONICAL RECORDINGS
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+      {/* Left: Oversized Bleeding Editorial Title */}
+      <div class="lg:col-span-8">
+        <div class="font-display font-extrabold text-[17vw] sm:text-[9.5rem] leading-[0.82] tracking-tighter text-[#E8C587]/16 select-none -ml-1">
+          MOZART
+        </div>
+        <h1 class="font-editorial font-black text-4xl sm:text-7xl leading-[1.08] -mt-4 sm:-mt-10 relative z-10 text-[#F5EFE6]">
+          光影之下的神童<br />
+          与戏剧大师<span class="text-[#E8C587]">·</span>07
+        </h1>
+        <p class="mt-5 font-editorial italic text-lg sm:text-2xl text-[#E8C587]/90 max-w-2xl leading-relaxed">
+          Wolfgang Amadeus Mozart · 在维也纳歌剧院的鎏金烛火与深夜暗影之间，重新听见最危险也最温柔的古典灵魂。
+        </p>
+
+        {/* Chief Editor Opening Note */}
+        <div class="mt-7 rounded-[2rem] bg-black/32 backdrop-blur-md p-5 sm:p-7 text-sm sm:text-base leading-[1.85] text-[#F5EFE6]/88 space-y-3.5 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.65)]">
+          <p>
+            莫扎特大概是音乐史上被误解得最彻底的天才。无数人把他放进胎教歌单和咖啡馆背景音里，以为他一辈子只写得出无忧无虑的宫廷舞曲。可只要你真正推开那层丝绸般顺滑的旋律表面，迎面扑来的分明是锋利的戏剧冲突、令人屏息的对位建筑，以及藏在微笑背后的深邃寒意。
+          </p>
+          <p>
+            他活了三十五年，留下六百二十六部编号作品。前半生是震动欧洲王室的马车神童，后半生是维也纳街头凭才华搏命的自由音乐家。本期特刊带你撕掉快乐神童的扁平标签，用三座真实原声采样互动装置与五份传世名盘坐标，听懂莫扎特如何用最轻盈的笔触，写尽人性的明暗与悲欢。
+          </p>
+        </div>
+      </div>
+
+      {/* Right: Opera Playbill Quick Directory */}
+      <div class="lg:col-span-4">
+        <div class="rounded-[2.2rem] bg-gradient-to-b from-black/45 to-[#14192C]/80 backdrop-blur-md p-6 sm:p-7 shadow-[0_24px_70px_-20px_rgba(0,0,0,0.75)]">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#E8C587]/25">
+            <span class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#E8C587]">
+              ISSUE 07 · 剧目导览
+            </span>
+            <span class="font-mono-tech text-[11px] text-[#F5EFE6]/55">K.1 — K.626</span>
+          </div>
+
+          <div class="space-y-3">
+            <a
+              href="#ch1-vienna"
+              class="block rounded-2xl p-3.5 bg-white/6 hover:bg-[#7A2330]/55 transition-colors"
+            >
+              <div class="font-mono-tech text-[10px] text-[#E8C587]">ACT I · 觉醒</div>
+              <div class="font-editorial font-black text-lg text-[#F5EFE6] mt-0.5">
+                逃离萨尔茨堡与维也纳黄金十年
+              </div>
+            </a>
+
+            <a
+              href="#ch2-shadow"
+              class="block rounded-2xl p-3.5 bg-white/6 hover:bg-[#7A2330]/55 transition-colors"
+            >
+              <div class="font-mono-tech text-[10px] text-[#FF93A1]">ACT II · 暗影 + 互动图 01</div>
+              <div class="font-editorial font-black text-lg text-[#F5EFE6] mt-0.5">
+                微笑背后的小调核弹：调性明暗分布
+              </div>
+            </a>
+
+            <a
+              href="#ch3-concerto"
+              class="block rounded-2xl p-3.5 bg-white/6 hover:bg-[#7A2330]/55 transition-colors"
+            >
+              <div class="font-mono-tech text-[10px] text-[#E8C587]">ACT III · 殿堂</div>
+              <div class="font-editorial font-black text-lg text-[#F5EFE6] mt-0.5">
+                27 首钢琴协奏曲与木管情书
+              </div>
+            </a>
+
+            <a
+              href="#ch4-opera"
+              class="block rounded-2xl p-3.5 bg-white/6 hover:bg-[#7A2330]/55 transition-colors"
+            >
+              <div class="font-mono-tech text-[10px] text-[#F0C975]">ACT IV · 戏剧 + 互动图 02</div>
+              <div class="font-editorial font-black text-lg text-[#F5EFE6] mt-0.5">
+                歌剧之神：《费加罗》七重唱叠加剧场
+              </div>
+            </a>
+
+            <a
+              href="#archive"
+              class="block rounded-2xl p-3.5 bg-gradient-to-r from-[#7A2330]/75 to-[#2B2542]/80 hover:from-[#8E2A39] transition-colors"
+            >
+              <div class="font-mono-tech text-[10px] text-[#E8C587]">ACT V · 绝唱 + 互动图 03</div>
+              <div class="font-editorial font-black text-lg text-[#F5EFE6] mt-0.5">
+                35 年燃烧轨道与五份权威录音打卡
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== CHAPTER 1: VIENNA GOLDEN DECADE ==================== */}
+<section
+  id="ch1-vienna"
+  class="relative overflow-x-clip bg-gradient-to-b from-[#1B233A] via-[#231D32] to-[#3A1724] text-[#F5EFE6] py-16 sm:py-24 px-4 sm:px-8"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.84] tracking-tighter text-[#E8C587]/12 select-none">
+        VIENNA
+      </div>
+      <div class="-mt-4 sm:-mt-9">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#E8C587]/18 text-[#E8C587] font-mono-tech text-[11px] font-extrabold tracking-widest mb-3">
+          ACT I · 1781 决裂与独立
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-[#F5EFE6] leading-tight">
+          逃离萨尔茨堡：欧洲第一位自由音乐家
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+      <div class="lg:col-span-7 space-y-5 text-sm sm:text-base leading-[1.9] text-[#F5EFE6]/86">
+        <p>
+          1781 年初夏，二十五岁的莫扎特在维也纳递交了辞呈。萨尔茨堡大主教的管家当众骂了他一顿，一脚把他踹出门外。这记充满屈辱的告别，反而成了西方音乐史的分水岭。在他之前的巴赫与海顿，终其一生都领着教堂或亲王的俸禄，穿制服、按菜单交稿；而莫扎特决定留在帝国首都，靠自办音乐会、出版乐谱和接歌剧委约养活自己。
+        </p>
+        <p>
+          童年十余年的全欧巡演，早已把他训练成一块吸收力惊人的海绵。伦敦的克里斯蒂安·巴赫教会他歌唱般的宽广旋律，意大利的歌剧院磨砺出他对人声呼吸的本能直觉，曼海姆乐团让他迷恋上管弦乐色彩的明暗渐强。到了维也纳，他又在范·斯维滕男爵的沙龙里一头扎进老巴赫与亨德尔的手稿，把严谨的巴洛克复调彻底融进自己清澈的古典语汇。
+        </p>
+        <p>
+          自由带来了空前的创作井喷，也带来了脆弱的现金流。维也纳贵族的口味变得很快，当人们沉迷于他在钢琴前即兴炫技时，他门庭若市；当他的音乐变得越来越深邃、和声越来越大胆时，预约名单便迅速缩水。他从未为了迎合票房而放低艺术标准，哪怕在最拮据的 1788 年夏天，依然在六个星期里一口气写出了第 39、40、41 号三部不朽交响曲。
+        </p>
+      </div>
+
+      {/* Editorial Pullout Column */}
+      <div class="lg:col-span-5 space-y-5">
+        <div class="rounded-[2rem] bg-black/35 backdrop-blur-md p-6 shadow-[0_18px_50px_-16px_rgba(0,0,0,0.65)]">
+          <div class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#E8C587] mb-3">
+            MYTH BREAKER · 拆解神童迷思
+          </div>
+          <p class="font-editorial font-black text-2xl sm:text-3xl leading-snug text-[#F5EFE6]">
+            天才从不等于毫不费力。他写给父亲的信里说：没有人像我这样在作曲上耗尽心血。
+          </p>
+          <p class="mt-3 text-xs sm:text-sm leading-relaxed text-[#F5EFE6]/74">
+            世人惊叹莫扎特手稿干净得几乎没有涂改，其实大量的修改与推演早已在他的脑海里反复打磨成型。现存的数百页草稿纸证明，遇到复杂复调或歌剧重唱时，他同样会一遍遍推倒重来。
+          </p>
+        </div>
+
+        <div class="rounded-[2rem] bg-gradient-to-br from-[#6C1E2B]/80 to-[#25182A]/90 p-5 sm:p-6">
+          <div class="font-mono-tech text-[10px] uppercase tracking-widest text-[#F3DFB8]">
+            VIENNA ARCHIVE NOTE
+          </div>
+          <div class="mt-2 grid grid-cols-2 gap-4">
+            <div>
+              <div class="font-display font-extrabold text-3xl text-[#E8C587]">6 周</div>
+              <div class="text-xs text-[#F5EFE6]/75 mt-1">1788 年盛夏连写三部终极交响曲耗时</div>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-3xl text-[#E8C587]">626 部</div>
+              <div class="text-xs text-[#F5EFE6]/75 mt-1">克歇尔目录收录的完整人生作品总量</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== CHAPTER 2: CHIAROSCURO & MINOR KEYS ==================== */}
+<section
+  id="ch2-shadow"
+  class="relative overflow-x-clip bg-gradient-to-b from-[#3A1724] via-[#4D1924] to-[#1A1C30] text-[#F5EFE6] py-16 sm:py-24 px-4 sm:px-8"
+>
+  <div
+    class="pointer-events-none absolute top-20 right-0 w-72 h-72 sm:w-[28rem] sm:h-[28rem] rounded-full bg-[#B83248]/25 blur-3xl"
+    aria-hidden="true"
+  />
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[13vw] sm:text-[7.8rem] leading-[0.84] tracking-tighter text-[#F5EFE6]/10 select-none">
+        CHIAROSCURO
+      </div>
+      <div class="-mt-4 sm:-mt-8">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#D94B5C]/30 text-[#FFD0D6] font-mono-tech text-[11px] font-extrabold tracking-widest mb-3">
+          ACT II · 微笑背后的暗影
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-[#F5EFE6] leading-tight">
+          越克制，越锋利：莫扎特的珍稀小调
+        </h2>
+      </div>
+    </div>
+
+    <div class="max-w-3xl space-y-4 text-sm sm:text-base leading-[1.9] text-[#F5EFE6]/86 mb-10">
+      <p>
+        浪漫派作曲家习惯把悲伤铺满整张画布，莫扎特却把大调的明朗当作日常底色。翻开他的作品总目录，四十一部交响曲里只有两部小调，二十七首钢琴协奏曲里也只有两部小调。他像一位极度惜墨的版画家，只有当内心的焦虑、死亡阴影或命运重量实在无法按捺时，才会蘸下最浓的黑墨。
+      </p>
+      <p>
+        于是，d 小调成了他的宿命之调，从第 20 号钢琴协奏曲里幽暗翻涌的低音切分，一路通往《唐璜》石像鬼降临的雷霆，最终定格在《安魂曲》的临终叹息。而 g 小调则是他最私密的悲恸容器，无论是第 40 号交响曲里喘不过气的急促叹息，还是弦乐五重奏 K.516 里双中提琴织就的寂寞深渊，那种笑中带泪的透明痛感，往往比歇斯底里的呐喊更让人久久失神。
+      </p>
+    </div>
+
+    <MozartKeyPalette client:visible />
+  </div>
+</section>
+
+{/* ==================== CHAPTER 3: PIANO CONCERTOS & WOODWIND DIALOGUE ==================== */}
+<section
+  id="ch3-concerto"
+  class="relative overflow-x-clip bg-gradient-to-b from-[#1A1C30] via-[#1B2540] to-[#2B192B] text-[#F5EFE6] py-16 sm:py-24 px-4 sm:px-8"
+>
+  <div
+    class="pointer-events-none absolute -bottom-20 left-10 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#E8C587]/15 blur-3xl"
+    aria-hidden="true"
+  />
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[14vw] sm:text-[8.2rem] leading-[0.84] tracking-tighter text-[#E8C587]/12 select-none">
+        CONCERTO
+      </div>
+      <div class="-mt-4 sm:-mt-8">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#E8C587]/20 text-[#E8C587] font-mono-tech text-[11px] font-extrabold tracking-widest mb-3">
+          ACT III · 27 首私密日记
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-[#F5EFE6] leading-tight">
+          钢琴协奏曲的黄金殿堂：独奏与木管的谈情说爱
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+      <div class="lg:col-span-7 space-y-5 text-sm sm:text-base leading-[1.9] text-[#F5EFE6]/86">
+        <p>
+          如果说交响曲是贝多芬的广场宣言，那么钢琴协奏曲就是莫扎特最私密的日记本。从 1784 年到 1786 年短短三年，他为自己在维也纳的订阅音乐会一口气写下十二首钢琴协奏曲，亲手把这种原本只用来炫技娱乐的体裁，推上了与交响曲、歌剧并驾齐驱的戏剧高度。
+        </p>
+        <p>
+          听莫扎特的钢琴协奏曲，千万别只盯着钢琴家的十根手指。真正的魔术发生在钢琴与木管声部的眼神交换里。在巴洛克时代，木管大多只是弦乐的伴奏阴影；到了莫扎特手里，长笛、双簧管、单簧管与大管拥有了独立的人格。它们时而在钢琴独白后温柔接住尾音，时而在慢乐章里像歌剧男女主角一样互相试探、缠绵应和。
+        </p>
+        <p>
+          尤其是第 20 号 d 小调 K.466 与第 23 号 A 大调 K.488 的慢乐章。钢琴落下的每一个音符都像月光洒在静谧的湖面，紧接着长笛与单簧管轻声托起和声，没有一处多余的装饰，却让听众在几秒内卸下全部防备。
+        </p>
+      </div>
+
+      {/* Three Curated Masterpieces Listening Cards */}
+      <div class="lg:col-span-5 space-y-4">
+        <div class="rounded-[2rem] bg-black/35 backdrop-blur-md p-5 sm:p-6">
+          <div class="font-mono-tech text-[10px] uppercase tracking-widest text-[#FF93A1]">
+            KEY WORK · K.466
+          </div>
+          <h3 class="font-editorial font-black text-xl text-[#F5EFE6] mt-1">
+            d 小调第 20 号钢琴协奏曲
+          </h3>
+          <p class="text-xs sm:text-sm text-[#F5EFE6]/76 mt-2 leading-relaxed">
+            开场乐团在低音区酝酿长达两分钟的风暴，独奏钢琴却用一段孤单克制的吟唱登场。内田光子与佩拉西亚的版本最能听出这份优雅与撕裂的平衡。
+          </p>
+        </div>
+
+        <div class="rounded-[2rem] bg-black/35 backdrop-blur-md p-5 sm:p-6">
+          <div class="font-mono-tech text-[10px] uppercase tracking-widest text-[#E8C587]">
+            KEY WORK · K.551
+          </div>
+          <h3 class="font-editorial font-black text-xl text-[#F5EFE6] mt-1">
+            C 大调第 41 号朱庇特交响曲
+          </h3>
+          <p class="text-xs sm:text-sm text-[#F5EFE6]/76 mt-2 leading-relaxed">
+            终曲乐章尾声把五条主题拧进同一座五声部赋格神殿。看似云淡风轻，实则藏着巴赫之后最惊人的对位建筑学。
+          </p>
+        </div>
+
+        <div class="rounded-[2rem] bg-black/35 backdrop-blur-md p-5 sm:p-6">
+          <div class="font-mono-tech text-[10px] uppercase tracking-widest text-[#9EB4FF]">
+            KEY WORK · K.516
+          </div>
+          <h3 class="font-editorial font-black text-xl text-[#F5EFE6] mt-1">
+            g 小调弦乐五重奏
+          </h3>
+          <p class="text-xs sm:text-sm text-[#F5EFE6]/76 mt-2 leading-relaxed">
+            多出来的一把中提琴让整部室内乐染上深沉的暮色。格吕米奥五重奏团的演绎把第三乐章柔板拉成了一首无词安魂曲。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== CHAPTER 4: THE GOD OF OPERA ==================== */}
+<section
+  id="ch4-opera"
+  class="relative overflow-x-clip bg-gradient-to-b from-[#2B192B] via-[#5C1B24] to-[#1B233A] text-[#F5EFE6] py-16 sm:py-24 px-4 sm:px-8"
+>
+  <div
+    class="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 w-[30rem] h-72 rounded-full bg-[#E8C587]/16 blur-3xl"
+    aria-hidden="true"
+  />
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[16vw] sm:text-[9rem] leading-[0.84] tracking-tighter text-[#E8C587]/14 select-none">
+        OPERA
+      </div>
+      <div class="-mt-4 sm:-mt-9">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#E8C587] text-[#171219] font-mono-tech text-[11px] font-extrabold tracking-widest mb-3">
+          ACT IV · 歌剧之神与人性微表情
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-[#F5EFE6] leading-tight">
+          七个人同时吵架，为什么听起来像天籁？
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+      <div class="rounded-3xl bg-black/32 backdrop-blur-md p-5">
+        <div class="font-mono-tech text-[10px] text-[#E8C587] uppercase tracking-wider">
+          K.492 · 1786
+        </div>
+        <h3 class="font-editorial font-black text-2xl text-[#F5EFE6] mt-1">费加罗的婚礼</h3>
+        <p class="text-xs sm:text-sm text-[#F5EFE6]/78 mt-2 leading-relaxed">
+          把法国讽刺喜剧改成一场光速流动的人性喜剧。仆人比贵族更聪明，女性比男性更清醒，每一个音符都在捕捉角色的眨眼与心虚。
+        </p>
+      </div>
+
+      <div class="rounded-3xl bg-black/32 backdrop-blur-md p-5">
+        <div class="font-mono-tech text-[10px] text-[#FF93A1] uppercase tracking-wider">
+          K.527 · 1787
+        </div>
+        <h3 class="font-editorial font-black text-2xl text-[#F5EFE6] mt-1">唐璜</h3>
+        <p class="text-xs sm:text-sm text-[#F5EFE6]/78 mt-2 leading-relaxed">
+          喜歌剧外壳下藏着最冰冷的哲学深渊。风流浪子面对地狱石像鬼拒绝忏悔，长号与 d 小调和弦把全剧推向令人战栗的悲剧崇高。
+        </p>
+      </div>
+
+      <div class="rounded-3xl bg-black/32 backdrop-blur-md p-5">
+        <div class="font-mono-tech text-[10px] text-[#9EB4FF] uppercase tracking-wider">
+          K.620 · 1791
+        </div>
+        <h3 class="font-editorial font-black text-2xl text-[#F5EFE6] mt-1">魔笛</h3>
+        <p class="text-xs sm:text-sm text-[#F5EFE6]/78 mt-2 leading-relaxed">
+          为维也纳市民剧院写就的德语童话奇观。捕鸟人的质朴民谣、夜后的超高音花腔与大祭司的庄严低音同台共舞，雅俗共赏到了极致。
+        </p>
+      </div>
+    </div>
+
+    <div class="max-w-3xl text-sm sm:text-base leading-[1.9] text-[#F5EFE6]/86 mb-9">
+      <p>
+        莫扎特的歌剧魔力，在于他让音乐承担了电影特写镜头的功能。话剧舞台上，几个人同时开口只会变成一团听不清的噪音；但在《费加罗的婚礼》第二幕终曲里，他用了整整二十分钟不间断的音乐，把房间里的人物从二人对峙一路叠加到七人混战。愤怒、窃喜、慌张、得意与嘲讽七种截然不同的心理活动同时响起，却被他的和声与对位严丝合缝地托在半空。
+      </p>
+    </div>
+
+    <FigaroEnsembleStage client:visible />
+  </div>
+</section>
+
+{/* ==================== CHAPTER 5: 35-YEAR ORBIT & CANONICAL ARCHIVE ==================== */}
+<section
+  id="archive"
+  class="relative overflow-x-clip bg-gradient-to-b from-[#1B233A] via-[#151B2E] to-[#0E1220] text-[#F5EFE6] py-16 sm:py-24 px-4 sm:px-8"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[17vw] sm:text-[9.5rem] leading-[0.84] tracking-tighter text-[#E8C587]/10 select-none">
+        1791
+      </div>
+      <div class="-mt-4 sm:-mt-9">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#8DA2F2]/22 text-[#C8D4FF] font-mono-tech text-[11px] font-extrabold tracking-widest mb-3">
+          ACT V · 三十五年燃烧轨迹与权威听单
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-[#F5EFE6] leading-tight">
+          在最后的冬天里，写下最澄明的光
+        </h2>
+      </div>
+    </div>
+
+    <div class="max-w-3xl space-y-4 text-sm sm:text-base leading-[1.9] text-[#F5EFE6]/84 mb-10">
+      <p>
+        1791 年 12 月 5 日凌晨，三十五岁的莫扎特在维也纳家中辞世。临终前的那一年，他的生活与身体同时滑向低谷，笔下的音符却奇迹般地洗尽了所有浮华。《魔笛》正在郊区剧院夜夜爆满，单簧管协奏曲 K.622 把秋日的温柔留在了人间，而未完成的 d 小调《安魂曲》在流泪之日的第八小节戛然而止。
+      </p>
+      <p>
+        下方是莫扎特三十五年创作轨道与五份必听真实录音档案。听完任意一首，记得点亮圆圈留下你的聆听足迹。
+      </p>
+    </div>
+
+    <MozartLifeTimeline client:visible />
+
+    {/* Editorial Footer */}
+    <footer class="mt-16 pt-8 border-t border-white/12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#F5EFE6]/72">
+      <div>
+        <div class="font-display font-extrabold text-base text-[#E8C587]">
+          ✦ SONORA ZINE 《声色志》· ISSUE 07 · 莫扎特专题
+        </div>
+        <p class="mt-1">
+          所有互动音色均由真实声学乐器采样发声，名曲赏析全部指向权威真实录音版本。
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a
+          href="../issue-06/"
+          class="tactile-btn px-4 py-2 rounded-full bg-white/10 hover:bg-white/18 font-extrabold text-[#F5EFE6]"
+        >
+          ← 上一期
+        </a>
+        <a
+          href="../issue-08/"
+          class="tactile-btn px-4 py-2 rounded-full bg-[#E8C587] text-[#171219] font-extrabold"
+        >
+          下一期 →
+        </a>
+      </div>
+    </footer>
+  </div>
+</section>

@@ -1,0 +1,598 @@
+---
+layout: ../layouts/MagazineLayout.astro
+title: 'SONORA 《声色志》· ISSUE 05：古典乐体裁图鉴 · 从 1 人独白到百人交响'
+description: '从 1 人独奏到百人交响：彻底理清独奏、室内乐、协奏曲、交响曲与歌剧的声场建筑与戏剧逻辑，配真实原声乐器采样互动图表与权威经典录音坐标。'
+activeIssue: '05'
+bodyBg: 'bg-[#1E2638] text-[#F4EFE6]'
+---
+
+import Issue05CoverAudio from '../components/issue05/Issue05CoverAudio';
+import EnsembleScaleChart from '../components/issue05/EnsembleScaleChart';
+import ChamberDialogueMap from '../components/issue05/ChamberDialogueMap';
+import GenreDecisionArchive from '../components/issue05/GenreDecisionArchive';
+
+{/* ==================== COVER: ARCHITECTURAL BLUEPRINT × WARM PARCHMENT × BURGUNDY ==================== */}
+<section
+  id="cover"
+  class="relative overflow-x-clip pt-24 pb-20 sm:pt-32 sm:pb-28 px-4 sm:px-8 text-[#F4EFE6]"
+  style="background: radial-gradient(ellipse at 16% 18%, rgba(155, 183, 212, 0.22) 0%, transparent 48%), radial-gradient(ellipse at 86% 78%, rgba(143, 38, 46, 0.45) 0%, transparent 52%), linear-gradient(150deg, #1E2638 0%, #2B2433 56%, #4D2227 100%);"
+>
+  {/* Subtle architectural blueprint compass arcs */}
+  <svg
+    viewBox="0 0 420 420"
+    class="pointer-events-none hidden md:block absolute -top-12 -right-12 w-[26rem] h-[26rem] text-[#F4EFE6]/10"
+    aria-hidden="true"
+  >
+    <circle cx="210" cy="210" r="185" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="6 8" />
+    <circle cx="210" cy="210" r="130" fill="none" stroke="currentColor" stroke-width="1" />
+    <circle cx="210" cy="210" r="72" fill="none" stroke="#D9A75A" stroke-opacity="0.45" stroke-width="1.2" />
+    <line x1="25" y1="210" x2="395" y2="210" stroke="currentColor" stroke-width="0.8" />
+    <line x1="210" y1="25" x2="210" y2="395" stroke="currentColor" stroke-width="0.8" />
+  </svg>
+
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="flex flex-wrap items-center gap-2.5 mb-7">
+      <span class="px-3.5 py-1 rounded-full bg-[#F4EFE6] text-[#1E2638] font-mono-tech text-[11px] font-extrabold tracking-widest">
+        SONORA ZINE · ISSUE 05
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-[#8F262E] text-[#F4EFE6] font-mono-tech text-[11px] font-bold tracking-wider">
+        CLASSICAL FORMS ATLAS
+      </span>
+      <span class="font-hand text-xl text-[#D9A75A] ml-1 -rotate-2">
+        1 → 3 → 4 → 40 → 100
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+      {/* Left: Oversized Bleeding Editorial Typography */}
+      <div class="lg:col-span-7">
+        <div class="font-display font-extrabold text-[15vw] sm:text-[7.5rem] leading-[0.84] tracking-tighter text-[#F4EFE6]/12 select-none">
+          FORMS
+        </div>
+        <h1 class="font-editorial font-black text-5xl sm:text-7xl lg:text-[5.2rem] leading-[1.05] -mt-4 sm:-mt-8 relative z-10">
+          古典乐体裁图鉴<span class="text-[#D9A75A]">·</span>05
+        </h1>
+        <p class="font-editorial italic text-xl sm:text-3xl text-[#D9A75A] mt-3">
+          从 1 人独白到百人交响
+        </p>
+
+        <div class="mt-6 max-w-2xl space-y-3.5 text-sm sm:text-base text-[#F4EFE6]/86 leading-relaxed">
+          <p>
+            推开音乐厅大门之前，节目单上密密麻麻的奏鸣曲、钢琴三重奏、弦乐四重奏、协奏曲、交响诗与歌剧，常常让人还没坐稳就先被名词劝退。它们绝非音乐史学家为了考试发明的枯燥标签，而是人类花三百年摸索出的五种截然不同的声音建筑。
+          </p>
+          <p>
+            人数从一位独奏家一路扩编至百人乐团，改变的不止是音量大小。房间容积、声部权力关系、听众与乐手的心理距离，乃至作曲家讲述故事的方式，都会随之彻底重构。
+          </p>
+        </div>
+
+        <div class="mt-8">
+          <Issue05CoverAudio client:load />
+        </div>
+      </div>
+
+      {/* Right: Asymmetrical Parchment Blueprint Index Collage */}
+      <div class="lg:col-span-5">
+        <div class="bg-[#F4EFE6] text-[#1D2230] rounded-[2.2rem] p-6 sm:p-7 shadow-[0_28px_70px_rgba(0,0,0,0.45)] lg:rotate-1">
+          <div class="flex items-center justify-between pb-3 mb-5 border-b border-[#1D2230]/15">
+            <span class="font-mono-tech text-[11px] font-extrabold tracking-widest text-[#8F262E]">
+              ARCHITECTURAL INDEX · 体裁坐标
+            </span>
+            <span class="font-mono-tech text-[11px] text-[#1D2230]/55">01 — 05</span>
+          </div>
+
+          <div class="space-y-3">
+            {[
+              { href: '#ch1-solo', num: '01', name: '独奏与奏鸣曲', scale: '1–2 人', color: '#1E2638' },
+              { href: '#ch2-chamber', num: '02', name: '室内乐：三重奏与四重奏', scale: '3–9 人', color: '#3B4258' },
+              { href: '#ch3-concerto', num: '03', name: '协奏曲：个人与乐团的竞奏', scale: '1 vs 80', color: '#6E2A30' },
+              { href: '#ch4-symphony', num: '04', name: '交响曲与交响诗', scale: '80–120 人', color: '#4D2227' },
+              { href: '#ch5-opera', num: '05', name: '声乐与歌剧', scale: '人声 × 戏剧', color: '#2F2138' },
+            ].map((item) => (
+              <a
+                href={item.href}
+                class="group flex items-center justify-between gap-3 rounded-2xl px-4 py-3 text-[#F4EFE6] transition-transform hover:-translate-y-0.5"
+                style={`background-color: ${item.color};`}
+              >
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="font-mono-tech text-xs font-extrabold text-[#D9A75A]">
+                    {item.num}
+                  </span>
+                  <span class="font-editorial font-black text-lg truncate">
+                    {item.name}
+                  </span>
+                </div>
+                <span class="shrink-0 font-mono-tech text-[11px] px-2.5 py-0.5 rounded-full bg-white/12 text-[#F4EFE6]/90">
+                  {item.scale}
+                </span>
+              </a>
+            ))}
+          </div>
+
+          <a
+            href="#archive"
+            class="mt-4 block text-center py-2.5 rounded-full bg-[#1D2230]/8 hover:bg-[#1D2230]/14 font-mono-tech text-xs font-extrabold text-[#8F262E] transition-colors"
+          >
+            直达文末 · 体裁速查矩阵与权威原声档案 ↓
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== INTERACTIVE LAB 01: ENSEMBLE SCALE CHART ==================== */}
+<section
+  id="scale-lab"
+  class="relative overflow-x-clip py-16 sm:py-24 px-4 sm:px-8"
+  style="background: linear-gradient(180deg, #1E2638 0%, #252B3D 100%);"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <EnsembleScaleChart client:visible />
+  </div>
+</section>
+
+{/* ==================== CH 01: SOLO & SONATA (1-2 PLAYERS · WARM PARCHMENT) ==================== */}
+<section
+  id="ch1-solo"
+  class="relative overflow-x-clip py-20 sm:py-28 px-4 sm:px-8 text-[#1D2230]"
+  style="background: linear-gradient(165deg, #F4EFE6 0%, #EAE1D0 100%);"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-10">
+      <div class="font-display font-extrabold text-[17vw] sm:text-[9.5rem] leading-[0.84] tracking-tighter text-[#1E2638]/8 select-none">
+        SOLO
+      </div>
+      <div class="flex flex-wrap items-baseline gap-3 -mt-4 sm:-mt-9">
+        <span class="font-mono-tech text-xs font-extrabold tracking-widest uppercase text-[#8F262E]">
+          CHAPTER 01 · 1—2 PLAYERS
+        </span>
+        <h2 class="font-editorial font-black text-4xl sm:text-6xl text-[#1E2638]">
+          独奏与奏鸣曲：最私密的内心独白
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 space-y-5 text-sm sm:text-base leading-relaxed text-[#1D2230]/88">
+        <p>
+          如果交响曲是广场上的公开演说，独奏就是深夜关起门后的日记。台面上只有一架钢琴或一把无伴奏弦乐，没有庞大的和声护城河可以躲藏，演奏者每一次呼吸、琴弓落在羊肠弦上的细微摩擦，以及踏板抬起瞬间的残响，都会毫无遮拦地递到听众耳边。
+        </p>
+        <p>
+          古典时期最核心的独奏体裁叫奏鸣曲。这个词在意大利语里本意只是用乐器演奏的乐曲，到了海顿、莫扎特与贝多芬手里，它长成了一套严密的三至四个乐章戏剧结构：第一乐章通常用奏鸣曲式展开两个性格迥异主题的冲突与和解，第二乐章放慢脚步沉入抒情冥想，末乐章再以明快回旋曲或急板收束全局。
+        </p>
+        <p>
+          至于小提琴奏鸣曲或大提琴奏鸣曲，千万别被名字误导成独奏加伴奏。自贝多芬《克鲁采》起，钢琴早已脱离背景板，它与弦乐是势均力敌的二重奏伙伴，彼此争辩、抢白又互相托举。
+        </p>
+      </div>
+
+      {/* Asymmetrical Canonical Recording Clipping */}
+      <div class="lg:col-span-5 space-y-4">
+        <div class="rounded-[2rem] bg-[#1E2638] text-[#F4EFE6] p-6 shadow-[0_22px_50px_rgba(30,38,56,0.28)] lg:-rotate-1">
+          <div class="font-mono-tech text-[10px] font-bold tracking-[0.2em] text-[#D9A75A] uppercase">
+            CANONICAL RECORDING · 权威原声坐标
+          </div>
+          <h3 class="font-editorial font-black text-2xl mt-2 leading-snug">
+            巴赫《G 大调第一无伴奏大提琴组曲 BWV 1007》前奏曲
+          </h3>
+          <div class="text-xs text-[#F4EFE6]/72 mt-1.5 font-bold">
+            推荐版本：帕布罗·卡萨尔斯 / 姆斯季斯拉夫·罗斯特罗波维奇
+          </div>
+          <p class="text-xs sm:text-sm text-[#F4EFE6]/84 leading-relaxed mt-3.5">
+            把时间轴停在 00:00 至 02:30。大提琴一次几乎只拉响一根弦，巴赫却让琴弓在低音根音与高音旋律之间高速往返，依靠人耳的听觉暂留，单枪匹马织出一整座三声部建筑。
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <a
+              href="https://search.bilibili.com/all?keyword=%E5%B7%B4%E8%B5%AB+%E6%97%A0%E4%BC%B4%E5%A5%8F%E5%A4%A7%E6%8F%90%E7%90%B4+BWV1007+%E5%8D%A1%E8%90%A8%E5%B0%94%E6%96%AF"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tactile-btn px-4 py-2 rounded-full bg-[#D9A75A] text-[#171717] text-xs font-extrabold"
+            >
+              B站听卡萨尔斯实录 ↗
+            </a>
+            <a
+              href="https://www.youtube.com/results?search_query=Bach+Cello+Suite+No+1+BWV+1007+Rostropovich"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tactile-btn px-4 py-2 rounded-full bg-white/12 text-[#F4EFE6] text-xs font-bold"
+            >
+              YouTube ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white/70 p-4 text-xs leading-relaxed text-[#1D2230]/80">
+          <span class="font-mono-tech font-extrabold text-[#8F262E]">聆听线索 · </span>
+          无伴奏巴赫组曲由六段宫廷舞曲连缀而成，从沉稳的阿勒曼德到轻盈的吉格舞曲，就像独行者在不同房间里变换步频。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== CH 02: CHAMBER MUSIC (3-9 PLAYERS · DEEP BLUEPRINT + TOPOLOGY MAP) ==================== */}
+<section
+  id="ch2-chamber"
+  class="relative overflow-x-clip py-20 sm:py-28 px-4 sm:px-8 text-[#F4EFE6]"
+  style="background: radial-gradient(ellipse at 82% 15%, rgba(217, 167, 90, 0.16) 0%, transparent 45%), linear-gradient(160deg, #1F283B 0%, #2D2634 100%);"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-10">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[9rem] leading-[0.84] tracking-tighter text-[#F4EFE6]/10 select-none">
+        CHAMBER
+      </div>
+      <div class="flex flex-wrap items-baseline gap-3 -mt-4 sm:-mt-9">
+        <span class="font-mono-tech text-xs font-extrabold tracking-widest uppercase text-[#D9A75A]">
+          CHAPTER 02 · 3—9 PLAYERS
+        </span>
+        <h2 class="font-editorial font-black text-4xl sm:text-6xl text-[#F4EFE6]">
+          室内乐世界：不靠指挥棒的精密对话
+        </h2>
+      </div>
+    </div>
+
+    {/* Editorial Three-Column Staggered Collage */}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+      <div class="rounded-[2rem] bg-black/26 backdrop-blur-md p-6 space-y-3">
+        <span class="font-mono-tech text-[11px] font-bold text-[#D9A75A]">01 · 钢琴三重奏</span>
+        <h3 class="font-editorial font-black text-2xl">小提琴 × 大提琴 × 钢琴</h3>
+        <p class="text-sm leading-relaxed text-[#F4EFE6]/82">
+          室内乐里最讨喜的黄金三角。钢琴用宽厚低音和清晰和弦筑起地面，把小提琴与大提琴从伴奏任务里彻底解放出来，两件弦乐得以像男女主角一样轮番歌唱，既有交响般的丰满，又不失客厅里的温度。
+        </p>
+        <div class="pt-2 text-xs text-[#D9A75A]/90 font-bold">
+          坐标：舒伯特《降 E 大调第二钢琴三重奏 D.929》第二乐章 · 美艺三重奏
+        </div>
+        <div class="flex gap-2 pt-1">
+          <a
+            href="https://search.bilibili.com/all?keyword=%E8%88%92%E4%BC%AF%E7%89%B9+%E7%AC%AC%E4%BA%8C%E9%92%A2%E7%90%B4%E4%B8%89%E9%87%8D%E5%A5%8F+D929+%E7%BE%8E%E8%89%BA%E4%B8%89%E9%87%8D%E5%A5%8F"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="tactile-btn px-3 py-1.5 rounded-full bg-[#8F262E] text-[#F4EFE6] text-[11px] font-bold"
+          >
+            B站实听 ↗
+          </a>
+          <a
+            href="https://www.youtube.com/results?search_query=Schubert+Piano+Trio+No+2+D929+Beaux+Arts+Trio"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="tactile-btn px-3 py-1.5 rounded-full bg-white/12 text-[#F4EFE6] text-[11px] font-bold"
+          >
+            YT ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-[2rem] bg-[#F4EFE6] text-[#1D2230] p-6 space-y-3 shadow-2xl md:-translate-y-3">
+        <span class="font-mono-tech text-[11px] font-extrabold text-[#8F262E]">02 · 弦乐四重奏 · 室内乐皇冠</span>
+        <h3 class="font-editorial font-black text-2xl">四位平等智者的思辨</h3>
+        <p class="text-sm leading-relaxed text-[#1D2230]/85">
+          两把小提琴、一把中提琴与一把大提琴同属擦弦家族，音色高度同质，没有任何钢琴踏板或铜管声浪可以掩盖逻辑破绽。海顿把中提琴与大提琴从配角席解放出来，贝多芬晚年更把最幽深的精神自白全数托付给这四把木头乐器。
+        </p>
+        <div class="pt-2 text-xs text-[#6E2A30] font-bold">
+          坐标：海顿《云雀》& 贝多芬《Op.131》 · 哈根 / 阿班·贝尔格四重奏
+        </div>
+        <div class="flex gap-2 pt-1">
+          <a
+            href="https://search.bilibili.com/all?keyword=%E8%B4%9D%E5%A4%9A%E8%8A%AC+%E5%BC%A6%E4%B9%90%E5%9B%9B%E9%87%8D%E5%A5%8F+Op131+%E9%98%BF%E7%8F%AD%E8%B4%9D%E5%B0%94%E6%A0%BC"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="tactile-btn px-3 py-1.5 rounded-full bg-[#1E2638] text-[#F4EFE6] text-[11px] font-bold"
+          >
+            B站实听 ↗
+          </a>
+          <a
+            href="https://www.youtube.com/results?search_query=Beethoven+String+Quartet+Op+131+Alban+Berg+Quartett"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="tactile-btn px-3 py-1.5 rounded-full bg-[#1D2230]/12 text-[#1D2230] text-[11px] font-bold"
+          >
+            YT ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-[2rem] bg-black/26 backdrop-blur-md p-6 space-y-3">
+        <span class="font-mono-tech text-[11px] font-bold text-[#9BB7D4]">03 · 五重奏与八重奏</span>
+        <h3 class="font-editorial font-black text-2xl">多一件乐器，色温骤变</h3>
+        <p class="text-sm leading-relaxed text-[#F4EFE6]/82">
+          在弦乐四重奏里多塞进一把大提琴，舒伯特就写出了深沉如管风琴的《C 大调弦乐五重奏》；换上一支单簧管，莫扎特与勃拉姆斯便在四把弦乐间染出一缕温润木质雾气。到了门德尔松的《弦乐八重奏》，八人合奏已逼近小型管弦乐团的璀璨能量。
+        </p>
+        <div class="pt-2 text-xs text-[#9BB7D4] font-bold">
+          辨认窍门：室内乐铁律是一人一声部，绝不重复加倍。
+        </div>
+      </div>
+    </div>
+
+    {/* Interactive Chart 02: ChamberDialogueMap */}
+    <ChamberDialogueMap client:visible />
+  </div>
+</section>
+
+{/* ==================== CH 03: CONCERTO (1 VS 80 · AMBER MAHOGANY & BURGUNDY) ==================== */}
+<section
+  id="ch3-concerto"
+  class="relative overflow-x-clip py-20 sm:py-28 px-4 sm:px-8 text-[#F4EFE6]"
+  style="background: radial-gradient(ellipse at 20% 25%, rgba(217, 167, 90, 0.2) 0%, transparent 48%), linear-gradient(155deg, #3A2226 0%, #4D2227 55%, #2D181E 100%);"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-10">
+      <div class="font-display font-extrabold text-[13.5vw] sm:text-[8.2rem] leading-[0.84] tracking-tighter text-[#F4EFE6]/10 select-none">
+        CONCERTO
+      </div>
+      <div class="flex flex-wrap items-baseline gap-3 -mt-4 sm:-mt-9">
+        <span class="font-mono-tech text-xs font-extrabold tracking-widest uppercase text-[#D9A75A]">
+          CHAPTER 03 · 1 VS 80
+        </span>
+        <h2 class="font-editorial font-black text-4xl sm:text-6xl text-[#F4EFE6]">
+          协奏曲：个人英雄与八十人的博弈
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 space-y-5 text-sm sm:text-base leading-relaxed text-[#F4EFE6]/88">
+        <p>
+          协奏曲在拉丁语词源里同时藏着争斗与协同两层含义。舞台最前沿站着一位独奏家，身后是八十位乐手组成的庞大管弦乐团，这种天然悬殊的体量对比，造就了古典音乐里最富戏剧张力的叙事结构。
+        </p>
+        <p>
+          标准协奏曲遵循快、慢、快三乐章布局，省去了交响曲里的小步舞曲或谐谑曲，把全部笔墨留给独奏与乐团的拉锯。最令人屏息的时刻出现在第一乐章临近尾声的华彩乐段：乐团突然齐刷刷收声，指挥垂下双手，聚光灯完全聚焦在独奏家一人身上。几分钟的炫技独白把情绪拉到满弓，直到独奏者吹响一串急促颤音，乐团才轰然重返舞台收尾。
+        </p>
+        <p>
+          到了浪漫派，门德尔松干脆打破莫扎特时代先由乐团铺陈两分钟前奏的惯例。他在《e 小调小提琴协奏曲》里只让弦乐低声震颤两小节，第三秒便把独奏小提琴直接推上悬崖边缘，华彩乐段也被前移至发展部末端，像一道无缝衔接的闪电把整个乐章焊成一块整铁。
+        </p>
+      </div>
+
+      <div class="lg:col-span-5 space-y-4">
+        <div class="rounded-[2rem] bg-[#F4EFE6] text-[#1D2230] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.4)] lg:rotate-1">
+          <div class="font-mono-tech text-[10px] font-extrabold tracking-[0.2em] text-[#8F262E] uppercase">
+            CANONICAL RECORDING · 权威原声坐标
+          </div>
+          <h3 class="font-editorial font-black text-2xl mt-2 leading-snug">
+            门德尔松《e 小调小提琴协奏曲 Op.64》第一乐章
+          </h3>
+          <div class="text-xs text-[#1D2230]/70 mt-1.5 font-bold">
+            推荐版本：亚沙·海菲茨 / 希拉里·哈恩
+          </div>
+          <p class="text-xs sm:text-sm text-[#1D2230]/84 leading-relaxed mt-3.5">
+            重点听两处坐标：00:03 小提琴毫不迟疑切入的焦灼主题，以及约 06:30 处由独奏华彩里的急速琶音悄悄滑回再现部的神来之笔。
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <a
+              href="https://search.bilibili.com/all?keyword=%E9%97%A8%E5%BE%B7%E5%B0%94%E6%9D%BE+e%E5%B0%8F%E8%B0%83%E5%B0%8F%E6%8F%90%E7%90%B4%E5%8D%8F%E5%A5%8F%E6%9B%B2+%E5%B8%8C%E6%8B%89%E9%87%8C%E5%93%88%E6%81%A9"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tactile-btn px-4 py-2 rounded-full bg-[#8F262E] text-[#F4EFE6] text-xs font-extrabold"
+            >
+              B站听哈恩 / 海菲茨 ↗
+            </a>
+            <a
+              href="https://www.youtube.com/results?search_query=Mendelssohn+Violin+Concerto+Op+64+Hilary+Hahn"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tactile-btn px-4 py-2 rounded-full bg-[#1D2230]/12 text-[#1D2230] text-xs font-bold"
+            >
+              YouTube ↗
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-black/28 backdrop-blur-md p-4 text-xs leading-relaxed text-[#F4EFE6]/82">
+          <span class="font-mono-tech font-extrabold text-[#D9A75A]">现场礼仪 · </span>
+          协奏曲第一乐章结束时常常气势惊人，但三个乐章构成一个完整故事，把掌声留到第三乐章彻底落音后再献给独奏家。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== CH 04: SYMPHONY & SYMPHONIC POEM (80-120 PLAYERS · DEEP BURGUNDY HALL) ==================== */}
+<section
+  id="ch4-symphony"
+  class="relative overflow-x-clip py-20 sm:py-28 px-4 sm:px-8 text-[#F4EFE6]"
+  style="background: radial-gradient(ellipse at 78% 24%, rgba(168, 50, 59, 0.34) 0%, transparent 50%), linear-gradient(160deg, #2B141A 0%, #1B1824 100%);"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-10">
+      <div class="font-display font-extrabold text-[13.5vw] sm:text-[8.2rem] leading-[0.84] tracking-tighter text-[#F4EFE6]/10 select-none">
+        SYMPHONY
+      </div>
+      <div class="flex flex-wrap items-baseline gap-3 -mt-4 sm:-mt-9">
+        <span class="font-mono-tech text-xs font-extrabold tracking-widest uppercase text-[#D9A75A]">
+          CHAPTER 04 · 80—120 PLAYERS
+        </span>
+        <h2 class="font-editorial font-black text-4xl sm:text-6xl text-[#F4EFE6]">
+          交响曲与交响诗：百人声浪的建筑学
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-10">
+      <div class="lg:col-span-7 space-y-5 text-sm sm:text-base leading-relaxed text-[#F4EFE6]/86">
+        <p>
+          协奏曲把目光锁定在孤胆英雄身上，交响曲则把整个百人乐团锻造成一件统一发声的巨型乐器。自海顿定型四乐章框架以来，一部标准交响曲就像一座四进院落的宏大建筑：第一乐章在奏鸣曲式里立起戏剧冲突，第二乐章放缓呼吸写尽柔肠，第三乐章以小步舞曲或谐谑曲切换律动重心，第四乐章把前面埋下的所有动机推向凯旋或释怀。
+        </p>
+        <p>
+          到了十九世纪中叶，李斯特与理查·施特劳斯觉得四乐章框架束缚了文学想象，于是锻造出单乐章的标题交响诗。它不再严格按固定乐章分段，而是跟着一首诗、一幅画或一段英雄传记自由流淌，让乐团直接用色彩描绘雪山日出、江河奔涌或堂吉诃德冲向风车的滑稽瞬间。
+        </p>
+      </div>
+
+      {/* Four-Movement Architectural Blueprint Card */}
+      <div class="lg:col-span-5 rounded-[2rem] bg-black/32 backdrop-blur-md p-6 space-y-3">
+        <div class="font-mono-tech text-[10px] font-bold tracking-[0.2em] text-[#D9A75A] uppercase">
+          STANDARD 4-MOVEMENT BLUEPRINT
+        </div>
+        {[
+          { mv: 'I · 快板', role: '奏鸣曲式 · 双主题冲突与展开，整部交响曲的脊椎' },
+          { mv: 'II · 慢板', role: '三段体或变奏 · 木管独白与弦乐咏叹，情感最深处' },
+          { mv: 'III · 舞曲', role: '小步舞曲 / 谐谑曲 · 节奏游戏与轻盈喘息' },
+          { mv: 'IV · 终曲', role: '回旋曲或辉煌快板 · 全团声压集结，收束命运弧光' },
+        ].map((row) => (
+          <div key={row.mv} class="flex items-start gap-3 py-2 border-b border-white/10 last:border-b-0">
+            <span class="shrink-0 font-mono-tech text-xs font-extrabold text-[#D9A75A] w-16">
+              {row.mv}
+            </span>
+            <span class="text-xs sm:text-sm text-[#F4EFE6]/82 leading-snug">{row.role}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {/* Canonical Recording Banner */}
+    <div class="rounded-[2rem] bg-[#F4EFE6] text-[#1D2230] p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 shadow-2xl">
+      <div class="space-y-1.5 max-w-2xl">
+        <span class="font-mono-tech text-[10px] font-extrabold tracking-[0.18em] text-[#8F262E] uppercase">
+          CANONICAL RECORDING · 德沃夏克第九交响曲《自新大陆》Op.95
+        </span>
+        <h3 class="font-editorial font-black text-2xl sm:text-3xl">
+          从英国管的孤寂黄昏，到铜管劈开新大陆的滔天巨浪
+        </h3>
+        <p class="text-xs sm:text-sm text-[#1D2230]/82 leading-relaxed">
+          推荐卡拉扬指挥维也纳爱乐或伊万·费舍尔版。先听第二乐章 00:45 处铜管退场后英国管唱出的《念故乡》原型，再直接跳到第四乐章 00:10，感受低音弦乐滚雷之后圆号与小号合力劈开的壮阔主题。
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <a
+          href="https://search.bilibili.com/all?keyword=%E5%BE%B7%E6%B2%83%E5%A4%8F%E5%85%8B+%E8%87%AA%E6%96%B0%E5%A4%A7%E9%99%86+%E5%8D%A1%E6%8B%89%E6%89%AC+%E7%BB%B4%E4%B9%9F%E7%BA%B3%E7%88%B1%E4%B9%90"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tactile-btn px-4 py-2.5 rounded-full bg-[#8F262E] text-[#F4EFE6] text-xs font-extrabold"
+        >
+          B站听维也纳爱乐 ↗
+        </a>
+        <a
+          href="https://www.youtube.com/results?search_query=Dvorak+Symphony+No+9+Karajan+Vienna+Philharmonic"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tactile-btn px-4 py-2.5 rounded-full bg-[#1E2638] text-[#F4EFE6] text-xs font-bold"
+        >
+          YouTube ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== CH 05: VOCAL & OPERA (VOICE × THEATRE · VELVET NIGHT) ==================== */}
+<section
+  id="ch5-opera"
+  class="relative overflow-x-clip py-20 sm:py-28 px-4 sm:px-8 text-[#F4EFE6]"
+  style="background: radial-gradient(ellipse at 18% 75%, rgba(125, 78, 122, 0.35) 0%, transparent 52%), linear-gradient(160deg, #1B1626 0%, #261C2E 58%, #1E2638 100%);"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-10">
+      <div class="font-display font-extrabold text-[16vw] sm:text-[9rem] leading-[0.84] tracking-tighter text-[#F4EFE6]/10 select-none">
+        OPERA
+      </div>
+      <div class="flex flex-wrap items-baseline gap-3 -mt-4 sm:-mt-9">
+        <span class="font-mono-tech text-xs font-extrabold tracking-widest uppercase text-[#D9A75A]">
+          CHAPTER 05 · VOICE × DRAMA
+        </span>
+        <h2 class="font-editorial font-black text-4xl sm:text-6xl text-[#F4EFE6]">
+          声乐与歌剧：当人声成为最高规格的乐器
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+      <div class="rounded-[2rem] bg-black/28 backdrop-blur-md p-6 space-y-2.5">
+        <span class="font-mono-tech text-[11px] font-bold text-[#9BB7D4]">LIED · 艺术歌曲</span>
+        <h3 class="font-editorial font-black text-2xl">一架钢琴与一位诗人</h3>
+        <p class="text-sm text-[#F4EFE6]/82 leading-relaxed">
+          在舒伯特与舒曼的德奥艺术歌曲里，钢琴绝非简单的节奏伴奏。纺车旋转的嗡鸣、冬日旅人踏雪的脚步、河水拍岸的寒意，全由钢琴织体画成背景，人声则用极细腻的咬字吟诵诗歌。
+        </p>
+      </div>
+
+      <div class="rounded-[2rem] bg-black/28 backdrop-blur-md p-6 space-y-2.5">
+        <span class="font-mono-tech text-[11px] font-bold text-[#D9A75A]">REQUIEM · 清唱剧与安魂曲</span>
+        <h3 class="font-editorial font-black text-2xl">不穿戏服的宏大史诗</h3>
+        <p class="text-sm text-[#F4EFE6]/82 leading-relaxed">
+          百人合唱团加上交响乐团与四位独唱家，不设布景、不做走位，纯粹用多声部人声海啸支撑起宗教敬畏或生死沉思。从亨德尔《弥赛亚》到莫扎特《安魂曲》，人声与铜管的叠加具备直击胸腔的物理震颤。
+        </p>
+      </div>
+
+      <div class="rounded-[2rem] bg-[#F4EFE6] text-[#1D2230] p-6 space-y-2.5 shadow-2xl">
+        <span class="font-mono-tech text-[11px] font-extrabold text-[#8F262E]">OPERA · 歌剧</span>
+        <h3 class="font-editorial font-black text-2xl">音乐与戏剧的终极合体</h3>
+        <p class="text-sm text-[#1D2230]/85 leading-relaxed">
+          话剧无法让七个人同时开口说话而不陷入混乱，歌剧却能借多声部对位实现这一奇迹。咏叹调定格角色内心独白，宣叙调推进剧情对话，乐池里的交响乐团则像潜意识画外音，悄悄揭穿台上人物藏在笑容背后的真实算盘。
+        </p>
+      </div>
+    </div>
+
+    <div class="rounded-[2rem] bg-black/32 backdrop-blur-md p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+      <div class="space-y-1.5 max-w-2xl">
+        <span class="font-mono-tech text-[10px] font-bold tracking-[0.2em] text-[#D9A75A] uppercase">
+          CANONICAL RECORDING · 莫扎特《费加罗的婚礼 K.492》第二幕终曲
+        </span>
+        <h3 class="font-editorial font-black text-2xl sm:text-3xl text-[#F4EFE6]">
+          二十分钟里，从两人吵架叠加到七人同台各怀鬼胎
+        </h3>
+        <p class="text-xs sm:text-sm text-[#F4EFE6]/80 leading-relaxed">
+          推荐卡尔·伯姆或勒内·雅各布斯指挥版。注意听莫扎特怎样每隔两三分钟就推门放进一位新角色，最后七个人同时唱着截然不同的台词与情绪，音乐却严丝合缝得像一块瑞士机械怀表。
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <a
+          href="https://search.bilibili.com/all?keyword=%E8%8E%AB%E6%89%8E%E7%89%B9+%E8%B4%B9%E5%8A%A0%E7%BD%97%E7%9A%84%E5%A9%9A%E7%A4%BC+%E7%AC%AC%E4%BA%8C%E5%B9%95%E7%BB%88%E6%9B%B2+%E4%BC%AF%E5%A7%86"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tactile-btn px-4 py-2.5 rounded-full bg-[#D9A75A] text-[#171717] text-xs font-extrabold"
+        >
+          B站看中文字幕版 ↗
+        </a>
+        <a
+          href="https://www.youtube.com/results?search_query=Mozart+Le+nozze+di+Figaro+Act+2+Finale+Karl+Bohm"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tactile-btn px-4 py-2.5 rounded-full bg-white/12 text-[#F4EFE6] text-xs font-bold"
+        >
+          YouTube ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== CH 06: INTERACTIVE DECISION MATRIX & ARCHIVE ==================== */}
+<section
+  id="archive"
+  class="relative overflow-x-clip py-20 sm:py-28 px-4 sm:px-8 text-[#F4EFE6]"
+  style="background: linear-gradient(165deg, #1E2638 0%, #341E26 60%, #4D2227 100%);"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="mb-8">
+      <span class="font-mono-tech text-xs font-extrabold tracking-widest uppercase text-[#D9A75A]">
+        FINALE · ARCHIVE & CHECK-IN
+      </span>
+      <h2 class="font-editorial font-black text-4xl sm:text-5xl mt-1">
+        古典体裁速查与个人聆听档案
+      </h2>
+    </div>
+
+    <GenreDecisionArchive client:visible />
+
+    <footer class="mt-16 pt-8 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#F4EFE6]/72">
+      <div>
+        <div class="font-display font-extrabold text-base text-[#F4EFE6]">
+          ✦ SONORA ZINE 《声色志》· ISSUE 05 · 古典乐体裁图鉴
+        </div>
+        <p class="mt-1">
+          所有互动音色均由真实原声乐器采样驱动，名曲赏析全部直连权威音乐会实录。
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a
+          href="../issue-04/"
+          class="tactile-btn px-4 py-2 rounded-full bg-white/10 hover:bg-white/18 text-[#F4EFE6] font-extrabold"
+        >
+          ← 04 柴可夫斯基
+        </a>
+        <a
+          href="../issue-02/"
+          class="tactile-btn px-4 py-2 rounded-full bg-[#F4EFE6] text-[#1E2638] font-extrabold"
+        >
+          02 乐器家族 →
+        </a>
+      </div>
+    </footer>
+  </div>
+</section>

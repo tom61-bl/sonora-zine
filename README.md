@@ -10,6 +10,11 @@
 - **ISSUE 02 · 《乐器的灵魂：木头、金属、空气与电流》**：https://tom61-bl.github.io/sonora-zine/issue-02/
 - **ISSUE 03 · 《音乐版图：六大音乐题材的严谨解剖》**：https://tom61-bl.github.io/sonora-zine/issue-03/
 - **ISSUE 04 · 《柴可夫斯基：暴风雪里的古典绅士》**：https://tom61-bl.github.io/sonora-zine/issue-04/
+- **ISSUE 05 · 《古典乐体裁图鉴：从 1 人独白到百人交响》**：https://tom61-bl.github.io/sonora-zine/issue-05/
+- **ISSUE 06 · 《巴赫专题：宇宙的数学与复调建筑师》**：https://tom61-bl.github.io/sonora-zine/issue-06/
+- **ISSUE 07 · 《莫扎特专题：光影之下的神童与戏剧大师》**：https://tom61-bl.github.io/sonora-zine/issue-07/
+- **ISSUE 08 · 《贝多芬专题：失聪之后，他掀翻了古典主义的天花板》**：https://tom61-bl.github.io/sonora-zine/issue-08/
+- **ISSUE 09 · 《爵士欣赏专题：如何真正听懂自由、摇摆与即兴对话》**：https://tom61-bl.github.io/sonora-zine/issue-09/
 
 ---
 
@@ -68,6 +73,41 @@
   4. **下半场 · 《f 小调第四交响曲》Op.36**：四乐章全景解剖与「命运号角」追踪仪，四个乐章各自独立配备伦敦交响乐团真实录音直听
   5. **返场**：柴氏全宇宙 5 大延伸代表作直听 + 4 题音乐会听觉线索考场 + 6 项现场听点打卡单
 
+### ISSUE 05 · 《古典乐体裁图鉴：从 1 人独白到百人交响》
+* **风格**：音乐厅建筑蓝图 × 暖羊皮纸 × 深红木渐变（`#1E2638 → #4D2227`）
+* **核心互动**：
+  * 🏛️ **编制规模与空间声场滑块图（`EnsembleScaleChart`）**：拖动 `1人 → 3人 → 4人 → 40人 → 100人`，实时听见真实大提琴、钢琴三重奏、弦乐四重奏、协奏曲与交响乐团的声场扩张
+  * 🕸️ **室内乐声部对话拓扑图（`ChamberDialogueMap`）**：拆解独奏、三重奏、弦乐四重奏与协奏曲的声部抛接关系
+  * 🧭 **体裁速查决策矩阵与权威原声档案（`GenreDecisionArchive`）**：按听觉场景一键匹配体裁与名演坐标（卡萨尔斯、美艺三重奏、阿班贝尔格四重奏、希拉里·哈恩等）
+
+### ISSUE 06 · 《巴赫专题：宇宙的数学与复调建筑师》
+* **风格**：莱比锡教堂石青 × 管风琴暗铜金 × 羊皮纸手稿拼贴（`#17222D → #3A2C1D`）
+* **核心互动**：
+  * 🎼 **赋格四声部交织动画图（`FugueVoiceVisualizer`）**：四条矿物色丝带实时演绎主题、答题与密接和应（羽管键琴/管风琴/施坦威真采样）
+  * 🎡 **哥德堡变奏曲 30 变奏对称圆环图（`GoldbergWheel`）**：可视化每 3 首递进的卡农数学对称结构与音程试听
+  * 🎹 **古尔德 1955 vs 1981 与席夫诠释对比台（`BachInterpretationLab`）**：三轴对比巴赫演奏流派 + 4 部权威原声打卡档案
+
+### ISSUE 07 · 《莫扎特专题：光影之下的神童与戏剧大师》
+* **风格**：维也纳歌剧院绯红 × 香槟暖金 × 暗夜靛蓝渐变（`#5C1B24 → #1B233A`）
+* **核心互动**：
+  * 🌓 **莫扎特调性明暗分布图（`MozartKeyPalette`）**：对照大调光辉与极少数小调杰作（K.466、K.550、K.516、安魂曲）的真实原声动机
+  * 🎭 **《费加罗的婚礼》重唱人物叠加舞台（`FigaroEnsembleStage`）**：从 2 人争吵叠加至 7 人重唱的歌剧声部奇迹
+  * ⏳ **莫扎特 35 年创作轨迹与名演档案（`MozartLifeTimeline`）**：萨尔茨堡早年、维也纳巅峰与 1791 最后一年 + 5 部权威录音时间戳导赏
+
+### ISSUE 08 · 《贝多芬专题：失聪之后，他掀翻了古典主义的天花板》
+* **风格**：风暴炭灰 × 赤陶烈火 × 粗粝手稿墨迹拼贴（`#231F20 → #9E2E1D`）
+* **核心互动**：
+  * 📈 **听力衰减 × 创作颠覆度双轴时间图（`BeethovenArcChart`）**：追踪早、中、晚三期的生命反差与真实钢琴/四重奏动机
+  * 🏛️ **九部交响曲全景矩阵（`NineSymphoniesMatrix`）**：横向比较《贝一》到《贝九》的调性、时长、编制人数与标志性原声动机
+  * 🧭 **四大指挥学派坐标图（`ConductorSchoolMap`）**：对比富特文格勒、小克莱伯、卡拉扬与加德纳的演绎坐标 + Op.111 / Op.132 等名演档案
+
+### ISSUE 09 · 《爵士欣赏专题：如何真正听懂自由、摇摆与即兴对话》
+* **风格**：致敬 Blue Note 蓝音唱片平面设计（钴蓝 × 黑胶炭黑 × 威士忌琥珀 `#0E1F40 → #141416`）
+* **核心互动**：
+  * 🎷 **爵士现场 6 分钟演进解剖轴（`JazzSessionTimeline`）**：拆解 Head → Trumpet Solo → Piano Solo → Trading 4s → Head Return，全员纯原声爵士采样（小号、弱音小号、次中音/中音萨克斯、原声爵士钢琴、原声倍大提琴、颤音琴）
+  * 🗺️ **七大爵士流派二维散点地图（`JazzEraScatter`）**：横轴摇摆到自由、纵轴轻松到烧脑，附各流派原声动机试听
+  * 💿 **同一标准曲多大师版本对比卡（`StandardVersionDeck`）**：横向对照《Autumn Leaves》与《My Funny Valentine》四大师演绎 + 7 张经典爵士专辑打卡墙
+
 ---
 
 ## 🛠️ 技术栈与项目结构
@@ -84,15 +124,22 @@ sonora-zine/
 ├── serve.mjs                        # 零依赖本地静态预览服务器
 ├── .github/workflows/deploy.yml     # GitHub Pages 自动构建发布流
 └── src/
-    ├── layouts/MagazineLayout.astro # 多期刊切换导航 + 底部全局音频 HUD
-    ├── lib/audioEngine.ts           # 全局单声源总线 + 29 件乐器按需采样引擎
+    ├── layouts/MagazineLayout.astro # 01–09 期极简下拉目录胶囊 + 底部全局音频 HUD
+    ├── lib/audioEngine.ts           # 全局单声源总线 + 33 件纯原声乐器采样引擎 & playAcousticPhrase
     ├── styles/global.css            # 印刷颗粒质感、渐变与微动效
     ├── pages/
     │   ├── index.mdx                # ISSUE 01 情绪与底层密码
-    │   └── issue-02.mdx             # ISSUE 02 乐器的灵魂
+    │   ├── issue-02.mdx             # ISSUE 02 乐器的灵魂
+    │   ├── issue-03.mdx             # ISSUE 03 音乐版图
+    │   ├── issue-04.mdx             # ISSUE 04 柴可夫斯基
+    │   ├── issue-05.mdx             # ISSUE 05 古典乐体裁图鉴
+    │   ├── issue-06.mdx             # ISSUE 06 巴赫专题
+    │   ├── issue-07.mdx             # ISSUE 07 莫扎特专题
+    │   ├── issue-08.mdx             # ISSUE 08 贝多芬专题
+    │   └── issue-09.mdx             # ISSUE 09 爵士欣赏专题
     └── components/
         ├── ...                      # ISSUE 01 互动图表组件
-        └── issue02/                 # ISSUE 02 六大家族轮奏、点唱机、炼金台与盲听考场
+        └── issue02..issue09/        # 各期原创互动图表与纯原声采样实验室
 ```
 
 ---

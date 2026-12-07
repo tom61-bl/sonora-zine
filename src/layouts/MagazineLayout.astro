@@ -11,7 +11,7 @@ interface NavLink {
 interface Props {
   title?: string;
   description?: string;
-  activeIssue?: '01' | '02' | '03' | '04';
+  activeIssue?: '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08' | '09';
   bodyBg?: string;
   navItems?: NavLink[];
 }
@@ -27,6 +27,28 @@ const {
 const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
+
+interface IssueEntry {
+  id: '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08' | '09';
+  short: string;
+  subtitle: string;
+  href: string;
+  badgeClass: string;
+}
+
+const ISSUES: IssueEntry[] = [
+  { id: '01', short: '情绪', subtitle: '用颜色和图表听懂音乐', href: base, badgeClass: 'bg-[#F5D82B] text-[#171717]' },
+  { id: '02', short: '乐器', subtitle: '交响乐团与器乐家族', href: `${base}issue-02/`, badgeClass: 'bg-[#F3EDE0] text-[#1A2E4C]' },
+  { id: '03', short: '题材', subtitle: '世界音乐流派全景', href: `${base}issue-03/`, badgeClass: 'bg-[#FF5AA5] text-[#171717]' },
+  { id: '04', short: '老柴', subtitle: '柴可夫斯基交响宇宙', href: `${base}issue-04/`, badgeClass: 'bg-[#C82829] text-white' },
+  { id: '05', short: '体裁', subtitle: '从独奏到百人交响', href: `${base}issue-05/`, badgeClass: 'bg-[#C28F2C] text-[#171717]' },
+  { id: '06', short: '巴赫', subtitle: '宇宙的数学与复调建筑', href: `${base}issue-06/`, badgeClass: 'bg-[#3A6B78] text-white' },
+  { id: '07', short: '莫扎特', subtitle: '光影下的神童与歌剧', href: `${base}issue-07/`, badgeClass: 'bg-[#8C2434] text-white' },
+  { id: '08', short: '贝多芬', subtitle: '失聪后的英雄与革命', href: `${base}issue-08/`, badgeClass: 'bg-[#9E2E1D] text-white' },
+  { id: '09', short: '爵士', subtitle: '自由、摇摆与即兴对话', href: `${base}issue-09/`, badgeClass: 'bg-[#2563EB] text-white' },
+];
+
+const currentIssue = ISSUES.find((item) => item.id === activeIssue) ?? ISSUES[0];
 
 const defaultNav01: NavLink[] = [
   { href: '#ch1-joy', label: '和弦', hoverBg: 'hover:bg-[#EB4946] hover:text-white' },
@@ -67,15 +89,60 @@ const defaultNav04: NavLink[] = [
   { href: '#encore-universe', label: '全宇宙', hoverBg: 'hover:bg-[#FFCB1F] hover:text-[#171717]' },
 ];
 
-const links =
-  navItems ??
-  (activeIssue === '04'
-    ? defaultNav04
-    : activeIssue === '03'
-      ? defaultNav03
-      : activeIssue === '02'
-        ? defaultNav02
-        : defaultNav01);
+const defaultNav05: NavLink[] = [
+  { href: '#ch1-solo', label: '独奏', hoverBg: 'hover:bg-[#1E2638] hover:text-[#F3EDE0]' },
+  { href: '#ch2-chamber', label: '室内乐', hoverBg: 'hover:bg-[#7A3B2E] hover:text-white' },
+  { href: '#ch3-concerto', label: '协奏曲', hoverBg: 'hover:bg-[#C28F2C] hover:text-[#171717]' },
+  { href: '#ch4-symphony', label: '交响', hoverBg: 'hover:bg-[#4D2227] hover:text-white' },
+  { href: '#ch5-opera', label: '歌剧', hoverBg: 'hover:bg-[#8F262E] hover:text-white' },
+  { href: '#archive', label: '速查', hoverBg: 'hover:bg-[#171717] hover:text-[#F3EDE0]' },
+];
+
+const defaultNav06: NavLink[] = [
+  { href: '#ch1-leipzig', label: '莱比锡', hoverBg: 'hover:bg-[#17222D] hover:text-[#E5C17B]' },
+  { href: '#ch2-fugue', label: '赋格', hoverBg: 'hover:bg-[#2F5D62] hover:text-white' },
+  { href: '#ch3-keyboard', label: '键盘', hoverBg: 'hover:bg-[#8C6239] hover:text-white' },
+  { href: '#ch4-sacred', label: '圣乐', hoverBg: 'hover:bg-[#3A2C1D] hover:text-[#F3EDE0]' },
+  { href: '#archive', label: '唱片', hoverBg: 'hover:bg-[#171717] hover:text-[#E5C17B]' },
+];
+
+const defaultNav07: NavLink[] = [
+  { href: '#ch1-vienna', label: '维也纳', hoverBg: 'hover:bg-[#5C1B24] hover:text-white' },
+  { href: '#ch2-shadow', label: '暗影', hoverBg: 'hover:bg-[#1B233A] hover:text-[#F3D58D]' },
+  { href: '#ch3-concerto', label: '钢协', hoverBg: 'hover:bg-[#B88B4A] hover:text-[#171717]' },
+  { href: '#ch4-opera', label: '歌剧', hoverBg: 'hover:bg-[#8C2434] hover:text-white' },
+  { href: '#archive', label: '唱片', hoverBg: 'hover:bg-[#171717] hover:text-[#F3D58D]' },
+];
+
+const defaultNav08: NavLink[] = [
+  { href: '#ch1-periods', label: '三期', hoverBg: 'hover:bg-[#231F20] hover:text-[#F3EDE0]' },
+  { href: '#ch2-symphonies', label: '交响', hoverBg: 'hover:bg-[#9E2E1D] hover:text-white' },
+  { href: '#ch3-sonatas', label: '奏鸣曲', hoverBg: 'hover:bg-[#6E3B2E] hover:text-white' },
+  { href: '#ch4-quartets', label: '四重奏', hoverBg: 'hover:bg-[#3D3535] hover:text-[#F3EDE0]' },
+  { href: '#archive', label: '指挥', hoverBg: 'hover:bg-[#171717] hover:text-[#F5B041]' },
+];
+
+const defaultNav09: NavLink[] = [
+  { href: '#ch1-session', label: '现场', hoverBg: 'hover:bg-[#0E1F40] hover:text-white' },
+  { href: '#ch2-eras', label: '流派', hoverBg: 'hover:bg-[#2563EB] hover:text-white' },
+  { href: '#ch3-rhythm', label: '分工', hoverBg: 'hover:bg-[#D97706] hover:text-[#171717]' },
+  { href: '#ch4-standards', label: '标准曲', hoverBg: 'hover:bg-[#1E3A8A] hover:text-white' },
+  { href: '#archive', label: '唱片', hoverBg: 'hover:bg-[#141416] hover:text-[#F59E0B]' },
+];
+
+const DEFAULT_NAVS: Record<IssueEntry['id'], NavLink[]> = {
+  '01': defaultNav01,
+  '02': defaultNav02,
+  '03': defaultNav03,
+  '04': defaultNav04,
+  '05': defaultNav05,
+  '06': defaultNav06,
+  '07': defaultNav07,
+  '08': defaultNav08,
+  '09': defaultNav09,
+};
+
+const links = navItems ?? DEFAULT_NAVS[activeIssue] ?? defaultNav01;
 ---
 
 <!doctype html>
@@ -99,44 +166,64 @@ const links =
     <!-- Minimal Playful Floating Top Strip with Multi-Issue Switcher -->
     <header class="fixed top-2.5 sm:top-3 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-1rem)] sm:w-[calc(100%-1.5rem)] max-w-6xl pointer-events-none">
       <div class="flex items-center justify-between gap-2">
-        {/* Multi-Issue Switcher Pill */}
-        <div class="pointer-events-auto shrink-0 inline-flex items-center bg-[#171717]/95 backdrop-blur-md text-white p-1 rounded-full shadow-lg gap-0.5">
-          <a
-            href={base}
-            class={`px-2.5 sm:px-3 py-1 rounded-full font-display font-extrabold text-[11px] sm:text-xs transition-colors ${
-              activeIssue === '01' ? 'bg-[#F5D82B] text-[#171717]' : 'text-white/75 hover:text-white'
-            }`}
+        {/* Compact Issue Selector Dropdown Pill (Zero-Overflow across Desktop & 390px Mobile) */}
+        <details id="sonora-issue-menu" class="pointer-events-auto relative shrink-0 group">
+          <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer select-none inline-flex items-center gap-1.5 bg-[#171717]/95 hover:bg-[#171717] backdrop-blur-md text-white pl-1.5 pr-2.5 sm:pr-3 py-1 rounded-full shadow-lg border border-white/10 transition-colors">
+            <span class={`px-2 py-0.5 rounded-full font-display font-extrabold text-[11px] sm:text-xs leading-tight ${currentIssue.badgeClass}`}>
+              ✦ {currentIssue.id}
+            </span>
+            <span class="font-display font-extrabold text-[11px] sm:text-xs tracking-wide whitespace-nowrap">
+              {currentIssue.short}
+            </span>
+            <span class="text-[10px] text-white/60 transition-transform duration-200 group-open:rotate-180" aria-hidden="true">
+              ▾
+            </span>
+          </summary>
+
+          <div
+            role="menu"
+            aria-label="期刊目录"
+            class="absolute left-0 top-full mt-2 w-[264px] sm:w-[296px] max-w-[calc(100vw-1rem)] bg-[#141416]/96 backdrop-blur-xl text-white rounded-2xl shadow-2xl border border-white/12 p-2 z-50"
           >
-            ✦ 01 情绪
-          </a>
-          <a
-            href={`${base}issue-02/`}
-            class={`px-2.5 sm:px-3 py-1 rounded-full font-display font-extrabold text-[11px] sm:text-xs transition-colors ${
-              activeIssue === '02' ? 'bg-[#F3EDE0] text-[#1A2E4C]' : 'text-white/75 hover:text-white'
-            }`}
-          >
-            02 乐器
-          </a>
-          <a
-            href={`${base}issue-03/`}
-            class={`px-2.5 sm:px-3 py-1 rounded-full font-display font-extrabold text-[11px] sm:text-xs transition-colors ${
-              activeIssue === '03' ? 'bg-[#FF5AA5] text-[#171717]' : 'text-white/75 hover:text-white'
-            }`}
-          >
-            03 题材
-          </a>
-          <a
-            href={`${base}issue-04/`}
-            class={`px-2.5 sm:px-3 py-1 rounded-full font-display font-extrabold text-[11px] sm:text-xs transition-colors ${
-              activeIssue === '04' ? 'bg-[#C82829] text-white' : 'text-white/75 hover:text-white'
-            }`}
-          >
-            04 老柴
-          </a>
-        </div>
+            <div class="flex items-center justify-between px-2.5 pt-1 pb-2 mb-1 border-b border-white/10">
+              <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/55">
+                SONORA ARCHIVE
+              </span>
+              <span class="font-mono text-[10px] text-white/45">01 – 09</span>
+            </div>
+            <div class="grid grid-cols-1 gap-0.5 max-h-[70vh] overflow-y-auto no-scrollbar">
+              {ISSUES.map((issue) => {
+                const isActive = issue.id === activeIssue;
+                return (
+                  <a
+                    href={issue.href}
+                    role="menuitem"
+                    aria-current={isActive ? 'page' : undefined}
+                    class={`flex items-center gap-2.5 px-2 py-1.5 rounded-xl transition-colors ${
+                      isActive ? 'bg-white/14 text-white' : 'text-white/80 hover:bg-white/8 hover:text-white'
+                    }`}
+                  >
+                    <span class={`shrink-0 px-2 py-0.5 rounded-full font-mono font-bold text-[10px] ${issue.badgeClass}`}>
+                      {issue.id}
+                    </span>
+                    <span class="font-display font-extrabold text-xs shrink-0">
+                      {issue.short}
+                    </span>
+                    <span class="text-[11px] text-white/55 truncate">
+                      {issue.subtitle}
+                    </span>
+                    {isActive && (
+                      <span class="ml-auto shrink-0 text-[10px] text-white/80" aria-hidden="true">●</span>
+                    )}
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </details>
 
         {/* Chapter Quick Nav */}
-        <nav class="pointer-events-auto flex items-center gap-0.5 sm:gap-1 bg-white/88 backdrop-blur-md text-[#171717] px-1.5 sm:px-2 py-1 rounded-full shadow-md text-[11px] sm:text-xs font-bold overflow-x-auto no-scrollbar max-w-[60vw] sm:max-w-none">
+        <nav class="pointer-events-auto flex items-center gap-0.5 sm:gap-1 bg-white/88 backdrop-blur-md text-[#171717] px-1.5 sm:px-2 py-1 rounded-full shadow-md text-[11px] sm:text-xs font-bold overflow-x-auto no-scrollbar max-w-[calc(100vw-8.5rem)] sm:max-w-none">
           {links.map((item) => (
             <a href={item.href} class={`shrink-0 px-2 sm:px-2.5 py-1 rounded-full transition-colors ${item.hoverBg}`}>
               {item.label}
@@ -151,5 +238,22 @@ const links =
     </main>
 
     <FloatingAudioHUD client:load />
+
+    <script is:inline>
+      (() => {
+        const menu = document.getElementById('sonora-issue-menu');
+        if (!menu) return;
+        document.addEventListener('click', (e) => {
+          if (menu.hasAttribute('open') && !menu.contains(e.target)) {
+            menu.removeAttribute('open');
+          }
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && menu.hasAttribute('open')) {
+            menu.removeAttribute('open');
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

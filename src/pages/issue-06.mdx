@@ -1,0 +1,453 @@
+---
+layout: ../layouts/MagazineLayout.astro
+title: 'SONORA 《声色志》· ISSUE 06：巴赫专题·宇宙的数学与复调建筑师'
+description: '约翰·塞巴斯蒂安·巴赫深度特刊：走入莱比锡圣托马斯教堂的日常，用四声部赋格交织图、哥德堡 30 变奏对称星盘与古尔德、席夫三派诠释坐标，听懂三百年前的复调建筑奇迹。'
+activeIssue: '06'
+bodyBg: 'bg-[#17222D] text-[#F3ECE0]'
+---
+
+import FugueVoiceVisualizer, { BachSignatureButton } from '../components/issue06/FugueVoiceVisualizer';
+import GoldbergWheel from '../components/issue06/GoldbergWheel';
+import BachInterpretationLab from '../components/issue06/BachInterpretationLab';
+
+{/* ==================== COVER: LEIPZIG CATHEDRAL SLATE-BLUE × ORGAN BRONZE ==================== */}
+<section
+  id="cover"
+  class="relative overflow-x-clip bg-gradient-to-br from-[#17222D] via-[#1E2E3D] to-[#3A2C1D] text-[#F3ECE0] pt-24 pb-20 sm:pt-30 sm:pb-28 px-4 sm:px-8"
+>
+  {/* Cathedral Stained-Glass Radial Light Glows */}
+  <div
+    class="pointer-events-none absolute -top-28 -right-24 w-80 h-80 sm:w-[30rem] sm:h-[30rem] rounded-full opacity-35 blur-3xl"
+    style="background: radial-gradient(circle, #C99A49 0%, transparent 70%);"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none absolute -bottom-32 -left-24 w-72 h-72 sm:w-[26rem] sm:h-[26rem] rounded-full opacity-30 blur-3xl"
+    style="background: radial-gradient(circle, #4A8BA8 0%, transparent 70%);"
+    aria-hidden="true"
+  />
+
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="flex flex-wrap items-center gap-2 mb-6">
+      <span class="px-3.5 py-1 rounded-full bg-[#E5B85C] text-[#17222D] font-mono-tech text-xs font-extrabold tracking-widest">
+        SONORA ZINE · ISSUE 06
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-md text-[#F3ECE0] font-mono-tech text-xs font-bold">
+        J. S. BACH · 1685–1750
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-[#3A2C1D]/90 text-[#E5B85C] font-mono-tech text-xs font-bold">
+        纯真实原声采样 · 权威实录坐标
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      {/* Left: Oversized Bleeding Editorial Typography + Lead */}
+      <div class="lg:col-span-7">
+        <div class="font-display font-extrabold text-[19vw] sm:text-[8.5rem] leading-[0.82] tracking-tighter text-[#F3ECE0]/10 select-none">
+          BACH
+        </div>
+        <h1 class="font-editorial font-black text-5xl sm:text-7xl leading-[1.06] -mt-5 sm:-mt-9 relative z-10 text-white">
+          宇宙的数学与<br />复调建筑师<span class="text-[#E5B85C]">·</span>06
+        </h1>
+        <p class="mt-4 font-hand text-2xl sm:text-3xl text-[#E5B85C] -rotate-1 inline-block">
+          Soli Deo Gloria · Leipzig 1723–1750
+        </p>
+
+        <div class="mt-5 rounded-[2rem] bg-[#F3ECE0] text-[#17222D] p-5 sm:p-7 shadow-2xl space-y-3.5 text-sm sm:text-base leading-relaxed">
+          <p>
+            如果把西方三百年古典音乐比作一座大教堂，约翰·塞巴斯蒂安·巴赫就是深埋地底的承重石基。莫扎特在莱比锡听见他的经文歌时脱口惊叹，终于有东西可学了；贝多芬称他为大海，因为德语里 Bach 的本意正是小溪。
+          </p>
+          <p>
+            这一期我们把巴赫请下大理石神坛，回到莱比锡烟火缭绕的教堂阁楼，拆解他如何用四条彼此独立的旋律丝带织出赋格织锦，如何靠八个下行低音撑起哥德堡三十段变奏，并在双合唱团的声场里造出跨越三百年的神圣与人性。
+          </p>
+        </div>
+
+        <BachSignatureButton client:load />
+      </div>
+
+      {/* Right: Manuscript Folio Collage Index */}
+      <div class="lg:col-span-5">
+        <div class="rounded-[2.2rem] bg-[#E9DEC9] text-[#17222D] p-6 sm:p-7 shadow-2xl rotate-1 relative overflow-hidden">
+          <svg
+            viewBox="0 0 260 60"
+            class="w-full h-10 opacity-20 mb-2"
+            aria-hidden="true"
+          >
+            <path d="M0 12 H260 M0 20 H260 M0 28 H260 M0 36 H260 M0 44 H260" stroke="#17222D" strokeWidth="1" />
+            <circle cx="54" cy="28" r="4" fill="#17222D" />
+            <circle cx="96" cy="20" r="4" fill="#17222D" />
+            <circle cx="138" cy="36" r="4" fill="#17222D" />
+            <circle cx="180" cy="24" r="4" fill="#17222D" />
+            <path d="M58 28 V8 M100 20 V2 M142 36 V14 M184 24 V6" stroke="#17222D" strokeWidth="1.5" />
+          </svg>
+
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#17222D]/20">
+            <span class="font-mono-tech text-xs font-extrabold tracking-widest uppercase text-[#8A5A2B]">
+              MANUSCRIPT FOLIO · 本期目录
+            </span>
+            <span class="font-mono-tech text-xs font-bold text-[#17222D]/60">BWV 1–1128</span>
+          </div>
+
+          <div class="space-y-3">
+            <a
+              href="#ch1-leipzig"
+              class="block rounded-2xl bg-[#17222D] text-[#F3ECE0] p-3.5 hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] text-[#E5B85C]">CHAPTER 01 · LEIPZIG</div>
+              <div class="font-editorial font-black text-xl mt-0.5">莱比锡的音乐公务员</div>
+            </a>
+
+            <a
+              href="#ch2-fugue"
+              class="block rounded-2xl bg-[#243442] text-[#F3ECE0] p-3.5 hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] text-[#67B0D1]">CHAPTER 02 · COUNTERPOINT</div>
+              <div class="font-editorial font-black text-xl mt-0.5">复调与赋格的四声部秘密</div>
+            </a>
+
+            <a
+              href="#ch3-keyboard"
+              class="block rounded-2xl bg-[#3A2C1D] text-[#F3ECE0] p-3.5 hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] text-[#E5B85C]">CHAPTER 03 · BWV 988</div>
+              <div class="font-editorial font-black text-xl mt-0.5">键盘旧约与哥德堡对称轮</div>
+            </a>
+
+            <a
+              href="#ch4-sacred"
+              class="block rounded-2xl bg-[#1F3A36] text-[#F3ECE0] p-3.5 hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] text-[#72B087]">CHAPTER 04 · CATHEDRAL</div>
+              <div class="font-editorial font-black text-xl mt-0.5">器乐奇迹与双合唱团声场</div>
+            </a>
+
+            <a
+              href="#archive"
+              class="block rounded-2xl bg-[#C99A49] text-[#17222D] p-3.5 hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] font-extrabold">CHAPTER 05 · INTERPRETATION</div>
+              <div class="font-editorial font-black text-xl mt-0.5">古尔德 vs 席夫 · 实录典藏</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== CHAPTER 01: LEIPZIG'S MUSIC CIVIL SERVANT ==================== */}
+<section
+  id="ch1-leipzig"
+  class="relative overflow-x-clip bg-[#F3ECE0] text-[#17222D] py-16 sm:py-24 px-4 sm:px-8"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.84] tracking-tighter text-[#17222D]/8 select-none">
+        LEIPZIG
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#17222D] text-[#E5B85C] font-mono-tech text-xs font-extrabold">
+          CH 01 · 1723–1750
+        </span>
+        <h2 class="font-editorial font-black text-4xl sm:text-6xl text-[#17222D]">
+          莱比锡的音乐公务员
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-7 space-y-4 text-sm sm:text-base leading-relaxed text-[#17222D]/88">
+        <p>
+          后世总爱把巴赫想象成端坐云端的哲学祭司，可翻开莱比锡市议会 1723 年的聘用记录，这位三十八岁的乐长其实是排在泰勒曼和格劳普纳之后的第三顺位候选人。评委当时留下的评语极其平淡：既然请不到最好的人，那我们就挑个中等的吧。
+        </p>
+        <p>
+          他在圣托马斯教堂度过了生命的最后二十七年。每个星期天清晨礼拜前，他都必须交出一部全新的宗教康塔塔，周中要教寄宿生拉丁文与合唱，还要负责给全城大教堂检验管风琴音栓、为贵族红白喜事赶写应景乐曲。家里有先后两任妻子生下的二十个孩子，其中十人早夭，客厅里永远堆着待抄写的分谱与没付清的葡萄酒账单。
+        </p>
+        <p>
+          正是这种近乎工匠的严酷日常，锻造出巴赫独一无二的创作密度。他从不等待虚无缥缈的灵感降临，而是靠炉火纯青的对位工艺，把每一周必须准时交付的礼拜配乐，硬生生写成了人类精神史的纪念碑。
+        </p>
+      </div>
+
+      {/* Collage Parchment Fact Slips */}
+      <div class="lg:col-span-5 space-y-4">
+        <div class="rounded-[2rem] bg-gradient-to-br from-[#17222D] to-[#263847] text-[#F3ECE0] p-6 shadow-xl -rotate-1">
+          <div class="font-mono-tech text-[11px] text-[#E5B85C] tracking-widest uppercase">
+            ST. THOMAS CHURCH · 每日工单
+          </div>
+          <div class="mt-4 grid grid-cols-2 gap-4">
+            <div>
+              <div class="font-editorial font-black text-4xl text-[#E5B85C]">200+</div>
+              <div class="text-xs text-[#F3ECE0]/75 mt-1">存世宗教康塔塔，几乎每周首演一部</div>
+            </div>
+            <div>
+              <div class="font-editorial font-black text-4xl text-[#67B0D1]">20</div>
+              <div class="text-xs text-[#F3ECE0]/75 mt-1">位子女，其中四位成为当时欧洲名家</div>
+            </div>
+            <div>
+              <div class="font-editorial font-black text-4xl text-[#D97A54]">320 km</div>
+              <div class="text-xs text-[#F3ECE0]/75 mt-1">年轻时徒步往返吕贝克只为听大师弹管风琴</div>
+            </div>
+            <div>
+              <div class="font-editorial font-black text-4xl text-[#72B087]">1128</div>
+              <div class="text-xs text-[#F3ECE0]/75 mt-1">BWV 作品目录编号，涵盖声乐与所有器乐</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rounded-[1.8rem] bg-[#E5D7BF] text-[#17222D] p-5 rotate-1 shadow-md">
+          <div class="font-hand text-2xl font-bold text-[#8A5A2B]">
+            S. D. G. — Soli Deo Gloria
+          </div>
+          <p class="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#17222D]/85">
+            每当完成一份总谱，巴赫都会在末页写下这三个缩写字母，意为唯独荣耀归于上帝。这种超越个人虚荣的笃定，让他的音乐即便历经战火与百年沉寂，依然透着澄澈的光。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== CHAPTER 02: POLYPHONY & FUGUE ==================== */}
+<section
+  id="ch2-fugue"
+  class="relative overflow-x-clip bg-gradient-to-b from-[#17222D] via-[#1C2A38] to-[#232B34] text-[#F3ECE0] py-16 sm:py-24 px-4 sm:px-8"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[16vw] sm:text-[8.5rem] leading-[0.84] tracking-tighter text-white/10 select-none">
+        FUGUE
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#67B0D1] text-[#17222D] font-mono-tech text-xs font-extrabold">
+          CH 02 · POLYPHONY
+        </span>
+        <h2 class="font-editorial font-black text-4xl sm:text-6xl text-white">
+          复调与赋格的秘密
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8 items-start">
+      <div class="lg:col-span-8 space-y-4 text-sm sm:text-base leading-relaxed text-[#F3ECE0]/88">
+        <p>
+          现代流行歌大多属于主调音乐，主唱在台前唱出唯一旋律，吉他与键盘退居幕后弹和弦垫底。巴赫所处的巴洛克巅峰遵循截然不同的法则：复调音乐里没有伴奏与主角之分，高音、中音、次中音与低音四条声部各自拥有完整生命，像四位地位平等的辩论者在教堂大厅里轮番发言、互相反驳又彼此托举。
+        </p>
+        <p>
+          赋格曲是复调建筑最精密的皇冠。全曲从一条孤独的主题起步，第二声部随即移高五度进入，称为答题；先出场的声部并不停歇，而是立刻转为一条互补的新旋律，称为对题。当四条声部全部织进乐谱后，巴赫还会发动密接和应，让后一条声部不等前一条唱完便提前追入，在狭窄的时间缝隙里制造出惊心动魄的推挤与张力。
+        </p>
+      </div>
+
+      <div class="lg:col-span-4 rounded-[2rem] bg-black/30 backdrop-blur-md p-5 space-y-3">
+        <div class="font-mono-tech text-[11px] text-[#E5B85C] font-extrabold uppercase">
+          赋格解剖四词速览
+        </div>
+        <div class="space-y-2.5 text-xs sm:text-sm">
+          <div>
+            <span class="font-bold text-[#67B0D1]">主题 Subject：</span>
+            <span class="text-[#F3ECE0]/80">全曲的基因种子，短短几小节却极具辨识度。</span>
+          </div>
+          <div>
+            <span class="font-bold text-[#E5B85C]">答题 Answer：</span>
+            <span class="text-[#F3ECE0]/80">第二声部在属调上精准模仿主题。</span>
+          </div>
+          <div>
+            <span class="font-bold text-[#D97A54]">对题 Countersubject：</span>
+            <span class="text-[#F3ECE0]/80">紧随主题之后，与答题编织双线对话的副旋律。</span>
+          </div>
+          <div>
+            <span class="font-bold text-[#72B087]">密接和应 Stretto：</span>
+            <span class="text-[#F3ECE0]/80">各声部缩短间距紧追叠压，推向终极高潮。</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <FugueVoiceVisualizer client:visible />
+  </div>
+</section>
+
+{/* ==================== CHAPTER 03: KEYBOARD OLD TESTAMENT & GOLDBERG WHEEL ==================== */}
+<section
+  id="ch3-keyboard"
+  class="relative overflow-x-clip bg-gradient-to-br from-[#2C241B] via-[#3A2C1D] to-[#1D252E] text-[#F3ECE0] py-16 sm:py-24 px-4 sm:px-8"
+>
+  <div
+    class="pointer-events-none absolute top-16 right-0 w-72 h-72 rounded-full opacity-25 blur-3xl"
+    style="background: radial-gradient(circle, #E5B85C 0%, transparent 70%);"
+    aria-hidden="true"
+  />
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[14vw] sm:text-[8.2rem] leading-[0.84] tracking-tighter text-[#E5B85C]/12 select-none">
+        GOLDBERG
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#E5B85C] text-[#17222D] font-mono-tech text-xs font-extrabold">
+          CH 03 · KEYBOARD BIBLE
+        </span>
+        <h2 class="font-editorial font-black text-4xl sm:text-6xl text-white">
+          键盘旧约与哥德堡对称轮
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-9">
+      <div class="rounded-[2rem] bg-[#F3ECE0] text-[#17222D] p-6 shadow-xl -rotate-[0.6deg]">
+        <div class="font-mono-tech text-[11px] font-extrabold text-[#8A5A2B] uppercase mb-2">
+          BWV 846–893 · 十二平均律革命
+        </div>
+        <h3 class="font-editorial font-black text-2xl sm:text-3xl mb-3">
+          平均律钢琴曲集：打开全部二十四个调性
+        </h3>
+        <p class="text-sm leading-relaxed text-[#17222D]/85">
+          巴赫之前的键盘乐器采用纯律调音，弹 C 大调纯净透明，一旦转到升 F 大调或降 e 小调就会刺耳跑调。巴赫用上下两卷、共四十八首前奏曲与赋格证明：只要微调每个半音的距离，键盘就能在全部十二个大调与十二个小调之间自由航行。钢琴家彪罗因此将它尊为键盘音乐的旧约圣经。
+        </p>
+      </div>
+
+      <div class="rounded-[2rem] bg-[#E9DEC9] text-[#17222D] p-6 shadow-xl rotate-[0.6deg]">
+        <div class="font-mono-tech text-[11px] font-extrabold text-[#1E3B4B] uppercase mb-2">
+          BWV 988 · 32 小节低音宇宙
+        </div>
+        <h3 class="font-editorial font-black text-2xl sm:text-3xl mb-3">
+          哥德堡变奏曲：从失眠夜诞生的数学神迹
+        </h3>
+        <p class="text-sm leading-relaxed text-[#17222D]/85">
+          通常变奏曲是拿主旋律改头换面，巴赫却反其道而行，把真正不变的骨架藏进了左手低音。三十段变奏按三首一组严谨排列：第一首性格舞曲，第二首双键盘炫技，第三首必为严格卡农，且卡农音程从第 3 变奏的同度一路精准攀升到第 27 变奏的九度。
+        </p>
+      </div>
+    </div>
+
+    <GoldbergWheel client:visible />
+  </div>
+</section>
+
+{/* ==================== CHAPTER 04: INSTRUMENTAL MIRACLES & SACRED ARCHITECTURE ==================== */}
+<section
+  id="ch4-sacred"
+  class="relative overflow-x-clip bg-[#E9DEC9] text-[#17222D] py-16 sm:py-24 px-4 sm:px-8"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.84] tracking-tighter text-[#17222D]/8 select-none">
+        SACRED
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#1F3A36] text-[#F3ECE0] font-mono-tech text-xs font-extrabold">
+          CH 04 · INSTRUMENTAL & PASSION
+        </span>
+        <h2 class="font-editorial font-black text-4xl sm:text-6xl text-[#17222D]">
+          器乐奇迹与受难曲声场
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {/* 1. Brandenburg No.5 */}
+      <article class="rounded-[2rem] bg-[#17222D] text-[#F3ECE0] p-6 shadow-xl flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#72B087] text-[#17222D] font-mono-tech text-[11px] font-extrabold mb-3">
+            BWV 1050 · 勃兰登堡第 5 号
+          </span>
+          <h3 class="font-editorial font-black text-2xl sm:text-3xl text-white leading-snug mb-3">
+            羽管键琴掀起的一场宫廷政变
+          </h3>
+          <p class="text-sm leading-relaxed text-[#F3ECE0]/85">
+            在巴洛克乐队里，羽管键琴原本只是安静伴奏的通奏低音配角。1721 年巴赫买回一台柏林新造的大型羽管键琴后，在第五号勃兰登堡协奏曲第一乐章中途让小提琴与长笛突然退场，留出整整五分钟排山倒海的独奏华彩。现代钢琴协奏曲的历史由此拉开大幕。
+          </p>
+        </div>
+        <div class="mt-5 pt-3 border-t border-white/10 font-mono-tech text-[11px] text-[#72B087]">
+          声部：长笛 + 小提琴 + 羽管键琴独奏
+        </div>
+      </article>
+
+      {/* 2. Chaconne */}
+      <article class="rounded-[2rem] bg-[#3A2C1D] text-[#F3ECE0] p-6 shadow-xl flex flex-col justify-between md:-translate-y-3">
+        <div>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#E5B85C] text-[#17222D] font-mono-tech text-[11px] font-extrabold mb-3">
+            BWV 1004 · d 小调恰空
+          </span>
+          <h3 class="font-editorial font-black text-2xl sm:text-3xl text-white leading-snug mb-3">
+            四根琴弦撑起整座哥特大教堂
+          </h3>
+          <p class="text-sm leading-relaxed text-[#F3ECE0]/85">
+            1720 年夏天，巴赫远行归来，骤然得知结发妻子玛丽亚·芭芭拉已经下葬。同年手稿里的无伴奏小提琴恰空长达十五分钟，单靠一把小提琴的四根弦同时模拟低音踏板、中声部和声与高音哀歌。勃拉姆斯曾感叹，若是自己写出这样的杰作，极度激动恐怕会让人失去理智。
+          </p>
+        </div>
+        <div class="mt-5 pt-3 border-t border-white/10 font-mono-tech text-[11px] text-[#E5B85C]">
+          结构：64 段四小节变奏 · 暗转明再归暗
+        </div>
+      </article>
+
+      {/* 3. St. Matthew Passion */}
+      <article class="rounded-[2rem] bg-[#1F3A36] text-[#F3ECE0] p-6 shadow-xl flex flex-col justify-between">
+        <div>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-[#67B0D1] text-[#17222D] font-mono-tech text-[11px] font-extrabold mb-3">
+            BWV 244 · 马太受难曲
+          </span>
+          <h3 class="font-editorial font-black text-2xl sm:text-3xl text-white leading-snug mb-3">
+            三百年前的环绕立体声建筑
+          </h3>
+          <p class="text-sm leading-relaxed text-[#F3ECE0]/85">
+            1727 年耶稣受难日，巴赫在圣托马斯教堂左右两侧各布置了一支完整的乐团与合唱团，再加上教堂高处悬挂的童声圣咏队。开场大合唱响起时，左右声浪隔空问答谁人受难、为何受难，童声如光束从穹顶直落听众头顶，把教堂空间本身变成了乐器。
+          </p>
+        </div>
+        <div class="mt-5 pt-3 border-t border-white/10 font-mono-tech text-[11px] text-[#67B0D1]">
+          声场：双乐团 + 双合唱团 + 童声圣咏
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+{/* ==================== CHAPTER 05: INTERPRETATION LAB & CANONICAL ARCHIVE ==================== */}
+<section
+  id="archive"
+  class="relative overflow-x-clip bg-gradient-to-b from-[#17222D] via-[#1E2C3A] to-[#2B2118] text-[#F3ECE0] py-16 sm:py-24 px-4 sm:px-8"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.84] tracking-tighter text-white/10 select-none">
+        ARCHIVE
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#E5B85C] text-[#17222D] font-mono-tech text-xs font-extrabold">
+          CH 05 · INTERPRETATION & RECORDINGS
+        </span>
+        <h2 class="font-editorial font-black text-4xl sm:text-6xl text-white">
+          三派诠释坐标与必听原声典藏
+        </h2>
+      </div>
+    </div>
+
+    <p class="max-w-3xl text-sm sm:text-base leading-relaxed text-[#F3ECE0]/85 mb-8">
+      巴赫的键盘乐谱极少标明强弱、速度和踏板记号，恰恰给后世演奏家留出最辽阔的诠释空间。同样面对《哥德堡变奏曲》，二十二岁的古尔德像电光疾驰，临终前的古尔德沉静如教堂建筑师，而安德拉斯·席夫则让每个声部唱出人声的温度。点选下方三派坐标，用耳朵对照他们截然不同的触键哲学，再按听点清单逐一打卡四座权威实录高峰。
+    </p>
+
+    <BachInterpretationLab client:visible />
+
+    <footer class="mt-14 pt-8 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#F3ECE0]/75">
+      <div>
+        <div class="font-display font-extrabold text-base text-[#E5B85C]">
+          ✦ SONORA ZINE 《声色志》· ISSUE 06 · 巴赫专题
+        </div>
+        <p class="mt-1">
+          宇宙的数学与复调建筑师。全篇交互示范均由真实声学乐器采样发声，名曲赏析直达权威实录。
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a
+          href="../issue-05/"
+          class="tactile-btn px-4 py-2 rounded-full bg-white/10 text-[#F3ECE0] font-extrabold hover:bg-white/20"
+        >
+          ← 05 体裁
+        </a>
+        <a
+          href="../issue-07/"
+          class="tactile-btn px-4 py-2 rounded-full bg-[#E5B85C] text-[#17222D] font-extrabold"
+        >
+          07 莫扎特 →
+        </a>
+      </div>
+    </footer>
+  </div>
+</section>

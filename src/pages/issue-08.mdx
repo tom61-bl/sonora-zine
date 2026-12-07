@@ -1,0 +1,423 @@
+---
+layout: ../layouts/MagazineLayout.astro
+title: 'SONORA 《声色志》· ISSUE 08 · 贝多芬：失聪之后，他掀翻了古典主义的天花板'
+description: '贝多芬专题特刊：追踪他从维也纳突围到完全失聪后的精神宇宙，通过听力与创作双轴图、九部交响曲全景矩阵、指挥学派坐标系与权威实录档案，听懂古典主义如何被一人掀翻。'
+activeIssue: '08'
+bodyBg: 'bg-[#1D191A] text-[#F5EFE6]'
+---
+
+import BeethovenAcousticSampler from '../components/issue08/BeethovenAcousticSampler';
+import BeethovenArcChart from '../components/issue08/BeethovenArcChart';
+import NineSymphoniesMatrix from '../components/issue08/NineSymphoniesMatrix';
+import ConductorSchoolMap from '../components/issue08/ConductorSchoolMap';
+
+{/* ==================== COVER: STORM CHARCOAL × TERRACOTTA FIRE × MANUSCRIPT INK COLLAGE ==================== */}
+<section
+  id="cover"
+  class="relative overflow-x-clip bg-gradient-to-br from-[#231F20] via-[#3A1E1B] to-[#9E2E1D] text-[#F5EFE6] pt-24 pb-20 sm:pt-32 sm:pb-28 px-4 sm:px-8"
+>
+  {/* Atmospheric Ember Glows & Hand-drawn Manuscript Ink Scratches */}
+  <div
+    class="pointer-events-none absolute -top-28 -right-24 w-80 h-80 sm:w-[32rem] sm:h-[32rem] rounded-full bg-[#C24127] opacity-35 blur-3xl"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none absolute -bottom-24 -left-20 w-72 h-72 sm:w-[26rem] sm:h-[26rem] rounded-full bg-[#120F10] opacity-75 blur-2xl"
+    aria-hidden="true"
+  />
+  <svg
+    class="pointer-events-none absolute top-20 right-4 sm:right-12 w-56 sm:w-80 opacity-18 text-[#EFE6D5]"
+    viewBox="0 0 320 180"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path d="M12 42 C 95 22, 180 62, 308 30" stroke="currentColor" strokeWidth="1.6" />
+    <path d="M8 62 C 110 46, 195 82, 312 50" stroke="currentColor" strokeWidth="1.2" />
+    <path d="M16 82 C 100 68, 205 102, 304 72" stroke="currentColor" strokeWidth="1.2" />
+    <path d="M10 102 C 118 90, 210 120, 310 94" stroke="currentColor" strokeWidth="1.4" />
+    <path d="M44 128 L 266 26 M 56 138 L 254 36 M 72 146 L 238 48" stroke="#E6B86A" strokeWidth="3.5" strokeLinecap="round" opacity="0.6" />
+  </svg>
+
+  <div class="max-w-6xl mx-auto relative z-10">
+    {/* Bleeding Oversized Display Word */}
+    <div
+      class="font-display font-extrabold text-[15vw] sm:text-[9.5rem] leading-[0.82] tracking-tighter text-[#F6F0E4]/10 select-none -mx-2 sm:-mx-6"
+      aria-hidden="true"
+    >
+      BEETHOVEN
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start -mt-6 sm:-mt-16">
+      <div class="lg:col-span-8">
+        <div class="flex flex-wrap items-center gap-2.5 mb-5">
+          <span class="px-3.5 py-1 rounded-full bg-[#181516] text-[#E6B86A] font-mono-tech text-xs font-extrabold tracking-widest">
+            SONORA ZINE · ISSUE 08
+          </span>
+          <span class="px-3.5 py-1 rounded-full bg-[#EFE6D5] text-[#1D191A] font-mono-tech text-xs font-extrabold -rotate-1">
+            1770 — 1827
+          </span>
+          <span class="px-3.5 py-1 rounded-full bg-black/35 backdrop-blur-md text-[#F4C97A] font-mono-tech text-xs font-bold">
+            PURE ACOUSTIC SAMPLES + CANONICAL ARCHIVE
+          </span>
+        </div>
+
+        <h1 class="font-editorial font-black text-4xl sm:text-7xl leading-[1.08] text-[#F6F0E4]">
+          失聪之后，<br />
+          他掀翻了古典主义的<span class="text-[#E6B86A]">天花板</span>
+        </h1>
+
+        <p class="mt-6 text-base sm:text-lg leading-relaxed text-[#E7DDD0] max-w-2xl">
+          一八〇二年秋天，三十二岁的路德维希·范·贝多芬躲在维也纳郊外的海利根施塔特。耳鸣已经折磨了他六年，他听不见远处牧童的笛声，也不敢再与朋友并肩散步。他在抽屉里留下一封写给两个弟弟的绝笔信，却最终收起绝望，转身踏进了人类音乐史上最剧烈的一次地震。
+        </p>
+        <p class="mt-3.5 text-sm sm:text-base leading-relaxed text-[#D6C7B6] max-w-2xl">
+          耳朵越安静，他脑海里的交响宇宙反而越狂暴、越辽阔。从《英雄》撕裂宫廷礼仪的那两记重锤，到完全失聪后在《Op.111》里提前百年写下爵士切分，再到晚期弦乐四重奏的绝对孤独与慈悲，本期特刊用三座交互图谱与五张权威实录坐标，带你重新听见这位风暴中的巨人。
+        </p>
+
+        {/* Cover Acoustic Sampler */}
+        <BeethovenAcousticSampler client:load variant="cover" />
+      </div>
+
+      {/* Right: Tilted Manuscript Scratch Collage Note */}
+      <div class="lg:col-span-4 lg:mt-10">
+        <div class="rounded-[2rem] bg-[#EFE6D5] text-[#1D191A] p-6 sm:p-7 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)] rotate-1">
+          <div class="flex items-center justify-between pb-3 border-b border-[#1D191A]/15">
+            <span class="font-mono-tech text-[11px] font-extrabold tracking-widest text-[#9E2E1D]">
+              MANUSCRIPT DOSSIER
+            </span>
+            <span class="font-mono-tech text-[11px] text-[#6B5A4E]">VIENNA · 1802</span>
+          </div>
+
+          <p class="font-editorial font-black text-2xl sm:text-3xl leading-snug mt-4 text-[#1D191A]">
+            我要扼住命运的咽喉，它绝不能使我完全屈服。
+          </p>
+          <p class="mt-3 text-xs sm:text-sm leading-relaxed text-[#4A3F38]">
+            贝多芬的手稿从不整洁。他像雕刻花岗岩一样反复涂抹、划破五线谱纸，把原本只需十六小节的古典乐句拉扯成风暴。本期所有互动动机均由真实采样钢琴、弦乐、圆号与定音鼓发声，完整名演请直接跳转文末权威实录。
+          </p>
+
+          <div class="mt-5 pt-4 border-t border-[#1D191A]/15 space-y-2 text-xs font-bold">
+            <a href="#ch1-periods" class="flex items-center justify-between py-1 hover:text-[#9E2E1D] transition-colors">
+              <span>01 · 听力衰减与创作颠覆双轴图</span>
+              <span class="font-mono-tech text-[#9E2E1D]">→</span>
+            </a>
+            <a href="#ch2-symphonies" class="flex items-center justify-between py-1 hover:text-[#9E2E1D] transition-colors">
+              <span>02 · 九部交响曲全景矩阵</span>
+              <span class="font-mono-tech text-[#9E2E1D]">→</span>
+            </a>
+            <a href="#ch3-sonatas" class="flex items-center justify-between py-1 hover:text-[#9E2E1D] transition-colors">
+              <span>03 · 三十二首钢琴奏鸣曲与 Op.111</span>
+              <span class="font-mono-tech text-[#9E2E1D]">→</span>
+            </a>
+            <a href="#ch4-quartets" class="flex items-center justify-between py-1 hover:text-[#9E2E1D] transition-colors">
+              <span>04 · 写给未来听众的晚期四重奏</span>
+              <span class="font-mono-tech text-[#9E2E1D]">→</span>
+            </a>
+            <a href="#archive" class="flex items-center justify-between py-1 hover:text-[#9E2E1D] transition-colors">
+              <span>05 · 指挥学派坐标与实录打卡单</span>
+              <span class="font-mono-tech text-[#9E2E1D]">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== CHAPTER 1: EARLY / MIDDLE / LATE & HEARING ARC ==================== */}
+<section
+  id="ch1-periods"
+  class="relative overflow-x-clip bg-gradient-to-b from-[#231F20] via-[#2B2221] to-[#211C1D] text-[#F5EFE6] py-18 sm:py-26 px-4 sm:px-8"
+>
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="relative mb-10">
+      <div
+        class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.84] tracking-tighter text-[#F6F0E4]/8 select-none"
+        aria-hidden="true"
+      >
+        SILENCE
+      </div>
+      <div class="-mt-5 sm:-mt-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-[#9E2E1D] text-[#F6F0E4] font-mono-tech text-xs font-extrabold tracking-wider">
+          CHAPTER 01 · 三期蜕变
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-5xl mt-3 text-[#F6F0E4]">
+          从波恩青年到寂静里的造物主
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
+      <div class="lg:col-span-4 rounded-[1.8rem] bg-black/30 backdrop-blur-md p-6 space-y-2.5">
+        <div class="font-mono-tech text-xs font-bold text-[#D9822B]">早期 · 1792—1802</div>
+        <h3 class="font-editorial font-black text-2xl text-[#F6F0E4]">礼貌外表下的野火</h3>
+        <p class="text-sm leading-relaxed text-[#D6C7B6]">
+          二十二岁初到维也纳时，贝多芬在海顿门下学习对位法，靠狂野的即兴钢琴技艺征服了贵族沙龙。他早期的奏鸣曲和第一、第二交响曲看似沿用古典框架，却在《悲怆》和《月光》里悄悄注入了炽烈的戏剧独白。
+        </p>
+      </div>
+
+      <div class="lg:col-span-4 rounded-[1.8rem] bg-[#9E2E1D]/28 backdrop-blur-md p-6 space-y-2.5">
+        <div class="font-mono-tech text-xs font-bold text-[#F4C97A]">中期 · 1803—1814</div>
+        <h3 class="font-editorial font-black text-2xl text-[#F6F0E4]">英雄时代的全面爆破</h3>
+        <p class="text-sm leading-relaxed text-[#E7DDD0]">
+          海利根施塔特遗书之后，贝多芬进入了音乐史上最惊人的十年爆发期。《英雄》《命运》《田园》《第七交响曲》与《热情奏鸣曲》接连诞生，他把个人意志铸成钢铁结构，彻底改写了作曲家在社会中的身份。
+        </p>
+      </div>
+
+      <div class="lg:col-span-4 rounded-[1.8rem] bg-black/30 backdrop-blur-md p-6 space-y-2.5">
+        <div class="font-mono-tech text-xs font-bold text-[#EFE6D5]">晚期 · 1815—1827</div>
+        <h3 class="font-editorial font-black text-2xl text-[#F6F0E4]">失去声波后的精神宇宙</h3>
+        <p class="text-sm leading-relaxed text-[#D6C7B6]">
+          双耳彻底沉入死寂后，外界的流行品味再也无法干扰他。他回归巴赫式的古老赋格与变奏曲，在《第九交响曲》、最后五首钢琴奏鸣曲与晚期弦乐四重奏中，把苦难提炼成超越时代的清澈与慈悲。
+        </p>
+      </div>
+    </div>
+
+    <BeethovenArcChart client:visible />
+  </div>
+</section>
+
+{/* ==================== CHAPTER 2: THE NINE SYMPHONIES ==================== */}
+<section
+  id="ch2-symphonies"
+  class="relative overflow-x-clip bg-gradient-to-br from-[#2B1715] via-[#682117] to-[#231F20] text-[#F5EFE6] py-18 sm:py-26 px-4 sm:px-8"
+>
+  <div
+    class="pointer-events-none absolute top-16 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#D9822B] opacity-15 blur-3xl"
+    aria-hidden="true"
+  />
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="relative mb-10">
+      <div
+        class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.84] tracking-tighter text-[#F6F0E4]/10 select-none"
+        aria-hidden="true"
+      >
+        EROICA
+      </div>
+      <div class="-mt-5 sm:-mt-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-[#EFE6D5] text-[#1D191A] font-mono-tech text-xs font-extrabold tracking-wider">
+          CHAPTER 02 · 交响革命
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-5xl mt-3 text-[#F6F0E4]">
+          一部交响曲如何改写历史
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10 items-start">
+      <div class="lg:col-span-7 rounded-[2rem] bg-[#EFE6D5] text-[#1D191A] p-6 sm:p-8 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.65)] space-y-4 text-sm sm:text-base leading-relaxed">
+        <p>
+          一八〇五年四月，《第三交响曲·英雄》在维也纳剧院首次公开演出。当时的乐评界一片哗然：有人抱怨这部作品长达五十分钟，几乎是海顿交响曲的两倍，太长、太吵、太野蛮，甚至有观众高喊愿意再付一笔钱只求它赶紧结束。
+        </p>
+        <p>
+          贝多芬从第一秒就拒绝客套。没有慢板寒暄，两记干脆利落的降 E 大调重锤直接劈开空气，大提琴唱出昂扬的三和弦旋律，却在第七小节突然滑进一个极其不安的升 C 音。正是这颗看似偏离轨道的暗礁，撑起了后面十五分钟惊涛骇浪的展开部。他还在乐队里首次加入第三支圆号，让第二乐章化作一首直面死亡的庄严葬礼进行曲。
+        </p>
+        <p>
+          二十年后，彻底失聪的贝多芬在《第九交响曲》里掀翻了最后一道天花板。第四乐章开篇先用刺耳的不协和音撕裂虚空，随后大提琴与低音提琴像人声宣叙调一样，依次回放并否决了前三个乐章的片段，直到男中音打破纯器乐交响曲延续百年的沉默，高呼朋友们，不要再唱这些忧伤的调子，百人合唱团随之把席勒的诗句推向星海。
+        </p>
+      </div>
+
+      <div class="lg:col-span-5 space-y-5">
+        <div class="rounded-[1.8rem] bg-black/40 backdrop-blur-md p-6 text-[#F5EFE6]">
+          <div class="font-mono-tech text-xs font-bold text-[#E6B86A] uppercase tracking-wider">
+            ORCHESTRA EVOLUTION · 乐团扩容三步曲
+          </div>
+          <div class="mt-4 space-y-4 text-sm">
+            <div>
+              <div class="font-bold text-[#F6F0E4]">1804 · 《英雄》首次引入三支圆号</div>
+              <p class="text-xs text-[#D6C7B6] mt-1 leading-relaxed">
+                圆号不再只是填补和声的背景板，谐谑曲中段的三支圆号猎号齐鸣成为交响乐史最耀眼的铜管宣言。
+              </p>
+            </div>
+            <div>
+              <div class="font-bold text-[#F6F0E4]">1808 · 《命运》请进长号、短笛与低音大管</div>
+              <p class="text-xs text-[#D6C7B6] mt-1 leading-relaxed">
+                长号原本只属于教堂宗教音乐与歌剧地狱场景，贝多芬把它藏到第四乐章第一拍才轰然引爆，把音域瞬间拉宽到天地两端。
+              </p>
+            </div>
+            <div>
+              <div class="font-bold text-[#F6F0E4]">1824 · 《合唱》百人合唱团与土耳其打击乐</div>
+              <p class="text-xs text-[#D6C7B6] mt-1 leading-relaxed">
+                三角铁、大钹与大鼓与四位独唱家并肩作战，让十九世纪以后的每一位交响曲作曲家都不得不活在贝九的巨大阴影下。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <NineSymphoniesMatrix client:visible />
+  </div>
+</section>
+
+{/* ==================== CHAPTER 3: 32 PIANO SONATAS & OP.111 ==================== */}
+<section
+  id="ch3-sonatas"
+  class="relative overflow-x-clip bg-gradient-to-b from-[#231F20] via-[#2C2420] to-[#1E1A1B] text-[#F5EFE6] py-18 sm:py-26 px-4 sm:px-8"
+>
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="relative mb-10">
+      <div
+        class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.84] tracking-tighter text-[#F6F0E4]/8 select-none"
+        aria-hidden="true"
+      >
+        SONATA
+      </div>
+      <div class="-mt-5 sm:-mt-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-[#D9822B] text-[#1D191A] font-mono-tech text-xs font-extrabold tracking-wider">
+          CHAPTER 03 · 钢琴新约
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-5xl mt-3 text-[#F6F0E4]">
+          三十二首钢琴奏鸣曲：把琴弦逼到极限的实验室
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+      <div class="lg:col-span-7 space-y-4 text-sm sm:text-base leading-relaxed text-[#E3D8CA]">
+        <p>
+          指挥家汉斯·冯·彪罗曾把巴赫的《平均律》比作键盘音乐的旧约圣经，而把贝多芬的三十二首钢琴奏鸣曲称为新约圣经。如果说交响曲是贝多芬面向广场与人群的公开演说，钢琴奏鸣曲就是他最私密、最激进的实验工坊。
+        </p>
+        <p>
+          每当钢琴制造厂把键盘向高低音域拓宽几个键，贝多芬就会立刻在新奏鸣曲里用满到最后一根琴弦。他不断写信催促伦敦的布罗德伍德与维也纳的格拉夫造出更坚固的铁架与更厚重的琴槌，因为他的《热情》和《锤子键琴》常常把当时的木架古钢琴敲得琴弦崩断。
+        </p>
+        <p>
+          一八二二年，他在生命最后一部钢琴奏鸣曲 Op.111 里做出了最惊世骇俗的告别。全曲只有两个乐章：第一乐章在 c 小调的狂风暴雨中剧烈搏杀；第二乐章阿里埃塔转入极度朴素的 C 大调主题与变奏。随着节奏不断细分，第三变奏突然爆发出极其现代的附点切分与低音跳跃，听起来竟然像比芝加哥蓝调和爵士布吉乌吉早诞生了一百年。紧接着，所有的节奏张力在绵延不绝的高音颤音里化作星尘，从此再无第三乐章的必要。
+        </p>
+
+        <BeethovenAcousticSampler client:visible variant="op111" />
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="rounded-[2rem] bg-[#EFE6D5] text-[#1D191A] p-6 sm:p-7 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.65)] -rotate-1">
+          <div class="font-mono-tech text-xs font-extrabold text-[#9E2E1D] tracking-widest">
+            KEYBOARD EVOLUTION · 32 首进阶坐标
+          </div>
+          <div class="mt-4 space-y-4">
+            <div class="pb-3.5 border-b border-[#1D191A]/12">
+              <div class="flex justify-between items-baseline">
+                <span class="font-editorial font-black text-xl">悲怆 Op.13 · 月光 Op.27/2</span>
+                <span class="font-mono-tech text-xs text-[#6B5A4E]">1798—1801</span>
+              </div>
+              <p class="text-xs text-[#4A3F38] mt-1 leading-relaxed">
+                打破快慢快传统布局，《月光》直接把如梦魇般沉缓的升 c 小调慢板放在开篇，第三乐章再掀起雷暴。
+              </p>
+            </div>
+
+            <div class="pb-3.5 border-b border-[#1D191A]/12">
+              <div class="flex justify-between items-baseline">
+                <span class="font-editorial font-black text-xl">黎明 Op.53 · 热情 Op.57</span>
+                <span class="font-mono-tech text-xs text-[#6B5A4E]">1804—1805</span>
+              </div>
+              <p class="text-xs text-[#4A3F38] mt-1 leading-relaxed">
+                用交响乐团的思维写钢琴，低音震音与极弱到极强的断崖式反差让独奏钢琴拥有了千军万马的声场。
+              </p>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-baseline">
+                <span class="font-editorial font-black text-xl">锤子键琴 Op.106 · 终章 Op.111</span>
+                <span class="font-mono-tech text-xs text-[#6B5A4E]">1818—1822</span>
+              </div>
+              <p class="text-xs text-[#4A3F38] mt-1 leading-relaxed">
+                彻底失聪后的巅峰绝唱，技术难度令同时代钢琴家望而却步，直到李斯特与二十世纪大师才真正驯服。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== CHAPTER 4: LATE STRING QUARTETS ==================== */}
+<section
+  id="ch4-quartets"
+  class="relative overflow-x-clip bg-gradient-to-br from-[#1C1F24] via-[#252224] to-[#171618] text-[#F5EFE6] py-18 sm:py-26 px-4 sm:px-8"
+>
+  <div
+    class="pointer-events-none absolute -bottom-24 right-0 w-80 h-80 rounded-full bg-[#E6B86A] opacity-10 blur-3xl"
+    aria-hidden="true"
+  />
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="relative mb-10">
+      <div
+        class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.84] tracking-tighter text-[#F6F0E4]/8 select-none"
+        aria-hidden="true"
+      >
+        QUARTET
+      </div>
+      <div class="-mt-5 sm:-mt-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-[#EFE6D5] text-[#1D191A] font-mono-tech text-xs font-extrabold tracking-wider">
+          CHAPTER 04 · 晚期四重奏
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-5xl mt-3 text-[#F6F0E4]">
+          只写给未来听众的绝对孤独
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+      <div class="lg:col-span-7 space-y-4 text-sm sm:text-base leading-relaxed text-[#E3D8CA]">
+        <p>
+          写完《第九交响曲》之后，贝多芬在生命的最后三年几乎不再碰大型乐团，把全部心血倾注进最后五部弦乐四重奏，从 Op.127 到 Op.135。当小提琴家抱怨《大赋格》实在太晦涩难懂时，贝多芬平静地回答：这些作品本为未来的时代而写。
+        </p>
+        <p>
+          在四把提琴极度精炼的对话里，所有英雄式的嘶吼都退去了。一八二五年春天，贝多芬在致命的肠胃重症中死里逃生，提笔写下《第 15 号弦乐四重奏 Op.132》的第三乐章，并亲自题名《大病初愈者以利底亚调式献给神明的神圣感恩之歌》。他刻意回到文艺复兴之前古老的教堂调式，弃用常规的降 B 音，让清冷而奇异的还原 B 音悬在半空。
+        </p>
+        <p>
+          四件弦乐器交替缓缓托起纯净的和声，没有炫技，也没有宣泄，只有穿过漫长黑夜之后对生命本身的温柔致敬。一八二七年三月二十六日，一场罕见的春雷掠过维也纳上空，贝多芬在昏迷中向着雷声攥紧右拳，随后永远合上了双眼。
+        </p>
+      </div>
+
+      <div class="lg:col-span-5 space-y-5">
+        <div class="rounded-[2rem] bg-black/38 backdrop-blur-md p-6">
+          <div class="font-mono-tech text-xs font-bold text-[#E6B86A] tracking-wider">
+            HEILIGER DANKGESANG · 利底亚圣咏听法
+          </div>
+          <p class="text-sm text-[#D6C7B6] mt-2.5 leading-relaxed">
+            听这一乐章时不要急着寻找戏剧冲突。把注意力交给四把提琴之间极其克制的交替呼吸：先是缓慢如教堂石柱的古老圣咏，随后骤然切入温暖轻快的 D 大调，仿佛重病之人第一次推开窗看见阳光。
+          </p>
+          <BeethovenAcousticSampler client:visible variant="op132" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== CHAPTER 5: CONDUCTOR SCHOOLS & CANONICAL ARCHIVE ==================== */}
+<section
+  id="archive"
+  class="relative overflow-x-clip bg-gradient-to-b from-[#231F20] via-[#311C19] to-[#181516] text-[#F5EFE6] py-18 sm:py-26 px-4 sm:px-8"
+>
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="relative mb-10">
+      <div
+        class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.84] tracking-tighter text-[#F6F0E4]/8 select-none"
+        aria-hidden="true"
+      >
+        ARCHIVE
+      </div>
+      <div class="-mt-5 sm:-mt-10">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-[#9E2E1D] text-[#F6F0E4] font-mono-tech text-xs font-extrabold tracking-wider">
+          CHAPTER 05 · 诠释与实录
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-5xl mt-3 text-[#F6F0E4]">
+          指挥学派坐标与权威原声档案
+        </h2>
+      </div>
+    </div>
+
+    <ConductorSchoolMap client:visible />
+
+    {/* Issue Footer Colophon */}
+    <div class="mt-14 pt-8 border-t border-white/12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono-tech text-[#B8A99A]">
+      <div>
+        SONORA 《声色志》· ISSUE 08 · BEETHOVEN SPECIAL
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="#cover" class="hover:text-[#E6B86A] transition-colors">
+          ↑ 回到风暴封面
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
