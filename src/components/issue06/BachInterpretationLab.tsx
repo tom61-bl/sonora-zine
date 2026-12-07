@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { CheckCircle2, Circle, ExternalLink, Headphones, Play, Sliders } from 'lucide-react';
+import { CheckCircle2, Circle, Headphones, Play, Sliders } from 'lucide-react';
 import {
   activateSource,
   ensureAudioUnlocked,
@@ -7,9 +7,12 @@ import {
   playToneVoice,
   registerStopHandler,
 } from '../../lib/audioEngine';
+import RealHighlightPlayer from '../RealHighlightPlayer';
+import type { RealHighlightId } from '../../lib/realHighlights';
 
 interface InterpreterSpec {
   id: 'gould55' | 'gould81' | 'schiff';
+  highlightId: RealHighlightId;
   name: string;
   year: string;
   duration: string;
@@ -28,6 +31,7 @@ interface InterpreterSpec {
 const INTERPRETERS: InterpreterSpec[] = [
   {
     id: 'gould55',
+    highlightId: 'i06-goldberg-gould55',
     name: '格伦·古尔德 1955',
     year: '1955 · CBS 纽约录音室',
     duration: '38 分 27 秒',
@@ -44,6 +48,7 @@ const INTERPRETERS: InterpreterSpec[] = [
   },
   {
     id: 'gould81',
+    highlightId: 'i06-goldberg-gould81',
     name: '格伦·古尔德 1981',
     year: '1981 · 辞世前一年重录',
     duration: '51 分 14 秒',
@@ -60,6 +65,7 @@ const INTERPRETERS: InterpreterSpec[] = [
   },
   {
     id: 'schiff',
+    highlightId: 'i06-goldberg-schiff',
     name: '安德拉斯·席夫',
     year: '1982 Decca / 2001 ECM 现场',
     duration: '约 72 分钟（完整反复）',
@@ -78,6 +84,7 @@ const INTERPRETERS: InterpreterSpec[] = [
 
 interface CanonicalRecording {
   id: string;
+  highlightId: RealHighlightId;
   bwv: string;
   work: string;
   performers: string;
@@ -91,6 +98,7 @@ interface CanonicalRecording {
 const CANONICAL_ARCHIVE: CanonicalRecording[] = [
   {
     id: 'goldberg-gould-schiff',
+    highlightId: 'i06-goldberg-gould81',
     bwv: 'BWV 988',
     work: '哥德堡变奏曲 · 咏叹调与卡农',
     performers: '格伦·古尔德 1981 版 / 安德拉斯·席夫 ECM 现场版',
@@ -102,6 +110,7 @@ const CANONICAL_ARCHIVE: CanonicalRecording[] = [
   },
   {
     id: 'chaconne-milstein',
+    highlightId: 'i06-chaconne',
     bwv: 'BWV 1004',
     work: 'd 小调第二无伴奏小提琴组曲 · 恰空',
     performers: '内森·米尔斯坦 / 阿图尔·格吕米奥',
@@ -113,9 +122,10 @@ const CANONICAL_ARCHIVE: CanonicalRecording[] = [
   },
   {
     id: 'brandenburg-5-gardiner',
+    highlightId: 'i06-brandenburg5',
     bwv: 'BWV 1050',
     work: '勃兰登堡协奏曲第 5 号 · 第一乐章',
-    performers: '约翰·艾略特·加德纳 · 英国巴洛克独奏家乐团',
+    performers: '特雷弗·平诺克 / 加德纳古乐版',
     timestamp: '04:30 弦乐退场 · 05:15–09:40 长达五分钟的羽管键琴独奏华彩',
     cue: '西方音乐史第一段真正的键盘独奏协奏华彩。原本躲在角落伴奏的羽管键琴突然掀翻桌子，统治全场五分钟。',
     accent: '#72B087',
@@ -124,6 +134,7 @@ const CANONICAL_ARCHIVE: CanonicalRecording[] = [
   },
   {
     id: 'st-matthew-gardiner',
+    highlightId: 'i06-st-matthew',
     bwv: 'BWV 244',
     work: '马太受难曲 · 开场双合唱团大合唱',
     performers: '约翰·艾略特·加德纳 / 铃木雅明巴赫古乐团',
@@ -369,6 +380,18 @@ export default function BachInterpretationLab() {
                 ))}
               </div>
 
+              {/* Real 30s Studio Master Highlight for Active Interpreter */}
+              <div className="mt-4">
+                <RealHighlightPlayer
+                  key={active.highlightId}
+                  trackId={active.highlightId}
+                  title={`${active.name} · 哥德堡原盘实录`}
+                  accentColor={active.color}
+                  compact
+                  className="!bg-[#17222D] !border-[#17222D]/20"
+                />
+              </div>
+
               <div className="mt-4 pt-3 border-t border-[#17222D]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <p className="text-xs font-bold text-[#17222D]/80">听点：{active.listeningCue}</p>
                 <button
@@ -457,29 +480,16 @@ export default function BachInterpretationLab() {
                   </p>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-current/10 flex flex-wrap gap-2">
-                  <a
-                    href={rec.bilibiliUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-transform hover:-translate-y-0.5 ${
-                      done ? 'bg-[#17222D] text-white' : 'bg-[#E5B85C] text-[#17222D]'
-                    }`}
-                  >
-                    B 站实听
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                  <a
-                    href={rec.youtubeUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-transform hover:-translate-y-0.5 ${
-                      done ? 'bg-[#17222D]/12 text-[#17222D]' : 'bg-white/15 text-white'
-                    }`}
-                  >
-                    YouTube
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
+                <div className="mt-4 pt-3 border-t border-current/10">
+                  <RealHighlightPlayer
+                    trackId={rec.highlightId}
+                    title={rec.work}
+                    subtitle={rec.performers}
+                    accentColor={rec.accent}
+                    bilibiliUrl={rec.bilibiliUrl}
+                    youtubeUrl={rec.youtubeUrl}
+                    className={done ? '!bg-[#17222D] !border-[#17222D]/20' : ''}
+                  />
                 </div>
               </div>
             );

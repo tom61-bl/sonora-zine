@@ -9,6 +9,7 @@ bodyBg: 'bg-[#121728] text-[#F5EFE6]'
 import MozartKeyPalette from '../components/issue07/MozartKeyPalette';
 import FigaroEnsembleStage from '../components/issue07/FigaroEnsembleStage';
 import MozartLifeTimeline from '../components/issue07/MozartLifeTimeline';
+import RealHighlightPlayer from '../components/RealHighlightPlayer';
 
 {/* ==================== COVER: VIENNA OPERA HOUSE CHIAROSCURO ==================== */}
 <section
@@ -287,40 +288,58 @@ import MozartLifeTimeline from '../components/issue07/MozartLifeTimeline';
 
       {/* Three Curated Masterpieces Listening Cards */}
       <div class="lg:col-span-5 space-y-4">
-        <div class="rounded-[2rem] bg-black/35 backdrop-blur-md p-5 sm:p-6">
+        <div class="rounded-[2rem] bg-black/35 backdrop-blur-md p-5 sm:p-6 space-y-3">
           <div class="font-mono-tech text-[10px] uppercase tracking-widest text-[#FF93A1]">
             KEY WORK · K.466
           </div>
-          <h3 class="font-editorial font-black text-xl text-[#F5EFE6] mt-1">
+          <h3 class="font-editorial font-black text-xl text-[#F5EFE6]">
             d 小调第 20 号钢琴协奏曲
           </h3>
-          <p class="text-xs sm:text-sm text-[#F5EFE6]/76 mt-2 leading-relaxed">
+          <p class="text-xs sm:text-sm text-[#F5EFE6]/76 leading-relaxed">
             开场乐团在低音区酝酿长达两分钟的风暴，独奏钢琴却用一段孤单克制的吟唱登场。内田光子与佩拉西亚的版本最能听出这份优雅与撕裂的平衡。
           </p>
+          <RealHighlightPlayer
+            client:visible
+            trackId="i07-pc20-uchida"
+            accentColor="#D94B5C"
+            compact
+          />
         </div>
 
-        <div class="rounded-[2rem] bg-black/35 backdrop-blur-md p-5 sm:p-6">
+        <div class="rounded-[2rem] bg-black/35 backdrop-blur-md p-5 sm:p-6 space-y-3">
           <div class="font-mono-tech text-[10px] uppercase tracking-widest text-[#E8C587]">
             KEY WORK · K.551
           </div>
-          <h3 class="font-editorial font-black text-xl text-[#F5EFE6] mt-1">
+          <h3 class="font-editorial font-black text-xl text-[#F5EFE6]">
             C 大调第 41 号朱庇特交响曲
           </h3>
-          <p class="text-xs sm:text-sm text-[#F5EFE6]/76 mt-2 leading-relaxed">
+          <p class="text-xs sm:text-sm text-[#F5EFE6]/76 leading-relaxed">
             终曲乐章尾声把五条主题拧进同一座五声部赋格神殿。看似云淡风轻，实则藏着巴赫之后最惊人的对位建筑学。
           </p>
+          <RealHighlightPlayer
+            client:visible
+            trackId="i07-sym41-jupiter"
+            accentColor="#E8C587"
+            compact
+          />
         </div>
 
-        <div class="rounded-[2rem] bg-black/35 backdrop-blur-md p-5 sm:p-6">
+        <div class="rounded-[2rem] bg-black/35 backdrop-blur-md p-5 sm:p-6 space-y-3">
           <div class="font-mono-tech text-[10px] uppercase tracking-widest text-[#9EB4FF]">
             KEY WORK · K.516
           </div>
-          <h3 class="font-editorial font-black text-xl text-[#F5EFE6] mt-1">
+          <h3 class="font-editorial font-black text-xl text-[#F5EFE6]">
             g 小调弦乐五重奏
           </h3>
-          <p class="text-xs sm:text-sm text-[#F5EFE6]/76 mt-2 leading-relaxed">
+          <p class="text-xs sm:text-sm text-[#F5EFE6]/76 leading-relaxed">
             多出来的一把中提琴让整部室内乐染上深沉的暮色。格吕米奥五重奏团的演绎把第三乐章柔板拉成了一首无词安魂曲。
           </p>
+          <RealHighlightPlayer
+            client:visible
+            trackId="i07-quintet-k516"
+            accentColor="#9EB4FF"
+            compact
+          />
         </div>
       </div>
     </div>
@@ -383,10 +402,19 @@ import MozartLifeTimeline from '../components/issue07/MozartLifeTimeline';
       </div>
     </div>
 
-    <div class="max-w-3xl text-sm sm:text-base leading-[1.9] text-[#F5EFE6]/86 mb-9">
+    <div class="max-w-3xl text-sm sm:text-base leading-[1.9] text-[#F5EFE6]/86 mb-6">
       <p>
         莫扎特的歌剧魔力，在于他让音乐承担了电影特写镜头的功能。话剧舞台上，几个人同时开口只会变成一团听不清的噪音；但在《费加罗的婚礼》第二幕终曲里，他用了整整二十分钟不间断的音乐，把房间里的人物从二人对峙一路叠加到七人混战。愤怒、窃喜、慌张、得意与嘲讽七种截然不同的心理活动同时响起，却被他的和声与对位严丝合缝地托在半空。
       </p>
+    </div>
+
+    <div class="max-w-2xl mb-8">
+      <RealHighlightPlayer
+        client:visible
+        trackId="i07-figaro-finale"
+        accentColor="#E8C587"
+        compact
+      />
     </div>
 
     <FigaroEnsembleStage client:visible />
@@ -418,8 +446,17 @@ import MozartLifeTimeline from '../components/issue07/MozartLifeTimeline';
         1791 年 12 月 5 日凌晨，三十五岁的莫扎特在维也纳家中辞世。临终前的那一年，他的生活与身体同时滑向低谷，笔下的音符却奇迹般地洗尽了所有浮华。《魔笛》正在郊区剧院夜夜爆满，单簧管协奏曲 K.622 把秋日的温柔留在了人间，而未完成的 d 小调《安魂曲》在流泪之日的第八小节戛然而止。
       </p>
       <p>
-        下方是莫扎特三十五年创作轨道与五份必听真实录音档案。听完任意一首，记得点亮圆圈留下你的聆听足迹。
+        下方是莫扎特三十五年创作轨道与五份必听真实录音档案。每份名盘均可直接在页内试听 30 秒原盘高光，听完后记得点亮圆圈留下你的聆听足迹。
       </p>
+    </div>
+
+    <div class="max-w-2xl mb-8">
+      <RealHighlightPlayer
+        client:visible
+        trackId="i07-requiem-lacrimosa"
+        accentColor="#D94B5C"
+        compact
+      />
     </div>
 
     <MozartLifeTimeline client:visible />

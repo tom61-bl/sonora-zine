@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Volume2, Square, CheckCircle2, Circle, ExternalLink, Loader2, Disc3 } from 'lucide-react';
+import { Volume2, Square, CheckCircle2, Circle, Loader2, Disc3 } from 'lucide-react';
 import {
   activateSource,
   ensureAudioUnlocked,
@@ -9,6 +9,8 @@ import {
   registerStopHandler,
   type TimbreType,
 } from '../../lib/audioEngine';
+import type { RealHighlightId } from '../../lib/realHighlights';
+import RealHighlightPlayer from '../RealHighlightPlayer';
 
 interface OrbitEra {
   id: string;
@@ -109,11 +111,13 @@ const ORBIT_ERAS: OrbitEra[] = [
 
 interface CanonicalRecording {
   id: string;
+  trackId: RealHighlightId;
   catalogue: string;
   title: string;
   performers: string;
   timestamp: string;
   listenFor: string;
+  accentColor: string;
   biliUrl: string;
   ytUrl: string;
 }
@@ -121,51 +125,61 @@ interface CanonicalRecording {
 const CANONICAL_RECORDINGS: CanonicalRecording[] = [
   {
     id: 'rec-k466',
+    trackId: 'i07-pc20-uchida',
     catalogue: 'K.466',
     title: 'd 小调第 20 号钢琴协奏曲 · 第一乐章',
     performers: '内田光子（钢琴/指挥）或 默里·佩拉西亚 × 英国室内乐团',
     timestamp: '02:18 — 04:05',
     listenFor: '听低音弦乐压抑铺垫两分钟后，独奏钢琴孤身走入时的叹息落键，以及随后爆发的暴风骤雨。',
+    accentColor: '#D94B5C',
     biliUrl: 'https://search.bilibili.com/all?keyword=莫扎特+第20钢琴协奏曲+内田光子+K466',
     ytUrl: 'https://www.youtube.com/results?search_query=Mozart+Piano+Concerto+No+20+K466+Mitsuko+Uchida',
   },
   {
     id: 'rec-k551',
+    trackId: 'i07-sym41-jupiter',
     catalogue: 'K.551',
-    title: 'C 大调第 41 号交响曲“朱庇特” · 第四乐章终曲',
-    performers: '卡尔·伯姆 × 维也纳爱乐 / 克劳迪奥·阿巴多 × 莫扎特乐团',
+    title: 'C 大调第 41 号朱庇特交响曲 · 第四乐章终曲',
+    performers: '穆蒂 × 维也纳爱乐 / 卡尔·伯姆 / 克劳迪奥·阿巴多',
     timestamp: '06:10 — 08:40',
     listenFor: '留意尾声中五个主题同时叠进五声部赋格的惊人瞬间，弦乐与木管在高速对位里如万花筒般发光。',
+    accentColor: '#E8C587',
     biliUrl: 'https://search.bilibili.com/all?keyword=莫扎特+第41交响曲+朱庇特+伯姆+阿巴多',
     ytUrl: 'https://www.youtube.com/results?search_query=Mozart+Symphony+No+41+Jupiter+Finale+Abbado+Bohm',
   },
   {
     id: 'rec-k516',
+    trackId: 'i07-quintet-k516',
     catalogue: 'K.516',
     title: 'g 小调弦乐五重奏 · 第三乐章柔板',
     performers: '阿瑟·格吕米奥五重奏团（Grumiaux Trio + Gerecz / Lesueur）',
     timestamp: '00:00 — 03:30',
     listenFor: '五把弦乐全部加上弱音器，双中提琴撑起深沉天鹅绒般的暗色空间，细腻到能听见松香与呼吸。',
+    accentColor: '#9EB4FF',
     biliUrl: 'https://search.bilibili.com/all?keyword=莫扎特+g小调弦乐五重奏+K516+格吕米奥',
     ytUrl: 'https://www.youtube.com/results?search_query=Mozart+String+Quintet+K516+Grumiaux',
   },
   {
     id: 'rec-k492',
+    trackId: 'i07-figaro-finale',
     catalogue: 'K.492',
     title: '《费加罗的婚礼》第二幕终曲重唱',
-    performers: '卡尔·伯姆（柏林德意志歌剧院）/ 勒内·雅各布斯（古乐版）',
+    performers: '卡尔·伯姆（维也纳国家歌剧院）/ 勒内·雅各布斯（古乐版）',
     timestamp: '11:45 — 20:10',
     listenFor: '听园丁抱花盆闯入后节奏翻倍，直到七人分成两派同时唱出不同台词却依然清澈剔透的复调高潮。',
+    accentColor: '#F0C975',
     biliUrl: 'https://search.bilibili.com/all?keyword=费加罗的婚礼+第二幕终曲+伯姆+雅各布斯',
     ytUrl: 'https://www.youtube.com/results?search_query=Mozart+Marriage+of+Figaro+Act+2+Finale+Rene+Jacobs+Bohm',
   },
   {
     id: 'rec-k626',
+    trackId: 'i07-requiem-lacrimosa',
     catalogue: 'K.626',
     title: 'd 小调安魂曲 · 流泪之日（Lacrimosa）',
     performers: '卡尔·伯姆 × 维也纳爱乐 / 约翰·艾略特·加德纳古乐版',
     timestamp: '00:00 — 03:15',
     listenFor: '前八小节合唱团沿半音阶艰难攀升至高点，那是莫扎特留在人间的最后几行亲笔手稿。',
+    accentColor: '#D94B5C',
     biliUrl: 'https://search.bilibili.com/all?keyword=莫扎特+安魂曲+流泪之日+Lacrimosa+伯姆',
     ytUrl: 'https://www.youtube.com/results?search_query=Mozart+Requiem+Lacrimosa+Bohm+Gardiner',
   },
@@ -410,71 +424,59 @@ export default function MozartLifeTimeline() {
           </div>
         </div>
 
-        <div className="space-y-3.5">
+        <div className="space-y-4">
           {CANONICAL_RECORDINGS.map((rec) => {
             const isChecked = checkedIds.includes(rec.id);
             return (
               <div
                 key={rec.id}
-                className={`rounded-3xl p-4 sm:p-5 transition-colors ${
+                className={`rounded-3xl p-4 sm:p-5 transition-colors space-y-3.5 ${
                   isChecked ? 'bg-[#E8C587]/14' : 'bg-white/6'
                 }`}
               >
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                  <div className="flex items-start gap-3.5">
-                    <button
-                      type="button"
-                      onClick={() => toggleCheck(rec.id)}
-                      aria-label={`标记已听 ${rec.title}`}
-                      className="tactile-btn touch-manipulation mt-0.5 shrink-0 text-[#E8C587] cursor-pointer"
-                    >
-                      {isChecked ? (
-                        <CheckCircle2 className="w-6 h-6 fill-[#E8C587]/20" />
-                      ) : (
-                        <Circle className="w-6 h-6 text-[#F5EFE6]/40 hover:text-[#E8C587]" />
-                      )}
-                    </button>
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2 mb-1">
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#7A2330] text-[#FFD8DD] font-mono-tech text-[10px] font-extrabold">
-                          {rec.catalogue}
-                        </span>
-                        <span className="font-mono-tech text-[11px] font-bold text-[#E8C587]">
-                          黄金听点 {rec.timestamp}
-                        </span>
-                      </div>
-                      <h4 className="font-editorial font-black text-lg sm:text-xl text-[#F5EFE6]">
-                        {rec.title}
-                      </h4>
-                      <div className="text-xs font-semibold text-[#F5EFE6]/78 mt-0.5">
-                        推荐版本：{rec.performers}
-                      </div>
-                      <p className="text-xs sm:text-sm text-[#F5EFE6]/72 mt-1.5 leading-relaxed">
-                        {rec.listenFor}
-                      </p>
+                <div className="flex items-start gap-3.5">
+                  <button
+                    type="button"
+                    onClick={() => toggleCheck(rec.id)}
+                    aria-label={`标记已听 ${rec.title}`}
+                    className="tactile-btn touch-manipulation mt-0.5 shrink-0 text-[#E8C587] cursor-pointer"
+                  >
+                    {isChecked ? (
+                      <CheckCircle2 className="w-6 h-6 fill-[#E8C587]/20" />
+                    ) : (
+                      <Circle className="w-6 h-6 text-[#F5EFE6]/40 hover:text-[#E8C587]" />
+                    )}
+                  </button>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#7A2330] text-[#FFD8DD] font-mono-tech text-[10px] font-extrabold">
+                        {rec.catalogue}
+                      </span>
+                      <span className="font-mono-tech text-[11px] font-bold text-[#E8C587]">
+                        黄金听点 {rec.timestamp}
+                      </span>
                     </div>
+                    <h4 className="font-editorial font-black text-lg sm:text-xl text-[#F5EFE6]">
+                      {rec.title}
+                    </h4>
+                    <div className="text-xs font-semibold text-[#F5EFE6]/78 mt-0.5">
+                      推荐版本：{rec.performers}
+                    </div>
+                    <p className="text-xs sm:text-sm text-[#F5EFE6]/72 mt-1.5 leading-relaxed">
+                      {rec.listenFor}
+                    </p>
                   </div>
+                </div>
 
-                  <div className="flex flex-wrap items-center gap-2 lg:shrink-0 pl-9 lg:pl-0">
-                    <a
-                      href={rec.biliUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="tactile-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#E8C587] text-[#171219] font-extrabold text-xs"
-                    >
-                      B站实听
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                    <a
-                      href={rec.ytUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="tactile-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 text-[#F5EFE6] hover:bg-white/18 font-extrabold text-xs"
-                    >
-                      YouTube
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
+                <div className="pl-0 sm:pl-9">
+                  <RealHighlightPlayer
+                    trackId={rec.trackId}
+                    title={rec.title}
+                    subtitle={rec.performers}
+                    accentColor={rec.accentColor}
+                    bilibiliUrl={rec.biliUrl}
+                    youtubeUrl={rec.ytUrl}
+                  />
                 </div>
               </div>
             );

@@ -10,6 +10,7 @@ import Issue05CoverAudio from '../components/issue05/Issue05CoverAudio';
 import EnsembleScaleChart from '../components/issue05/EnsembleScaleChart';
 import ChamberDialogueMap from '../components/issue05/ChamberDialogueMap';
 import GenreDecisionArchive from '../components/issue05/GenreDecisionArchive';
+import RealHighlightPlayer from '../components/RealHighlightPlayer';
 
 {/* ==================== COVER: ARCHITECTURAL BLUEPRINT × WARM PARCHMENT × BURGUNDY ==================== */}
 <section
@@ -180,23 +181,13 @@ import GenreDecisionArchive from '../components/issue05/GenreDecisionArchive';
           <p class="text-xs sm:text-sm text-[#F4EFE6]/84 leading-relaxed mt-3.5">
             把时间轴停在 00:00 至 02:30。大提琴一次几乎只拉响一根弦，巴赫却让琴弓在低音根音与高音旋律之间高速往返，依靠人耳的听觉暂留，单枪匹马织出一整座三声部建筑。
           </p>
-          <div class="mt-4 flex flex-wrap gap-2">
-            <a
-              href="https://search.bilibili.com/all?keyword=%E5%B7%B4%E8%B5%AB+%E6%97%A0%E4%BC%B4%E5%A5%8F%E5%A4%A7%E6%8F%90%E7%90%B4+BWV1007+%E5%8D%A1%E8%90%A8%E5%B0%94%E6%96%AF"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="tactile-btn px-4 py-2 rounded-full bg-[#D9A75A] text-[#171717] text-xs font-extrabold"
-            >
-              B站听卡萨尔斯实录 ↗
-            </a>
-            <a
-              href="https://www.youtube.com/results?search_query=Bach+Cello+Suite+No+1+BWV+1007+Rostropovich"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="tactile-btn px-4 py-2 rounded-full bg-white/12 text-[#F4EFE6] text-xs font-bold"
-            >
-              YouTube ↗
-            </a>
+          <div class="mt-4">
+            <RealHighlightPlayer
+              client:visible
+              trackId="i05-bach-cello"
+              title="巴赫：第一无伴奏大提琴组曲 · 前奏曲"
+              accentColor="#D9A75A"
+            />
           </div>
         </div>
 
@@ -241,23 +232,14 @@ import GenreDecisionArchive from '../components/issue05/GenreDecisionArchive';
         <div class="pt-2 text-xs text-[#D9A75A]/90 font-bold">
           坐标：舒伯特《降 E 大调第二钢琴三重奏 D.929》第二乐章 · 美艺三重奏
         </div>
-        <div class="flex gap-2 pt-1">
-          <a
-            href="https://search.bilibili.com/all?keyword=%E8%88%92%E4%BC%AF%E7%89%B9+%E7%AC%AC%E4%BA%8C%E9%92%A2%E7%90%B4%E4%B8%89%E9%87%8D%E5%A5%8F+D929+%E7%BE%8E%E8%89%BA%E4%B8%89%E9%87%8D%E5%A5%8F"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="tactile-btn px-3 py-1.5 rounded-full bg-[#8F262E] text-[#F4EFE6] text-[11px] font-bold"
-          >
-            B站实听 ↗
-          </a>
-          <a
-            href="https://www.youtube.com/results?search_query=Schubert+Piano+Trio+No+2+D929+Beaux+Arts+Trio"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="tactile-btn px-3 py-1.5 rounded-full bg-white/12 text-[#F4EFE6] text-[11px] font-bold"
-          >
-            YT ↗
-          </a>
+        <div class="pt-1">
+          <RealHighlightPlayer
+            client:visible
+            trackId="i05-schubert-trio"
+            title="舒伯特：第二钢琴三重奏"
+            compact
+            accentColor="#D9A75A"
+          />
         </div>
       </div>
 
@@ -270,23 +252,14 @@ import GenreDecisionArchive from '../components/issue05/GenreDecisionArchive';
         <div class="pt-2 text-xs text-[#6E2A30] font-bold">
           坐标：海顿《云雀》& 贝多芬《Op.131》 · 哈根 / 阿班·贝尔格四重奏
         </div>
-        <div class="flex gap-2 pt-1">
-          <a
-            href="https://search.bilibili.com/all?keyword=%E8%B4%9D%E5%A4%9A%E8%8A%AC+%E5%BC%A6%E4%B9%90%E5%9B%9B%E9%87%8D%E5%A5%8F+Op131+%E9%98%BF%E7%8F%AD%E8%B4%9D%E5%B0%94%E6%A0%BC"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="tactile-btn px-3 py-1.5 rounded-full bg-[#1E2638] text-[#F4EFE6] text-[11px] font-bold"
-          >
-            B站实听 ↗
-          </a>
-          <a
-            href="https://www.youtube.com/results?search_query=Beethoven+String+Quartet+Op+131+Alban+Berg+Quartett"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="tactile-btn px-3 py-1.5 rounded-full bg-[#1D2230]/12 text-[#1D2230] text-[11px] font-bold"
-          >
-            YT ↗
-          </a>
+        <div class="pt-1">
+          <RealHighlightPlayer
+            client:visible
+            trackId="i05-haydn-lark"
+            title="海顿：云雀弦乐四重奏"
+            compact
+            accentColor="#8F262E"
+          />
         </div>
       </div>
 
@@ -355,23 +328,13 @@ import GenreDecisionArchive from '../components/issue05/GenreDecisionArchive';
           <p class="text-xs sm:text-sm text-[#1D2230]/84 leading-relaxed mt-3.5">
             重点听两处坐标：00:03 小提琴毫不迟疑切入的焦灼主题，以及约 06:30 处由独奏华彩里的急速琶音悄悄滑回再现部的神来之笔。
           </p>
-          <div class="mt-4 flex flex-wrap gap-2">
-            <a
-              href="https://search.bilibili.com/all?keyword=%E9%97%A8%E5%BE%B7%E5%B0%94%E6%9D%BE+e%E5%B0%8F%E8%B0%83%E5%B0%8F%E6%8F%90%E7%90%B4%E5%8D%8F%E5%A5%8F%E6%9B%B2+%E5%B8%8C%E6%8B%89%E9%87%8C%E5%93%88%E6%81%A9"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="tactile-btn px-4 py-2 rounded-full bg-[#8F262E] text-[#F4EFE6] text-xs font-extrabold"
-            >
-              B站听哈恩 / 海菲茨 ↗
-            </a>
-            <a
-              href="https://www.youtube.com/results?search_query=Mendelssohn+Violin+Concerto+Op+64+Hilary+Hahn"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="tactile-btn px-4 py-2 rounded-full bg-[#1D2230]/12 text-[#1D2230] text-xs font-bold"
-            >
-              YouTube ↗
-            </a>
+          <div class="mt-4">
+            <RealHighlightPlayer
+              client:visible
+              trackId="i05-mendelssohn-vc"
+              title="门德尔松：e 小调小提琴协奏曲"
+              accentColor="#8F262E"
+            />
           </div>
         </div>
 
@@ -437,8 +400,8 @@ import GenreDecisionArchive from '../components/issue05/GenreDecisionArchive';
     </div>
 
     {/* Canonical Recording Banner */}
-    <div class="rounded-[2rem] bg-[#F4EFE6] text-[#1D2230] p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 shadow-2xl">
-      <div class="space-y-1.5 max-w-2xl">
+    <div class="rounded-[2rem] bg-[#F4EFE6] text-[#1D2230] p-6 sm:p-7 space-y-5 shadow-2xl">
+      <div class="space-y-1.5">
         <span class="font-mono-tech text-[10px] font-extrabold tracking-[0.18em] text-[#8F262E] uppercase">
           CANONICAL RECORDING · 德沃夏克第九交响曲《自新大陆》Op.95
         </span>
@@ -449,24 +412,12 @@ import GenreDecisionArchive from '../components/issue05/GenreDecisionArchive';
           推荐卡拉扬指挥维也纳爱乐或伊万·费舍尔版。先听第二乐章 00:45 处铜管退场后英国管唱出的《念故乡》原型，再直接跳到第四乐章 00:10，感受低音弦乐滚雷之后圆号与小号合力劈开的壮阔主题。
         </p>
       </div>
-      <div class="flex flex-wrap gap-2 shrink-0">
-        <a
-          href="https://search.bilibili.com/all?keyword=%E5%BE%B7%E6%B2%83%E5%A4%8F%E5%85%8B+%E8%87%AA%E6%96%B0%E5%A4%A7%E9%99%86+%E5%8D%A1%E6%8B%89%E6%89%AC+%E7%BB%B4%E4%B9%9F%E7%BA%B3%E7%88%B1%E4%B9%90"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="tactile-btn px-4 py-2.5 rounded-full bg-[#8F262E] text-[#F4EFE6] text-xs font-extrabold"
-        >
-          B站听维也纳爱乐 ↗
-        </a>
-        <a
-          href="https://www.youtube.com/results?search_query=Dvorak+Symphony+No+9+Karajan+Vienna+Philharmonic"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="tactile-btn px-4 py-2.5 rounded-full bg-[#1E2638] text-[#F4EFE6] text-xs font-bold"
-        >
-          YouTube ↗
-        </a>
-      </div>
+      <RealHighlightPlayer
+        client:visible
+        trackId="i05-dvorak-sym9"
+        title="德沃夏克：第九交响曲《自新大陆》"
+        accentColor="#8F262E"
+      />
     </div>
   </div>
 </section>
@@ -518,36 +469,24 @@ import GenreDecisionArchive from '../components/issue05/GenreDecisionArchive';
       </div>
     </div>
 
-    <div class="rounded-[2rem] bg-black/32 backdrop-blur-md p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
-      <div class="space-y-1.5 max-w-2xl">
+    <div class="rounded-[2rem] bg-black/32 backdrop-blur-md p-6 sm:p-7 space-y-5">
+      <div class="space-y-1.5">
         <span class="font-mono-tech text-[10px] font-bold tracking-[0.2em] text-[#D9A75A] uppercase">
-          CANONICAL RECORDING · 莫扎特《费加罗的婚礼 K.492》第二幕终曲
+          CANONICAL RECORDING · 莫扎特《费加罗的婚礼 K.492》序曲与第二幕终曲
         </span>
         <h3 class="font-editorial font-black text-2xl sm:text-3xl text-[#F4EFE6]">
           二十分钟里，从两人吵架叠加到七人同台各怀鬼胎
         </h3>
         <p class="text-xs sm:text-sm text-[#F4EFE6]/80 leading-relaxed">
-          推荐卡尔·伯姆或勒内·雅各布斯指挥版。注意听莫扎特怎样每隔两三分钟就推门放进一位新角色，最后七个人同时唱着截然不同的台词与情绪，音乐却严丝合缝得像一块瑞士机械怀表。
+          推荐卡尔·伯姆或卡拉扬指挥版。先听序曲里风驰电掣的弦乐开场，再切入第二幕终曲，看莫扎特怎样每隔两三分钟就推门放进一位新角色，最后七个人同时唱着截然不同的台词与情绪，音乐却严丝合缝得像一块瑞士机械怀表。
         </p>
       </div>
-      <div class="flex flex-wrap gap-2 shrink-0">
-        <a
-          href="https://search.bilibili.com/all?keyword=%E8%8E%AB%E6%89%8E%E7%89%B9+%E8%B4%B9%E5%8A%A0%E7%BD%97%E7%9A%84%E5%A9%9A%E7%A4%BC+%E7%AC%AC%E4%BA%8C%E5%B9%95%E7%BB%88%E6%9B%B2+%E4%BC%AF%E5%A7%86"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="tactile-btn px-4 py-2.5 rounded-full bg-[#D9A75A] text-[#171717] text-xs font-extrabold"
-        >
-          B站看中文字幕版 ↗
-        </a>
-        <a
-          href="https://www.youtube.com/results?search_query=Mozart+Le+nozze+di+Figaro+Act+2+Finale+Karl+Bohm"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="tactile-btn px-4 py-2.5 rounded-full bg-white/12 text-[#F4EFE6] text-xs font-bold"
-        >
-          YouTube ↗
-        </a>
-      </div>
+      <RealHighlightPlayer
+        client:visible
+        trackId="i05-figaro-overture"
+        title="莫扎特：歌剧《费加罗的婚礼》序曲"
+        accentColor="#D9A75A"
+      />
     </div>
   </div>
 </section>

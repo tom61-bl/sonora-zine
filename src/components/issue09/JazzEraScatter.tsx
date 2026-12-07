@@ -7,8 +7,9 @@ import {
   preloadInstruments,
   playToneVoice,
   activateSource,
-  type TimbreType,
 } from '../../lib/audioEngine';
+import RealHighlightPlayer from '../RealHighlightPlayer';
+import type { RealHighlightId } from '../../lib/realHighlights';
 
 interface EraNode {
   id: string;
@@ -23,8 +24,16 @@ interface EraNode {
   dna: string;
   keyFigures: string;
   signatureAlbum: string;
-  instruments: TimbreType[];
-  motif: Array<{ time: number; notes: string | string[]; timbre: TimbreType; duration: number; velocity: number }>;
+  highlightId: RealHighlightId;
+  highlightTitle: string;
+  pianoLabel: string;
+  pianoMotif: Array<{
+    time: number;
+    notes: string | string[];
+    timbre: 'piano' | 'acoustic_bass';
+    duration: number;
+    velocity: number;
+  }>;
 }
 
 const JAZZ_ERAS: EraNode[] = [
@@ -41,21 +50,18 @@ const JAZZ_ERAS: EraNode[] = [
     dna: '小号吹主旋律，单簧管在高音区盘旋装饰，长号在低音滑行托底，三支管乐同时即兴却井然有序。',
     keyFigures: 'Louis Armstrong · King Oliver · Sidney Bechet',
     signatureAlbum: 'Louis Armstrong — Hot Five & Hot Seven',
-    instruments: ['clarinet', 'trumpet', 'acoustic_bass'],
-    motif: [
-      { time: 0.0, notes: 'C2', timbre: 'acoustic_bass', duration: 0.4, velocity: 0.86 },
-      { time: 0.42, notes: 'G2', timbre: 'acoustic_bass', duration: 0.4, velocity: 0.82 },
-      { time: 0.84, notes: 'C2', timbre: 'acoustic_bass', duration: 0.4, velocity: 0.86 },
-      { time: 1.26, notes: 'G2', timbre: 'acoustic_bass', duration: 0.55, velocity: 0.84 },
-      { time: 0.0, notes: 'E4', timbre: 'trumpet', duration: 0.35, velocity: 0.88 },
-      { time: 0.42, notes: 'G4', timbre: 'trumpet', duration: 0.35, velocity: 0.9 },
-      { time: 0.84, notes: 'A4', timbre: 'trumpet', duration: 0.32, velocity: 0.88 },
-      { time: 1.22, notes: 'G4', timbre: 'trumpet', duration: 0.65, velocity: 0.86 },
-      { time: 0.14, notes: 'C5', timbre: 'clarinet', duration: 0.22, velocity: 0.8 },
-      { time: 0.38, notes: 'E5', timbre: 'clarinet', duration: 0.24, velocity: 0.84 },
-      { time: 0.68, notes: 'D5', timbre: 'clarinet', duration: 0.22, velocity: 0.82 },
-      { time: 0.94, notes: 'C5', timbre: 'clarinet', duration: 0.24, velocity: 0.84 },
-      { time: 1.24, notes: 'E5', timbre: 'clarinet', duration: 0.65, velocity: 0.82 },
+    highlightId: 'i09-moanin',
+    highlightTitle: "听摇摆血脉延续 · Art Blakey《Moanin'》",
+    pianoLabel: '听街头大步跨度钢琴与贝斯',
+    pianoMotif: [
+      { time: 0.0, notes: 'C2', timbre: 'acoustic_bass', duration: 0.45, velocity: 0.86 },
+      { time: 0.46, notes: 'G2', timbre: 'acoustic_bass', duration: 0.45, velocity: 0.82 },
+      { time: 0.92, notes: 'A2', timbre: 'acoustic_bass', duration: 0.45, velocity: 0.84 },
+      { time: 1.38, notes: 'G2', timbre: 'acoustic_bass', duration: 0.7, velocity: 0.86 },
+      { time: 0.0, notes: ['E3', 'G3', 'C4', 'E4'], timbre: 'piano', duration: 0.42, velocity: 0.8 },
+      { time: 0.46, notes: ['F3', 'G3', 'B3', 'D4'], timbre: 'piano', duration: 0.42, velocity: 0.78 },
+      { time: 0.92, notes: ['E3', 'G3', 'A3', 'C4'], timbre: 'piano', duration: 0.42, velocity: 0.8 },
+      { time: 1.38, notes: ['E3', 'G3', 'C4', 'E4'], timbre: 'piano', duration: 0.85, velocity: 0.82 },
     ],
   },
   {
@@ -71,16 +77,18 @@ const JAZZ_ERAS: EraNode[] = [
     dna: '萨克斯声部与铜管声部像两支舰队来回呼应，精准编配的重复乐段让舞池里每个人都能立刻踩准摇摆节拍。',
     keyFigures: 'Duke Ellington · Count Basie · Benny Goodman',
     signatureAlbum: 'Duke Ellington — Ellington at Newport',
-    instruments: ['alto_sax', 'trumpet', 'acoustic_bass', 'piano'],
-    motif: [
-      { time: 0.0, notes: 'Bb1', timbre: 'acoustic_bass', duration: 0.38, velocity: 0.88 },
-      { time: 0.4, notes: 'D2', timbre: 'acoustic_bass', duration: 0.38, velocity: 0.82 },
-      { time: 0.8, notes: 'F2', timbre: 'acoustic_bass', duration: 0.38, velocity: 0.86 },
-      { time: 1.2, notes: 'G2', timbre: 'acoustic_bass', duration: 0.52, velocity: 0.88 },
-      { time: 0.02, notes: ['D4', 'F4', 'Bb4'], timbre: 'alto_sax', duration: 0.28, velocity: 0.86 },
-      { time: 0.46, notes: ['D4', 'F4', 'C5'], timbre: 'alto_sax', duration: 0.26, velocity: 0.88 },
-      { time: 0.82, notes: ['F4', 'A4', 'D5'], timbre: 'trumpet', duration: 0.32, velocity: 0.9 },
-      { time: 1.22, notes: ['D4', 'G4', 'Bb4'], timbre: 'piano', duration: 0.72, velocity: 0.78 },
+    highlightId: 'i09-take-five',
+    highlightTitle: '听经典摇摆律动 · Dave Brubeck《Take Five》',
+    pianoLabel: '听摇摆四拍钢琴与贝斯律动',
+    pianoMotif: [
+      { time: 0.0, notes: 'Bb1', timbre: 'acoustic_bass', duration: 0.42, velocity: 0.88 },
+      { time: 0.44, notes: 'D2', timbre: 'acoustic_bass', duration: 0.42, velocity: 0.82 },
+      { time: 0.88, notes: 'F2', timbre: 'acoustic_bass', duration: 0.42, velocity: 0.86 },
+      { time: 1.32, notes: 'G2', timbre: 'acoustic_bass', duration: 0.75, velocity: 0.88 },
+      { time: 0.04, notes: ['D3', 'F3', 'G3', 'Bb3'], timbre: 'piano', duration: 0.36, velocity: 0.76 },
+      { time: 0.54, notes: ['D3', 'F3', 'A3', 'C4'], timbre: 'piano', duration: 0.32, velocity: 0.78 },
+      { time: 0.96, notes: ['E3', 'G3', 'Bb3', 'D4'], timbre: 'piano', duration: 0.44, velocity: 0.76 },
+      { time: 1.42, notes: ['D3', 'F3', 'A3', 'C4'], timbre: 'piano', duration: 0.8, velocity: 0.8 },
     ],
   },
   {
@@ -96,21 +104,18 @@ const JAZZ_ERAS: EraNode[] = [
     dna: '四五人小编制取代大乐队，每两拍就切换和弦，萨克斯与小号飙出高速锯齿状旋律线，考验乐手极限反应。',
     keyFigures: 'Charlie Parker · Dizzy Gillespie · Thelonious Monk',
     signatureAlbum: 'Charlie Parker — Bird and Diz',
-    instruments: ['alto_sax', 'piano', 'acoustic_bass'],
-    motif: [
-      { time: 0.0, notes: 'D2', timbre: 'acoustic_bass', duration: 0.32, velocity: 0.88 },
-      { time: 0.34, notes: 'A2', timbre: 'acoustic_bass', duration: 0.32, velocity: 0.84 },
-      { time: 0.68, notes: 'G2', timbre: 'acoustic_bass', duration: 0.32, velocity: 0.88 },
-      { time: 1.02, notes: 'C2', timbre: 'acoustic_bass', duration: 0.65, velocity: 0.9 },
-      { time: 0.0, notes: 'A4', timbre: 'alto_sax', duration: 0.16, velocity: 0.88 },
-      { time: 0.17, notes: 'C5', timbre: 'alto_sax', duration: 0.15, velocity: 0.9 },
-      { time: 0.33, notes: 'E5', timbre: 'alto_sax', duration: 0.16, velocity: 0.94 },
-      { time: 0.5, notes: 'G5', timbre: 'alto_sax', duration: 0.15, velocity: 0.92 },
-      { time: 0.67, notes: 'F#5', timbre: 'alto_sax', duration: 0.16, velocity: 0.9 },
-      { time: 0.84, notes: 'F5', timbre: 'alto_sax', duration: 0.16, velocity: 0.88 },
-      { time: 1.02, notes: 'E5', timbre: 'alto_sax', duration: 0.58, velocity: 0.92 },
-      { time: 0.34, notes: ['F3', 'Ab3', 'B3', 'E4'], timbre: 'piano', duration: 0.25, velocity: 0.78 },
-      { time: 1.02, notes: ['E3', 'G3', 'B3', 'D4'], timbre: 'piano', duration: 0.65, velocity: 0.78 },
+    highlightId: 'i09-autumn-leaves',
+    highlightTitle: '听波普即兴线条 · Cannonball Adderley《Autumn Leaves》',
+    pianoLabel: '听波普变化延伸和弦 (Alt Voicing)',
+    pianoMotif: [
+      { time: 0.0, notes: 'D2', timbre: 'acoustic_bass', duration: 0.38, velocity: 0.88 },
+      { time: 0.4, notes: 'Ab2', timbre: 'acoustic_bass', duration: 0.38, velocity: 0.84 },
+      { time: 0.8, notes: 'G2', timbre: 'acoustic_bass', duration: 0.38, velocity: 0.88 },
+      { time: 1.2, notes: 'C2', timbre: 'acoustic_bass', duration: 0.85, velocity: 0.9 },
+      { time: 0.02, notes: ['F3', 'A3', 'C4', 'E4'], timbre: 'piano', duration: 0.35, velocity: 0.78 },
+      { time: 0.42, notes: ['F3', 'Ab3', 'B3', 'Eb4'], timbre: 'piano', duration: 0.35, velocity: 0.82 },
+      { time: 0.82, notes: ['F3', 'Ab3', 'B3', 'E4'], timbre: 'piano', duration: 0.35, velocity: 0.82 },
+      { time: 1.22, notes: ['E3', 'G3', 'A3', 'D4'], timbre: 'piano', duration: 0.9, velocity: 0.8 },
     ],
   },
   {
@@ -126,17 +131,15 @@ const JAZZ_ERAS: EraNode[] = [
     dna: '放慢速度、收起尖锐棱角，不再频繁换和弦，而是停在一片多利亚调式色彩里慢慢呼吸，让音色本身说话。',
     keyFigures: 'Miles Davis · Bill Evans · Chet Baker',
     signatureAlbum: 'Miles Davis — Kind of Blue (1959)',
-    instruments: ['muted_trumpet', 'piano', 'acoustic_bass'],
-    motif: [
-      { time: 0.0, notes: 'D2', timbre: 'acoustic_bass', duration: 0.7, velocity: 0.82 },
-      { time: 0.76, notes: 'A2', timbre: 'acoustic_bass', duration: 0.7, velocity: 0.78 },
-      { time: 1.52, notes: 'D2', timbre: 'acoustic_bass', duration: 1.1, velocity: 0.84 },
-      // Iconic So What Dorian chord voicing (quartal harmony!)
-      { time: 0.18, notes: ['E3', 'A3', 'D4', 'G4', 'B4'], timbre: 'piano', duration: 0.52, velocity: 0.74 },
-      { time: 0.76, notes: ['D3', 'G3', 'C4', 'F4', 'A4'], timbre: 'piano', duration: 0.95, velocity: 0.72 },
-      { time: 0.44, notes: 'A4', timbre: 'muted_trumpet', duration: 0.45, velocity: 0.82 },
-      { time: 0.98, notes: 'F4', timbre: 'muted_trumpet', duration: 0.5, velocity: 0.8 },
-      { time: 1.56, notes: 'E4', timbre: 'muted_trumpet', duration: 1.0, velocity: 0.82 },
+    highlightId: 'i09-so-what',
+    highlightTitle: '地标原盘 · Miles Davis《So What》',
+    pianoLabel: '听著名的四度叠置 So What 钢琴和弦',
+    pianoMotif: [
+      { time: 0.0, notes: 'D2', timbre: 'acoustic_bass', duration: 0.75, velocity: 0.82 },
+      { time: 0.8, notes: 'A2', timbre: 'acoustic_bass', duration: 0.75, velocity: 0.78 },
+      { time: 1.6, notes: 'D2', timbre: 'acoustic_bass', duration: 1.1, velocity: 0.84 },
+      { time: 0.16, notes: ['E3', 'A3', 'D4', 'G4', 'B4'], timbre: 'piano', duration: 0.56, velocity: 0.76 },
+      { time: 0.78, notes: ['D3', 'G3', 'C4', 'F4', 'A4'], timbre: 'piano', duration: 1.05, velocity: 0.74 },
     ],
   },
   {
@@ -152,19 +155,18 @@ const JAZZ_ERAS: EraNode[] = [
     dna: '比咆哮爵士更接地气、更有肌肉感，钢琴和声厚重有力，鼓点推动强烈，铜管齐奏像点燃酒吧的火花。',
     keyFigures: 'Art Blakey · Horace Silver · Cannonball Adderley',
     signatureAlbum: "Art Blakey & The Jazz Messengers — Moanin'",
-    instruments: ['tenor_sax', 'piano', 'acoustic_bass'],
-    motif: [
-      { time: 0.0, notes: 'F2', timbre: 'acoustic_bass', duration: 0.42, velocity: 0.9 },
-      { time: 0.44, notes: 'Ab2', timbre: 'acoustic_bass', duration: 0.42, velocity: 0.86 },
-      { time: 0.88, notes: 'Bb2', timbre: 'acoustic_bass', duration: 0.42, velocity: 0.88 },
-      { time: 1.32, notes: 'C2', timbre: 'acoustic_bass', duration: 0.72, velocity: 0.92 },
-      { time: 0.02, notes: ['F3', 'Ab3', 'C4', 'Eb4'], timbre: 'piano', duration: 0.36, velocity: 0.84 },
-      { time: 0.46, notes: ['F3', 'A3', 'C4', 'Eb4'], timbre: 'piano', duration: 0.36, velocity: 0.86 },
-      { time: 0.92, notes: ['Eb3', 'G3', 'Bb3', 'D4'], timbre: 'piano', duration: 0.62, velocity: 0.84 },
-      { time: 0.16, notes: 'C4', timbre: 'tenor_sax', duration: 0.28, velocity: 0.88 },
-      { time: 0.48, notes: 'Eb4', timbre: 'tenor_sax', duration: 0.28, velocity: 0.92 },
-      { time: 0.82, notes: 'F4', timbre: 'tenor_sax', duration: 0.34, velocity: 0.94 },
-      { time: 1.24, notes: 'Ab4', timbre: 'tenor_sax', duration: 0.75, velocity: 0.9 },
+    highlightId: 'i09-moanin',
+    highlightTitle: "地标原盘 · Art Blakey《Moanin'》",
+    pianoLabel: '听福音布鲁斯厚重钢琴和弦',
+    pianoMotif: [
+      { time: 0.0, notes: 'F2', timbre: 'acoustic_bass', duration: 0.45, velocity: 0.9 },
+      { time: 0.48, notes: 'Ab2', timbre: 'acoustic_bass', duration: 0.45, velocity: 0.86 },
+      { time: 0.96, notes: 'Bb2', timbre: 'acoustic_bass', duration: 0.45, velocity: 0.88 },
+      { time: 1.44, notes: 'C2', timbre: 'acoustic_bass', duration: 0.8, velocity: 0.92 },
+      { time: 0.02, notes: ['F3', 'Ab3', 'C4', 'Eb4'], timbre: 'piano', duration: 0.4, velocity: 0.84 },
+      { time: 0.5, notes: ['F3', 'A3', 'C4', 'Eb4'], timbre: 'piano', duration: 0.4, velocity: 0.86 },
+      { time: 0.98, notes: ['Eb3', 'G3', 'Bb3', 'D4'], timbre: 'piano', duration: 0.42, velocity: 0.84 },
+      { time: 1.46, notes: ['F3', 'Ab3', 'C4', 'F4'], timbre: 'piano', duration: 0.85, velocity: 0.88 },
     ],
   },
   {
@@ -180,18 +182,16 @@ const JAZZ_ERAS: EraNode[] = [
     dna: '以持续低音或四音符咒语为核心，萨克斯在极高泛音区不断盘旋升腾，能量如海啸层层推进。',
     keyFigures: 'John Coltrane · Pharoah Sanders · Ornette Coleman',
     signatureAlbum: 'John Coltrane — A Love Supreme (1965)',
-    instruments: ['tenor_sax', 'acoustic_bass', 'piano'],
-    motif: [
-      // Four-note A Love Supreme pentatonic chant motif (F - Ab - F - Bb)
-      { time: 0.0, notes: 'F2', timbre: 'acoustic_bass', duration: 0.45, velocity: 0.92 },
-      { time: 0.48, notes: 'Ab2', timbre: 'acoustic_bass', duration: 0.4, velocity: 0.88 },
-      { time: 0.9, notes: 'F2', timbre: 'acoustic_bass', duration: 0.35, velocity: 0.88 },
-      { time: 1.28, notes: 'Bb2', timbre: 'acoustic_bass', duration: 0.9, velocity: 0.94 },
-      { time: 0.02, notes: 'F4', timbre: 'tenor_sax', duration: 0.42, velocity: 0.9 },
-      { time: 0.48, notes: 'Ab4', timbre: 'tenor_sax', duration: 0.38, velocity: 0.94 },
-      { time: 0.9, notes: 'F4', timbre: 'tenor_sax', duration: 0.32, velocity: 0.9 },
-      { time: 1.28, notes: 'Bb4', timbre: 'tenor_sax', duration: 0.95, velocity: 0.96 },
-      { time: 1.28, notes: ['F3', 'Bb3', 'Eb4', 'Ab4'], timbre: 'piano', duration: 0.95, velocity: 0.8 },
+    highlightId: 'i09-love-supreme',
+    highlightTitle: '地标原盘 · John Coltrane《A Love Supreme》',
+    pianoLabel: '听麦考伊·泰纳式五度持续低音与四度和弦',
+    pianoMotif: [
+      { time: 0.0, notes: 'F2', timbre: 'acoustic_bass', duration: 0.5, velocity: 0.92 },
+      { time: 0.52, notes: 'Ab2', timbre: 'acoustic_bass', duration: 0.42, velocity: 0.88 },
+      { time: 0.96, notes: 'F2', timbre: 'acoustic_bass', duration: 0.38, velocity: 0.88 },
+      { time: 1.36, notes: 'Bb2', timbre: 'acoustic_bass', duration: 0.95, velocity: 0.94 },
+      { time: 0.04, notes: ['F3', 'Bb3', 'Eb4', 'Ab4'], timbre: 'piano', duration: 0.85, velocity: 0.82 },
+      { time: 1.36, notes: ['G3', 'C4', 'F4', 'Bb4'], timbre: 'piano', duration: 1.05, velocity: 0.86 },
     ],
   },
   {
@@ -203,22 +203,20 @@ const JAZZ_ERAS: EraNode[] = [
     y: 48,
     mood: 'chill',
     color: '#1D7A8C',
-    entryPitch: '跨界拥抱奇数拍、灵魂乐、嘻哈与室内乐色彩，属于今天的城市爵士。',
-    dna: '把传统摇摆切分打散成更现代的碎拍与五拍律动，颤音琴、原声钢琴与萨克斯编织出冷冽而丰富的电影感。',
-    keyFigures: 'Herbie Hancock · Robert Glasper · Kamasi Washington',
-    signatureAlbum: 'Herbie Hancock — Head Hunters / Brad Mehldau Trio',
-    instruments: ['vibraphone', 'piano', 'acoustic_bass'],
-    motif: [
-      { time: 0.0, notes: 'E2', timbre: 'acoustic_bass', duration: 0.55, velocity: 0.86 },
-      { time: 0.62, notes: 'B2', timbre: 'acoustic_bass', duration: 0.45, velocity: 0.82 },
-      { time: 1.12, notes: 'A2', timbre: 'acoustic_bass', duration: 0.75, velocity: 0.86 },
-      { time: 0.0, notes: ['E3', 'G3', 'B3', 'F#4'], timbre: 'piano', duration: 0.62, velocity: 0.76 },
-      { time: 0.66, notes: ['D3', 'F#3', 'A3', 'E4'], timbre: 'piano', duration: 0.62, velocity: 0.74 },
-      { time: 1.32, notes: ['C3', 'E3', 'G3', 'B3', 'D4'], timbre: 'piano', duration: 0.9, velocity: 0.78 },
-      { time: 0.14, notes: 'B4', timbre: 'vibraphone', duration: 0.35, velocity: 0.82 },
-      { time: 0.52, notes: 'F#5', timbre: 'vibraphone', duration: 0.42, velocity: 0.86 },
-      { time: 1.02, notes: 'E5', timbre: 'vibraphone', duration: 0.42, velocity: 0.84 },
-      { time: 1.48, notes: 'D5', timbre: 'vibraphone', duration: 0.85, velocity: 0.82 },
+    entryPitch: '跨界拥抱奇数拍、波萨诺瓦、灵魂乐与室内乐色彩，属于今天的城市爵士。',
+    dna: '把传统摇摆切分打散成更松弛的拉丁切分或现代碎拍，原声钢琴与人声编织出清澈温暖的电影感。',
+    keyFigures: 'Stan Getz · Herbie Hancock · Robert Glasper',
+    signatureAlbum: 'Getz/Gilberto / Brad Mehldau Trio',
+    highlightId: 'i09-ipanema',
+    highlightTitle: '跨界原盘 · Getz & Gilberto《The Girl from Ipanema》',
+    pianoLabel: '听温暖现代十一和弦与舒展低音',
+    pianoMotif: [
+      { time: 0.0, notes: 'F2', timbre: 'acoustic_bass', duration: 0.65, velocity: 0.84 },
+      { time: 0.72, notes: 'G2', timbre: 'acoustic_bass', duration: 0.65, velocity: 0.82 },
+      { time: 1.44, notes: 'C2', timbre: 'acoustic_bass', duration: 1.0, velocity: 0.86 },
+      { time: 0.02, notes: ['E3', 'G3', 'A3', 'C4', 'D4'], timbre: 'piano', duration: 0.65, velocity: 0.76 },
+      { time: 0.74, notes: ['F3', 'A3', 'B3', 'E4'], timbre: 'piano', duration: 0.65, velocity: 0.76 },
+      { time: 1.46, notes: ['E3', 'G3', 'B3', 'D4', 'G4'], timbre: 'piano', duration: 1.1, velocity: 0.78 },
     ],
   },
 ];
@@ -233,35 +231,33 @@ const MOOD_FILTERS: Array<{ id: 'all' | 'chill' | 'groove' | 'deep'; label: stri
 export default function JazzEraScatter() {
   const audio = useStore(audioState);
   const [selectedId, setSelectedId] = useState<string>('cool-modal');
-  const [moodFilter, setMoodFilter] = useState<'all' | 'chill' | 'groove' | 'deep'>('all');
   const [loadingId, setLoadingId] = useState<string | null>(null);
+  const [moodFilter, setMoodFilter] = useState<'all' | 'chill' | 'groove' | 'deep'>('all');
 
   const activeEra = JAZZ_ERAS.find((e) => e.id === selectedId) ?? JAZZ_ERAS[3];
   const isPlayingEra = audio.isPlaying && audio.activeSourceId === `issue09-era-${activeEra.id}`;
 
-  const playEraMotif = async (era: EraNode) => {
-    setSelectedId(era.id);
+  const playEraPiano = async (era: EraNode) => {
     setLoadingId(era.id);
     await ensureAudioUnlocked();
-    await preloadInstruments(era.instruments, 12000);
+    await preloadInstruments(['piano', 'acoustic_bass'], 12000);
     setLoadingId(null);
 
     activateSource(
       `issue09-era-${era.id}`,
       {
-        label: `流派原声坐标 · ${era.name} (${era.years})`,
+        label: `施坦威钢琴与贝斯和声演示 · ${era.name}`,
         emotion: era.enName,
         color: era.color,
       },
-      2700
+      2600
     );
 
-    era.motif.forEach((ev) => {
+    era.pianoMotif.forEach((ev) => {
       playToneVoice(ev.notes, ev.timbre, ev.time, ev.duration * 1.18, ev.velocity);
     });
   };
 
-  // Map 0..100 coordinates into SVG viewBox (560 x 360)
   const toSvgX = (x: number) => 64 + (x / 100) * 432;
   const toSvgY = (y: number) => 304 - (y / 100) * 248;
 
@@ -278,7 +274,7 @@ export default function JazzEraScatter() {
             七大爵士流派双轴坐标地图
           </h3>
           <p className="text-xs sm:text-sm text-[#F3EFE6]/72 mt-1.5 max-w-2xl">
-            横轴衡量从摇摆律动到自由实验的距离，纵轴衡量从轻松入耳到高密度烧脑的浓度。点选任意坐标点，直接听该流派最具辨识度的原声乐句。
+            横轴衡量从摇摆律动到自由实验的距离，纵轴衡量从轻松入耳到高密度烧脑的浓度。点选任意坐标点，直接试听对应流派的真实历史原盘与施坦威和声色彩。
           </p>
         </div>
 
@@ -309,17 +305,14 @@ export default function JazzEraScatter() {
             role="img"
             aria-label="七大爵士流派双轴坐标图"
           >
-            {/* Soft Quadrant Tints (No harsh Swiss grid) */}
             <rect x="64" y="56" width="216" height="124" rx="14" fill="#C43E2F" opacity="0.08" />
             <rect x="280" y="56" width="216" height="124" rx="14" fill="#9B3D6B" opacity="0.1" />
             <rect x="64" y="180" width="216" height="124" rx="14" fill="#F2B449" opacity="0.09" />
             <rect x="280" y="180" width="216" height="124" rx="14" fill="#2B6CE6" opacity="0.1" />
 
-            {/* Subtle Center Axes */}
             <line x1="64" y1="180" x2="496" y2="180" stroke="#F3EFE6" strokeOpacity="0.18" strokeDasharray="4 6" />
             <line x1="280" y1="56" x2="280" y2="304" stroke="#F3EFE6" strokeOpacity="0.18" strokeDasharray="4 6" />
 
-            {/* Axis Labels */}
             <text x="64" y="336" fill="#F2B449" fontSize="11" fontWeight="700" fontFamily="monospace">
               ← 摇摆律动 GROOVE
             </text>
@@ -333,7 +326,6 @@ export default function JazzEraScatter() {
               ▼ 轻松入耳 ACCESSIBLE
             </text>
 
-            {/* Historical Evolution Path */}
             <polyline
               fill="none"
               stroke="#F3EFE6"
@@ -343,7 +335,6 @@ export default function JazzEraScatter() {
               points={JAZZ_ERAS.map((e) => `${toSvgX(e.x)},${toSvgY(e.y)}`).join(' ')}
             />
 
-            {/* Interactive Era Dots */}
             {JAZZ_ERAS.map((era) => {
               const cx = toSvgX(era.x);
               const cy = toSvgY(era.y);
@@ -354,13 +345,11 @@ export default function JazzEraScatter() {
               return (
                 <g
                   key={era.id}
-                  onClick={() => void playEraMotif(era)}
+                  onClick={() => setSelectedId(era.id)}
                   className="cursor-pointer"
                   opacity={isHighlighted ? 1 : 0.25}
                 >
-                  {isSelected && (
-                    <circle cx={cx} cy={cy} r="22" fill={era.color} opacity="0.28" />
-                  )}
+                  {isSelected && <circle cx={cx} cy={cy} r="22" fill={era.color} opacity="0.28" />}
                   <circle
                     cx={cx}
                     cy={cy}
@@ -392,11 +381,9 @@ export default function JazzEraScatter() {
                 <button
                   key={era.id}
                   type="button"
-                  onClick={() => void playEraMotif(era)}
+                  onClick={() => setSelectedId(era.id)}
                   className={`tactile-btn touch-manipulation px-2.5 py-1 rounded-full text-[11px] font-bold transition-all ${
-                    selected
-                      ? 'bg-[#F3EFE6] text-[#141416]'
-                      : 'bg-white/7 text-[#F3EFE6]/78 hover:bg-white/14'
+                    selected ? 'bg-[#F3EFE6] text-[#141416]' : 'bg-white/7 text-[#F3EFE6]/78 hover:bg-white/14'
                   }`}
                 >
                   <span
@@ -410,9 +397,9 @@ export default function JazzEraScatter() {
           </div>
         </div>
 
-        {/* Right Detail Dossier Card */}
+        {/* Right Detail Dossier Card + Real Studio Master Player */}
         <div
-          className="lg:col-span-5 rounded-3xl p-5 sm:p-6 flex flex-col justify-between"
+          className="lg:col-span-5 rounded-3xl p-5 sm:p-6 flex flex-col justify-between gap-4"
           style={{
             background: `linear-gradient(155deg, ${activeEra.color}2E 0%, rgba(20, 20, 22, 0.92) 100%)`,
           }}
@@ -461,11 +448,9 @@ export default function JazzEraScatter() {
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm leading-relaxed text-[#F3EFE6]/85 mb-4">
-              {activeEra.dna}
-            </p>
+            <p className="text-xs sm:text-sm leading-relaxed text-[#F3EFE6]/85 mb-4">{activeEra.dna}</p>
 
-            <div className="rounded-2xl bg-black/35 p-3.5 space-y-1.5 text-xs mb-5">
+            <div className="rounded-2xl bg-black/35 p-3.5 space-y-1.5 text-xs">
               <div>
                 <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#F3EFE6]/50 block">
                   代表人物
@@ -481,24 +466,34 @@ export default function JazzEraScatter() {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => void playEraMotif(activeEra)}
-            className="tactile-btn touch-manipulation w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-extrabold text-xs sm:text-sm text-white shadow-lg"
-            style={{ backgroundColor: activeEra.color }}
-          >
-            {loadingId === activeEra.id ? (
-              <>
-                <Loader2 className="w-4 h-4 animate-spin" />
-                <span>加载原声采样...</span>
-              </>
-            ) : (
-              <>
-                {isPlayingEra ? <Sparkles className="w-4 h-4" /> : <Play className="w-4 h-4 fill-current" />}
-                <span>听「{activeEra.name}」原声招牌乐句</span>
-              </>
-            )}
-          </button>
+          <div className="space-y-2.5">
+            <RealHighlightPlayer
+              key={activeEra.id}
+              trackId={activeEra.highlightId}
+              title={activeEra.highlightTitle}
+              subtitle="真实历史录音室原盘 30s 高光"
+              accentColor={activeEra.color}
+              compact
+            />
+
+            <button
+              type="button"
+              onClick={() => void playEraPiano(activeEra)}
+              className="tactile-btn touch-manipulation w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full font-bold text-xs text-[#F3EFE6] bg-white/10 hover:bg-white/18"
+            >
+              {loadingId === activeEra.id ? (
+                <>
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <span>加载施坦威钢琴采样...</span>
+                </>
+              ) : (
+                <>
+                  {isPlayingEra ? <Sparkles className="w-3.5 h-3.5 text-[#F2B449]" /> : <Play className="w-3.5 h-3.5 fill-current" />}
+                  <span>{activeEra.pianoLabel}</span>
+                </>
+              )}
+            </button>
+          </div>
         </div>
       </div>
     </div>

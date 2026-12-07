@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, Circle, ExternalLink, Headphones, Volume2, Loader2, Compass } from 'lucide-react';
+import { CheckCircle2, Circle, Volume2, Loader2, Compass } from 'lucide-react';
 import {
   ensureAudioUnlocked,
   preloadInstruments,
@@ -7,9 +7,12 @@ import {
   activateSource,
   type TimbreType,
 } from '../../lib/audioEngine';
+import type { RealHighlightId } from '../../lib/realHighlights';
+import RealHighlightPlayer from '../RealHighlightPlayer';
 
 interface RecordingItem {
   id: string;
+  highlightId: RealHighlightId;
   genreTag: string;
   moodKey: string;
   moodLabel: string;
@@ -29,6 +32,7 @@ interface RecordingItem {
 const ARCHIVE_RECORDS: RecordingItem[] = [
   {
     id: 'bach-cello-1',
+    highlightId: 'i05-bach-cello',
     genreTag: '独奏 · SOLO',
     moodKey: 'midnight',
     moodLabel: '深夜独处',
@@ -50,6 +54,7 @@ const ARCHIVE_RECORDS: RecordingItem[] = [
   },
   {
     id: 'schubert-trio-2',
+    highlightId: 'i05-schubert-trio',
     genreTag: '钢琴三重奏 · TRIO',
     moodKey: 'rainy-study',
     moodLabel: '雨夜漫步',
@@ -71,6 +76,7 @@ const ARCHIVE_RECORDS: RecordingItem[] = [
   },
   {
     id: 'beethoven-op131',
+    highlightId: 'i05-haydn-lark',
     genreTag: '弦乐四重奏 · QUARTET',
     moodKey: 'deep-thought',
     moodLabel: '书房思辨',
@@ -92,6 +98,7 @@ const ARCHIVE_RECORDS: RecordingItem[] = [
   },
   {
     id: 'mendelssohn-vc',
+    highlightId: 'i05-mendelssohn-vc',
     genreTag: '协奏曲 · CONCERTO',
     moodKey: 'breakthrough',
     moodLabel: '逆风破局',
@@ -113,6 +120,7 @@ const ARCHIVE_RECORDS: RecordingItem[] = [
   },
   {
     id: 'dvorak-sym9',
+    highlightId: 'i05-dvorak-sym9',
     genreTag: '交响曲 · SYMPHONY',
     moodKey: 'epic',
     moodLabel: '震撼史诗',
@@ -134,6 +142,7 @@ const ARCHIVE_RECORDS: RecordingItem[] = [
   },
   {
     id: 'mozart-figaro',
+    highlightId: 'i05-figaro-overture',
     genreTag: '歌剧 · OPERA',
     moodKey: 'drama',
     moodLabel: '沉浸看剧',
@@ -261,7 +270,7 @@ export default function GenreDecisionArchive() {
         </div>
 
         {/* Matched Spotlight Card */}
-        <div className="rounded-[1.8rem] bg-[#F4EFE6] text-[#1D2230] p-5 sm:p-7">
+        <div className="rounded-[1.8rem] bg-[#F4EFE6] text-[#1D2230] p-5 sm:p-7 space-y-5">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <div className="flex flex-wrap items-center gap-2">
@@ -286,44 +295,29 @@ export default function GenreDecisionArchive() {
               </p>
             </div>
 
-            <div className="flex flex-col gap-2 shrink-0 w-full sm:w-auto">
-              <button
-                type="button"
-                onClick={() => void playPreview(matched)}
-                disabled={loadingId === matched.id}
-                className="tactile-btn touch-manipulation inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#1E2638] text-[#F4EFE6] hover:bg-[#8F262E] text-xs font-extrabold cursor-pointer transition-colors"
-              >
-                {loadingId === matched.id ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                ) : (
-                  <Volume2 className="w-3.5 h-3.5 text-[#D9A75A]" />
-                )}
-                <span>试听该编制原声织体</span>
-              </button>
-
-              <div className="flex gap-2">
-                <a
-                  href={matched.bilibiliUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 sm:flex-initial tactile-btn inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-[#8F262E] text-[#F4EFE6] text-xs font-bold"
-                >
-                  <Headphones className="w-3.5 h-3.5" />
-                  <span>B站实听</span>
-                  <ExternalLink className="w-3 h-3 opacity-75" />
-                </a>
-                <a
-                  href={matched.youtubeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 sm:flex-initial tactile-btn inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full bg-[#1D2230]/12 text-[#1D2230] hover:bg-[#1D2230]/20 text-xs font-bold"
-                >
-                  <span>YouTube</span>
-                  <ExternalLink className="w-3 h-3 opacity-75" />
-                </a>
-              </div>
-            </div>
+            <button
+              type="button"
+              onClick={() => void playPreview(matched)}
+              disabled={loadingId === matched.id}
+              className="tactile-btn touch-manipulation shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#1E2638] text-[#F4EFE6] hover:bg-[#8F262E] text-xs font-extrabold cursor-pointer transition-colors"
+            >
+              {loadingId === matched.id ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <Volume2 className="w-3.5 h-3.5 text-[#D9A75A]" />
+              )}
+              <span>试听该编制原声织体</span>
+            </button>
           </div>
+
+          <RealHighlightPlayer
+            key={matched.id}
+            trackId={matched.highlightId}
+            title={matched.work}
+            accentColor={matched.accent}
+            bilibiliUrl={matched.bilibiliUrl}
+            youtubeUrl={matched.youtubeUrl}
+          />
         </div>
       </div>
 
@@ -387,11 +381,11 @@ export default function GenreDecisionArchive() {
                 {rec.listenGuide}
               </p>
 
-              <div className="mt-4 pt-3 border-t border-current/12 flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono-tech text-[11px] font-bold opacity-75">
-                  {rec.timestamp}
-                </span>
-                <div className="flex items-center gap-2">
+              <div className="mt-4 pt-3 border-t border-current/12 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono-tech text-[11px] font-bold opacity-75">
+                    {rec.timestamp}
+                  </span>
                   <button
                     type="button"
                     onClick={() => void playPreview(rec)}
@@ -402,31 +396,18 @@ export default function GenreDecisionArchive() {
                     }`}
                   >
                     <Volume2 className="w-3 h-3" />
-                    <span>音色</span>
+                    <span>织体音色</span>
                   </button>
-                  <a
-                    href={rec.bilibiliUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="tactile-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#8F262E] text-[#F4EFE6] text-[11px] font-bold"
-                  >
-                    <span>B站</span>
-                    <ExternalLink className="w-2.5 h-2.5" />
-                  </a>
-                  <a
-                    href={rec.youtubeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`tactile-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold ${
-                      done
-                        ? 'bg-[#1D2230] text-[#F4EFE6]'
-                        : 'bg-[#F4EFE6] text-[#171717]'
-                    }`}
-                  >
-                    <span>YT</span>
-                    <ExternalLink className="w-2.5 h-2.5" />
-                  </a>
                 </div>
+
+                <RealHighlightPlayer
+                  trackId={rec.highlightId}
+                  title={rec.work}
+                  compact
+                  accentColor={rec.accent}
+                  bilibiliUrl={rec.bilibiliUrl}
+                  youtubeUrl={rec.youtubeUrl}
+                />
               </div>
             </div>
           );

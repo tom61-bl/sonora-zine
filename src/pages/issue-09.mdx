@@ -9,6 +9,7 @@ bodyBg: 'bg-[#0E1F40] text-[#F3EFE6]'
 import JazzSessionTimeline, { JazzCoverSampler } from '../components/issue09/JazzSessionTimeline';
 import JazzEraScatter from '../components/issue09/JazzEraScatter';
 import StandardVersionDeck from '../components/issue09/StandardVersionDeck';
+import RealHighlightPlayer from '../components/RealHighlightPlayer';
 
 {/* ==================== COVER: BLUE NOTE RECORDS GRAPHIC COLLAGE ==================== */}
 <section
@@ -178,6 +179,17 @@ import StandardVersionDeck from '../components/issue09/StandardVersionDeck';
     </div>
 
     <JazzSessionTimeline client:visible />
+
+    <div class="mt-6">
+      <RealHighlightPlayer
+        client:visible
+        trackId="i09-so-what"
+        title="现场原盘对照 · Miles Davis《So What》"
+        subtitle="1959 录音室实录 · 听贝斯立住主题、钢琴与铜管如何一问一答"
+        accentColor="#2B6CE6"
+        compact
+      />
+    </div>
   </div>
 </section>
 
@@ -215,6 +227,25 @@ import StandardVersionDeck from '../components/issue09/StandardVersionDeck';
     </div>
 
     <JazzEraScatter client:visible />
+
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+      <RealHighlightPlayer
+        client:visible
+        trackId="i09-moanin"
+        title="硬波普原盘 · Art Blakey《Moanin'》"
+        subtitle="蓝音唱片标志性灵魂摇摆 · 听钢琴与铜管的炽热呼应"
+        accentColor="#D98A2B"
+        compact
+      />
+      <RealHighlightPlayer
+        client:visible
+        trackId="i09-my-favorite-things"
+        title="调式与精神风暴 · John Coltrane《My Favorite Things》"
+        subtitle="1961 经典高音萨克斯 · 把音乐剧小调改造成催眠式东方旋涡"
+        accentColor="#9B3D6B"
+        compact
+      />
+    </div>
   </div>
 </section>
 
@@ -288,6 +319,25 @@ import StandardVersionDeck from '../components/issue09/StandardVersionDeck';
     </div>
 
     {/* Editorial Callout: Reading Musician Eye-Contact */}
+    <div class="mb-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+      <RealHighlightPlayer
+        client:visible
+        trackId="i09-take-five"
+        title="五拍子摇摆奇观 · Dave Brubeck Quartet《Take Five》"
+        subtitle="听叮叮镲与钢琴如何在五拍循环里保持丝滑摇摆"
+        accentColor="#D98A2B"
+        compact
+      />
+      <RealHighlightPlayer
+        client:visible
+        trackId="i09-waltz-debby"
+        title="三方对话巅峰 · Bill Evans Trio《Waltz for Debby》"
+        subtitle="纽约前卫村现场实录 · 听贝斯如何挣脱伴奏与钢琴平等交谈"
+        accentColor="#1D7A8C"
+        compact
+      />
+    </div>
+
     <div class="rounded-[2rem] bg-[#F3EFE6] text-[#141416] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div class="max-w-2xl">
         <div class="font-mono-tech text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#13346E] mb-2">

@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, Circle, ExternalLink, Disc3, Compass } from 'lucide-react';
+import { CheckCircle2, Circle, Disc3, Compass } from 'lucide-react';
+import RealHighlightPlayer from '../RealHighlightPlayer';
+import type { RealHighlightId } from '../../lib/realHighlights';
 
 interface ConductorSchool {
   id: string;
@@ -81,6 +83,7 @@ const CONDUCTORS: ConductorSchool[] = [
 
 interface CanonicalRecording {
   id: string;
+  highlightId: RealHighlightId;
   work: string;
   movement: string;
   performers: string;
@@ -93,9 +96,10 @@ interface CanonicalRecording {
 const RECORDINGS: CanonicalRecording[] = [
   {
     id: 'rec-eroica',
+    highlightId: 'i08-eroica',
     work: '第三交响曲·英雄 Op.55',
     movement: '第一乐章 有活力的快板',
-    performers: '奥托·克伦佩勒 / 爱乐乐团 · 或 克劳迪奥·阿巴多 / 柏林爱乐',
+    performers: '克劳迪奥·阿巴多 / 维也纳爱乐 · 或 奥托·克伦佩勒 / 爱乐乐团',
     timestampCue: '00:00 两记降 E 重锤 → 00:14 升 C 异音暗礁 → 08:30 展开部不协和音墙',
     note: '克伦佩勒版像花岗岩雕像般冷峻巍峨，阿巴多版则在凌厉的室内乐对话中透出耀眼光泽。',
     bilibiliUrl: 'https://search.bilibili.com/all?keyword=%E8%B4%9D%E5%A4%9A%E8%8A%AC+%E7%AC%AC%E4%B8%89%E4%BA%A4%E5%93%8D%E6%9B%B2+%E5%85%8B%E4%BC%A6%E4%BD%A9%E5%8B%92+%E9%98%BF%E5%B7%B4%E5%A4%9A',
@@ -103,6 +107,7 @@ const RECORDINGS: CanonicalRecording[] = [
   },
   {
     id: 'rec-sym7',
+    highlightId: 'i08-sym7-kleiber',
     work: '第七交响曲 Op.92',
     movement: '第二乐章 小快板',
     performers: '卡洛斯·克莱伯 / 维也纳爱乐乐团',
@@ -113,9 +118,10 @@ const RECORDINGS: CanonicalRecording[] = [
   },
   {
     id: 'rec-sym9',
+    highlightId: 'i08-sym9-ode',
     work: '第九交响曲·合唱 Op.125',
     movement: '第四乐章 欢乐颂终曲',
-    performers: '富特文格勒 1951 拜罗伊特版 vs 伯恩斯坦 1989 柏林墙版',
+    performers: '卡拉扬 / 柏林爱乐 · 另荐 富特文格勒 1951 拜罗伊特 vs 伯恩斯坦 1989 柏林墙',
     timestampCue: '00:00 恐怖不协和音裂开 → 02:45 大提琴低语欢乐颂 → 06:50 男中音破壁开唱',
     note: '两份跨越三十八年的历史现场：富特文格勒在战后废墟里燃起宗教般的悲怆烈火，伯恩斯坦在柏林墙倒塌之夜把歌词中的欢乐改唱成自由。',
     bilibiliUrl: 'https://search.bilibili.com/all?keyword=%E5%AF%8C%E7%89%B9%E6%96%87%E6%A0%BC%E5%8B%92+1951+%E8%B4%9D%E4%B9%9D+%E4%BC%AF%E6%81%A9%E6%96%AF%E5%9D%A6+1989',
@@ -123,9 +129,10 @@ const RECORDINGS: CanonicalRecording[] = [
   },
   {
     id: 'rec-op111',
+    highlightId: 'i08-op111-arietta',
     work: '第 32 号钢琴奏鸣曲 Op.111',
     movement: '第二乐章 阿里埃塔与变奏',
-    performers: '安德拉斯·席夫 / 毛里齐奥·波利尼',
+    performers: '毛里齐奥·波利尼 · 或 安德拉斯·席夫',
     timestampCue: '00:00 朴素 C 大调圣咏 → 06:20 第三变奏爵士布吉乌吉切分 → 13:10 高音区无尽星光颤音',
     note: '一八二二年的耳聋老人竟然在第三变奏里写出了比爵士乐早一百年的摇摆切分，随后在漫长颤音里抵达时间的尽头。',
     bilibiliUrl: 'https://search.bilibili.com/all?keyword=%E8%B4%9D%E5%A4%9A%E8%8A%AC+Op.111+%E5%B8%AD%E5%A4%AB+%E6%B3%A2%E5%88%A9%E5%B0%BC',
@@ -133,11 +140,12 @@ const RECORDINGS: CanonicalRecording[] = [
   },
   {
     id: 'rec-op132',
+    highlightId: 'i08-op132-quartet',
     work: '第 15 号弦乐四重奏 Op.132',
     movement: '第三乐章 神圣感恩之歌',
-    performers: '意大利四重奏团 Quartetto Italiano',
+    performers: '布罗茨基四重奏 / 意大利四重奏团 Quartetto Italiano',
     timestampCue: '00:00 利底亚调式缓慢圣咏 → 03:35 D 大调重获新生般的温暖舞步 → 11:40 灵魂彻底释怀',
-    note: '意大利四重奏团的音色纯净如教堂清晨的微光，没有刻意炫技，只有经历生死之后的绝对宁静。',
+    note: '音色纯净如教堂清晨的微光，没有刻意炫技，只有经历生死之后的绝对宁静。',
     bilibiliUrl: 'https://search.bilibili.com/all?keyword=%E6%84%8F%E5%A4%A7%E5%88%A9%E5%9B%9B%E9%87%8D%E5%A5%8F+%E8%B4%9D%E5%A4%9A%E8%8A%AC+Op.132+%E7%A5%9E%E5%9C%A3%E6%84%9F%E6%81%A9%E4%B9%8B%E6%AD%8C',
     youtubeUrl: 'https://www.youtube.com/results?search_query=Quartetto+Italiano+Beethoven+Op+132+Heiliger+Dankgesang',
   },
@@ -360,7 +368,7 @@ export default function ConductorSchoolMap() {
                   done ? 'bg-[#231F20] text-[#F5EFE6]' : 'bg-[#F8F3EA] text-[#1D191A]'
                 }`}
               >
-                <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                <div className="space-y-3.5">
                   <div className="flex items-start gap-3">
                     <button
                       type="button"
@@ -375,7 +383,7 @@ export default function ConductorSchoolMap() {
                       )}
                     </button>
 
-                    <div className="space-y-1.5">
+                    <div className="space-y-1.5 min-w-0 flex-1">
                       <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
                         <h4 className="font-editorial font-black text-lg sm:text-xl">
                           {rec.work}
@@ -417,33 +425,14 @@ export default function ConductorSchoolMap() {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap md:flex-col gap-2 shrink-0 pl-9 md:pl-0">
-                    <a
-                      href={rec.bilibiliUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-colors ${
-                        done
-                          ? 'bg-[#9E2E1D] hover:bg-[#B53822] text-white'
-                          : 'bg-[#231F20] hover:bg-[#9E2E1D] text-[#F6F0E4]'
-                      }`}
-                    >
-                      <span>B站实录</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                    <a
-                      href={rec.youtubeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-colors ${
-                        done
-                          ? 'bg-white/12 hover:bg-white/20 text-[#F6F0E4]'
-                          : 'bg-[#231F20]/10 hover:bg-[#231F20]/20 text-[#1D191A]'
-                      }`}
-                    >
-                      <span>YouTube</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
+                  <div className="pl-0 sm:pl-9">
+                    <RealHighlightPlayer
+                      trackId={rec.highlightId}
+                      title={`${rec.work} · ${rec.movement}`}
+                      accentColor="#E6B86A"
+                      bilibiliUrl={rec.bilibiliUrl}
+                      youtubeUrl={rec.youtubeUrl}
+                    />
                   </div>
                 </div>
               </div>
