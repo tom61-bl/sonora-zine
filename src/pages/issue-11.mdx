@@ -1,0 +1,316 @@
+---
+layout: ../layouts/MagazineLayout.astro
+title: 'SONORA 《声色志》· ISSUE 11：电影配乐——银幕背后的隐形导演'
+description: '电影配乐通识特刊：以 12 首跨题材跨时期官方电影原声实录为线索，拆解电影配乐是什么、四大听觉技法、五代宗师谱系与为什么好配乐能重写银幕心理。'
+activeIssue: '11'
+bodyBg: 'bg-[#141414] text-[#F8F5EE]'
+---
+
+import {
+  FilmCoverSampler,
+  RainSceneLab,
+  FilmScoreToolkit,
+  FilmComposersAtlas,
+  FilmTracksWall,
+} from '../components/issue11/FilmScoreVisuals';
+import FilmScoreQuizAndArchive from '../components/issue11/FilmScoreQuizAndArchive';
+
+{/* ==================== COVER: 35MM FILM STRIP × DARKROOM COLOR-BLOCK COLLAGE ==================== */}
+<section
+  id="cover"
+  class="relative overflow-x-clip bg-[#141414] text-[#F8F5EE] pt-24 pb-20 sm:pt-28 sm:pb-28 px-4 sm:px-8 border-b-4 border-[#FFB703]"
+>
+  {/* Darkroom Bold Color Blobs */}
+  <div
+    class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 sm:w-[27rem] sm:h-[27rem] rounded-full bg-[#E63946] opacity-90"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none absolute -bottom-24 -left-20 w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-[#00A8E8] opacity-85"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none hidden md:block absolute top-40 right-52 w-24 h-48 rounded-full bg-[#FFB703] rotate-12 border-2 border-[#141414]"
+    aria-hidden="true"
+  />
+
+  <div class="max-w-6xl mx-auto relative z-10">
+    {/* 35mm Sprocket Strip Badges */}
+    <div class="flex flex-wrap items-center gap-2 mb-6">
+      <span class="px-3.5 py-1 rounded-full bg-[#FFB703] text-[#141414] font-mono-tech text-xs font-extrabold tracking-widest">
+        SONORA ZINE · ISSUE 11
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-[#E63946] text-white border-2 border-[#F8F5EE] font-mono-tech text-xs font-extrabold -rotate-2">
+        FILM SCORE SPECIAL
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-[#00A8E8] text-[#141414] border-2 border-[#141414] font-mono-tech text-xs font-extrabold rotate-1">
+        12 OFFICIAL OST REELS
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      {/* Left: Giant Bleeding Typography + Lead + 4-Track Sampler */}
+      <div class="lg:col-span-7">
+        <div class="font-display font-extrabold text-[14vw] sm:text-[7rem] leading-[0.86] tracking-tighter text-[#F8F5EE]/12 select-none">
+          CINEMA OST
+        </div>
+        <h1 class="font-editorial font-black text-5xl sm:text-7xl leading-[1.08] -mt-4 sm:-mt-8 relative z-10 text-[#F8F5EE]">
+          银幕背后的<br />隐形导演<span class="text-[#FFB703]">·</span>11
+        </h1>
+        <p class="mt-4 inline-block bg-[#FFB703] text-[#141414] border-2 border-[#141414] shadow-[5px_5px_0_#E63946] px-4 py-2 rounded-2xl font-extrabold text-sm sm:text-lg -rotate-1">
+          从 1966 到 2023 · 听懂电影配乐如何悄悄操控你的心跳与眼泪
+        </p>
+
+        <div class="mt-6 bg-[#F8F5EE] text-[#141414] rounded-[2rem] p-5 sm:p-6 border-2 border-[#141414] shadow-[7px_7px_0_#00A8E8] text-sm sm:text-base leading-relaxed space-y-3">
+          <p>
+            把任何一部经典电影按下静音，太空战舰立刻变回塑料模型，雨巷告别只剩两张面无表情的脸。镜头负责告诉眼睛发生了什么，配乐则绕过理性判断，直接向大脑下达情绪指令。
+          </p>
+          <p>
+            这期特刊收录横跨六十年的 12 首官方电影原声实录，涵盖科幻史诗、历史悲歌、经典黑帮、东方文艺与奇幻动画。戴上耳机，先从封面四轨胶片开始听。
+          </p>
+        </div>
+
+        <FilmCoverSampler client:load />
+      </div>
+
+      {/* Right: Clapperboard × 35mm Reel Navigation Collage */}
+      <div class="lg:col-span-5">
+        <div class="bg-[#F8F5EE] text-[#141414] rounded-[2.2rem] overflow-hidden border-2 border-[#141414] shadow-[10px_10px_0_#FFB703] rotate-1">
+          {/* Clapperboard Striped Top Bar */}
+          <div class="bg-[#141414] text-[#F8F5EE] px-5 py-3 flex items-center justify-between border-b-4 border-[#FFB703]">
+            <span class="font-mono-tech text-xs font-extrabold tracking-widest text-[#FFB703]">
+              SLATE 11 · FILM SCORE GUIDE
+            </span>
+            <span class="font-mono-tech text-xs font-bold text-[#F8F5EE]/70">35MM · 24FPS</span>
+          </div>
+
+          <div class="p-6 space-y-3.5">
+            <div class="grid grid-cols-3 gap-2 pb-3 border-b-2 border-dashed border-[#141414]/25 font-mono-tech text-[11px]">
+              <div>
+                <div class="text-[#141414]/50">ROLL</div>
+                <div class="font-extrabold">12 OST</div>
+              </div>
+              <div>
+                <div class="text-[#141414]/50">ERAS</div>
+                <div class="font-extrabold">1966–2023</div>
+              </div>
+              <div>
+                <div class="text-[#141414]/50">AUDIO</div>
+                <div class="font-extrabold text-[#E63946]">100% REAL</div>
+              </div>
+            </div>
+
+            <a
+              href="#f-what"
+              class="block p-3.5 rounded-2xl bg-[#FFB703] text-[#141414] border-2 border-[#141414] shadow-[4px_4px_0_#141414] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] font-extrabold opacity-80">SCENE 01 · 是什么 & 为什么要听</div>
+              <div class="font-editorial font-black text-xl mt-0.5">同一场雨夜，三种心理反转</div>
+            </a>
+
+            <a
+              href="#f-toolkit"
+              class="block p-3.5 rounded-2xl bg-[#00A8E8] text-[#141414] border-2 border-[#141414] shadow-[4px_4px_0_#141414] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] font-extrabold opacity-80">SCENE 02 · 怎么听</div>
+              <div class="font-editorial font-black text-xl mt-0.5">电影配乐四大听觉技法</div>
+            </a>
+
+            <a
+              href="#f-composers"
+              class="block p-3.5 rounded-2xl bg-[#141414] text-[#F8F5EE] border-2 border-[#141414] shadow-[4px_4px_0_#E63946] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] font-extrabold text-[#FFB703]">SCENE 03 · 宗师谱系</div>
+              <div class="font-editorial font-black text-xl mt-0.5">五代银幕配乐大师与流派</div>
+            </a>
+
+            <a
+              href="#f-tracks"
+              class="block p-3.5 rounded-2xl bg-[#E63946] text-white border-2 border-[#141414] shadow-[4px_4px_0_#141414] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] font-extrabold opacity-90">SCENE 04 · 官方原声墙</div>
+              <div class="font-editorial font-black text-xl mt-0.5">影史 12 首跨题材真实原声带</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== SECTION 1 (#f-what): WHAT & WHY IT MATTERS ==================== */}
+<section
+  id="f-what"
+  class="relative overflow-x-clip bg-[#FFB703] text-[#141414] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#141414]"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.85] tracking-tighter text-[#141414]/12 select-none">
+        WHAT & WHY
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#141414] text-[#FFB703] font-mono-tech text-xs font-extrabold">
+          SCENE 01 · 是什么 & 为什么要听
+        </span>
+        <h2 class="font-editorial font-black text-4xl sm:text-6xl text-[#141414]">
+          配乐不是背景壁纸，而是第二架摄影机
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+      <div class="bg-[#F8F5EE] rounded-[2rem] p-5 sm:p-7 border-2 border-[#141414] shadow-[7px_7px_0_#141414] space-y-3 text-sm sm:text-base leading-relaxed">
+        <span class="inline-block px-3 py-0.5 rounded-full bg-[#E63946] text-white font-mono-tech text-[11px] font-extrabold">
+          WHAT · 电影配乐到底是什么？
+        </span>
+        <p>
+          电影声音世界分为三层：对白、环境音效与配乐。专业语境里常把「原声配乐 Score」与「插曲歌单 Soundtrack」区分开来——前者由作曲家对着每一秒画面精密定制，负责缝合剪辑跳切、放大潜台词、标定年代与空间尺度。
+        </p>
+        <p>
+          在无声电影年代，影院前排必须坐着乐师现场弹琴或拉琴；声音技术成熟后，音乐反而变得更隐形，也更致命。
+        </p>
+      </div>
+
+      <div class="bg-[#F8F5EE] rounded-[2rem] p-5 sm:p-7 border-2 border-[#141414] shadow-[7px_7px_0_#141414] space-y-3 text-sm sm:text-base leading-relaxed">
+        <span class="inline-block px-3 py-0.5 rounded-full bg-[#00A8E8] text-[#141414] font-mono-tech text-[11px] font-extrabold">
+          WHY · 为什么要专门听懂它？
+        </span>
+        <p>
+          视觉一次只能看清镜头框住的角落，听觉却能瞬间接管全身神经。听懂配乐之后，你在影院里会多出一双透视眼：你能提前察觉角色嘴上说没事、弦乐却在悄悄发抖的破绽，也能在脱离画面之后，把古典交响、极简钢琴与前卫声景装进日常歌单。
+        </p>
+        <p>
+          往下点开这台雨夜实验机，亲耳验证音乐如何重写你的大脑判断。
+        </p>
+      </div>
+    </div>
+
+    <RainSceneLab client:visible />
+  </div>
+</section>
+
+{/* ==================== SECTION 2 (#f-toolkit): HOW TO LISTEN — 4 TECHNIQUES ==================== */}
+<section
+  id="f-toolkit"
+  class="relative overflow-x-clip bg-[#00A8E8] text-[#141414] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#141414]"
+>
+  <div
+    class="pointer-events-none absolute -top-20 right-6 w-56 h-56 sm:w-80 sm:h-80 rounded-full bg-[#FFB703] opacity-90"
+    aria-hidden="true"
+  />
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.85] tracking-tighter text-[#141414]/14 select-none">
+        TOOLKIT
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#141414] text-[#FFB703] font-mono-tech text-xs font-extrabold">
+          SCENE 02 · 怎么听 · 四大核心技法
+        </span>
+        <h2 class="font-editorial font-black text-4xl sm:text-6xl text-[#141414]">
+          拆开好莱坞与艺术片的四把声音手术刀
+        </h2>
+      </div>
+    </div>
+
+    <p class="max-w-3xl bg-[#F8F5EE] text-[#141414] rounded-2xl px-5 py-4 border-2 border-[#141414] shadow-[5px_5px_0_#141414] text-sm sm:text-base leading-relaxed mb-8">
+      听电影配乐不需要懂五线谱，只要抓住下面四个开关：旋律绑定了谁、音乐跟画面顺着走还是反着走、哪里突然彻底静音、以及现实声响怎样混进了乐队。点选每一张卡片，立刻对照真实原声带。
+    </p>
+
+    <FilmScoreToolkit client:visible />
+  </div>
+</section>
+
+{/* ==================== SECTION 3 (#f-composers): 5 GENERATIONS OF FILM COMPOSERS ==================== */}
+<section
+  id="f-composers"
+  class="relative overflow-x-clip bg-[#141414] text-[#F8F5EE] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#FFB703]"
+>
+  <div
+    class="pointer-events-none absolute -bottom-24 -right-16 w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-[#E63946] opacity-85"
+    aria-hidden="true"
+  />
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[14vw] sm:text-[8rem] leading-[0.85] tracking-tighter text-[#F8F5EE]/12 select-none">
+        MASTERS
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#FFB703] text-[#141414] border-2 border-[#141414] font-mono-tech text-xs font-extrabold">
+          SCENE 03 · 银幕配乐五代宗师与题材谱系
+        </span>
+        <h2 class="font-editorial font-black text-4xl sm:text-6xl text-[#F8F5EE]">
+          六十年声音进化：从西西里小号到量子小提琴
+        </h2>
+      </div>
+    </div>
+
+    <p class="max-w-3xl text-sm sm:text-base leading-relaxed text-[#F8F5EE]/85 mb-8">
+      电影配乐史也是电影工业与审美变迁的缩影。六十年代的欧洲大师靠一把小号和口哨写尽荒凉，七八十年代约翰·威廉姆斯重新点亮百人交响，东方宗师在留白里留下深情，新世纪汉斯·季默与戈兰松则把物理世界直接装进混音台。
+    </p>
+
+    <FilmComposersAtlas client:visible />
+  </div>
+</section>
+
+{/* ==================== SECTION 4 (#f-tracks): 12 OFFICIAL OST TRACKS WALL ==================== */}
+<section
+  id="f-tracks"
+  class="relative overflow-x-clip bg-[#E63946] text-white py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#141414]"
+>
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.85] tracking-tighter text-white/15 select-none">
+        SOUNDTRACKS
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#FFB703] text-[#141414] border-2 border-[#141414] font-mono-tech text-xs font-extrabold">
+          SCENE 04 · 影史跨题材真实原声带墙
+        </span>
+        <h2 class="font-editorial font-black text-4xl sm:text-6xl text-white">
+          12 卷 35mm 官方原声带，按题材挑着听
+        </h2>
+      </div>
+    </div>
+
+    <div class="bg-[#F8F5EE] text-[#141414] rounded-[1.75rem] p-5 border-2 border-[#141414] shadow-[6px_6px_0_#141414] mb-8 text-sm sm:text-base leading-relaxed">
+      每一张卡片都直连官方电影原声大碟实录，拒绝翻弹与电子替代。建议留意每首曲子的「听觉坐标」，也可以一键跳转 B站或 YouTube 欣赏完整交响现场。
+    </div>
+
+    <FilmTracksWall client:visible />
+  </div>
+</section>
+
+{/* ==================== SECTION 5 (#f-quiz): QUIZ + 6 COLLECTIBLE 35MM CARDS ==================== */}
+<section
+  id="f-quiz"
+  class="relative overflow-x-clip bg-[#FFB703] text-[#141414] py-16 sm:py-24 px-4 sm:px-8"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <FilmScoreQuizAndArchive client:visible />
+
+    <footer class="mt-14 pt-8 border-t-2 border-dashed border-[#141414]/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#141414]/85">
+      <div>
+        <div class="font-display font-extrabold text-base text-[#141414]">
+          ✦ SONORA ZINE 《声色志》· ISSUE 11 · 电影配乐特刊
+        </div>
+        <p class="mt-1">
+          下次走进影院，不妨在片尾字幕升起时多坐三分钟——那往往是整部电影最自由的音乐时刻。
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a
+          href="../issue-10/"
+          class="tactile-btn px-4 py-2 rounded-full bg-[#F8F5EE] border-2 border-[#141414] font-extrabold text-[#141414]"
+        >
+          ← 10 音乐剧
+        </a>
+        <a
+          href="../issue-12/"
+          class="tactile-btn px-4 py-2 rounded-full bg-[#141414] text-[#FFB703] font-extrabold"
+        >
+          12 中国乐 →
+        </a>
+      </div>
+    </footer>
+  </div>
+</section>

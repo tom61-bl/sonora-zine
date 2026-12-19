@@ -15,6 +15,9 @@
 - **ISSUE 07 · 《莫扎特专题：光影之下的神童与戏剧大师》**：https://tom61-bl.github.io/sonora-zine/issue-07/
 - **ISSUE 08 · 《贝多芬专题：失聪之后，他掀翻了古典主义的天花板》**：https://tom61-bl.github.io/sonora-zine/issue-08/
 - **ISSUE 09 · 《爵士欣赏专题：如何真正听懂自由、摇摆与即兴对话》**：https://tom61-bl.github.io/sonora-zine/issue-09/
+- **ISSUE 10 · 《音乐剧中的音乐：当角色开口歌唱，戏剧如何直击灵魂》**：https://tom61-bl.github.io/sonora-zine/issue-10/
+- **ISSUE 11 · 《电影配乐：银幕之外的第二位导演》**：https://tom61-bl.github.io/sonora-zine/issue-11/
+- **ISSUE 12 · 《中国乐：山水与金石，中国音乐的听觉宇宙》**：https://tom61-bl.github.io/sonora-zine/issue-12/
 
 ---
 
@@ -108,6 +111,27 @@
   * 🗺️ **七大爵士流派二维散点地图（`JazzEraScatter`）**：横轴摇摆到自由、纵轴轻松到烧脑，附各流派原声动机试听
   * 💿 **同一标准曲多大师版本对比卡（`StandardVersionDeck`）**：横向对照《Autumn Leaves》与《My Funny Valentine》四大师演绎 + 7 张经典爵士专辑打卡墙
 
+### ISSUE 10 · 《音乐剧中的音乐：当角色开口歌唱，戏剧如何直击灵魂》
+* **风格**：百老汇霓虹丝绒红 × 舞台追光金 × 青年拼贴 Zine（`#D62828 × #FFB703`）
+* **核心内容与互动（100% 真实原版卡司录音直听）**：
+  * 🎭 **是什么 & 叙事五大引擎**：拆解序曲、I Want Song、复现主题（Reprise）、重唱对位与 11 O'Clock Number 如何推动人物命运
+  * 🌍 **四大舞台版图**：百老汇黄金时代与当代嘻哈革命（《Hamilton》）、伦敦西区史诗剧（《Les Misérables》《The Phantom of the Opera》）、法语摇滚音乐剧与德奥暗黑美学
+  * 🎧 **原版卡司原声墙 + 戏剧听觉考场**：精选多风格代表作真录音试听与听点打卡
+
+### ISSUE 11 · 《电影配乐：银幕之外的第二位导演》
+* **风格**：35mm 胶片琥珀金 × 暗室银幕黑 × 青年拼贴 Zine（`#FFB703 × #171717`）
+* **核心内容与互动（100% 真实电影原声带直听）**：
+  * 🎬 **是什么 & 四大配乐技法**：主导动机（Leitmotif）、音画对位、声景建构与沉默留白如何操控观众呼吸与心跳
+  * 🎼 **宗师谱系**：横跨好莱坞黄金交响、意大利通心粉西部、日本动画诗学与当代电子极简配乐
+  * 🎧 **经典电影原声墙 + 银幕听觉考场**：覆盖科幻、悬疑、动画、史诗等多题材原声带直听与导赏
+
+### ISSUE 12 · 《中国乐：山水与金石，中国音乐的听觉宇宙》
+* **风格**：敦煌矿物撞色 × 当代青年拼贴 Zine（石青 `#1B4F9C` × 朱砂 `#D1382B` × 孔雀石绿 `#0F8B6D` × 泥金 `#E8B838` × 宣纸米白 `#F7F3E9`）
+* **核心内容与互动（100% 真实中国器乐名家录音直听）**：
+  * 🖌️ **美学密码**：单音线形水墨美学、五声调式与偏音、「散慢中快散」弹性时间与留白
+  * 🪕 **八音乐器图谱**：古琴、琵琶、二胡、古筝、笛箫、唢呐、编钟与戏曲锣鼓的文武音色与演奏技法
+  * 🥁 **戏曲新声与名家原声墙**：西皮二黄板腔、《梁祝》中西交响融合与当代国风破圈 + 4 题听觉美学考场与镇馆打卡卡
+
 ---
 
 ## 🛠️ 技术栈与项目结构
@@ -124,7 +148,7 @@ sonora-zine/
 ├── serve.mjs                        # 零依赖本地静态预览服务器
 ├── .github/workflows/deploy.yml     # GitHub Pages 自动构建发布流
 └── src/
-    ├── layouts/MagazineLayout.astro # 01–09 期极简下拉目录胶囊 + 底部全局音频 HUD
+    ├── layouts/MagazineLayout.astro # 01–12 期极简下拉目录胶囊 + 底部全局音频 HUD
     ├── lib/audioEngine.ts           # 全局单声源总线 + 33 件纯原声乐器采样引擎 & playAcousticPhrase
     ├── styles/global.css            # 印刷颗粒质感、渐变与微动效
     ├── pages/
@@ -136,10 +160,13 @@ sonora-zine/
     │   ├── issue-06.mdx             # ISSUE 06 巴赫专题
     │   ├── issue-07.mdx             # ISSUE 07 莫扎特专题
     │   ├── issue-08.mdx             # ISSUE 08 贝多芬专题
-    │   └── issue-09.mdx             # ISSUE 09 爵士欣赏专题
+    │   ├── issue-09.mdx             # ISSUE 09 爵士欣赏专题
+    │   ├── issue-10.mdx             # ISSUE 10 音乐剧中的音乐
+    │   ├── issue-11.mdx             # ISSUE 11 电影配乐
+    │   └── issue-12.mdx             # ISSUE 12 中国乐
     └── components/
         ├── ...                      # ISSUE 01 互动图表组件
-        └── issue02..issue09/        # 各期原创互动图表与纯原声采样实验室
+        └── issue02..issue12/        # 各期原创互动图表与原声实验室
 ```
 
 ---

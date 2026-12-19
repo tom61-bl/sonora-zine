@@ -1,0 +1,348 @@
+---
+layout: ../layouts/MagazineLayout.astro
+title: 'SONORA 《声色志》· ISSUE 12：中国乐——山水与金石，中国音乐的听觉宇宙'
+description: '中国音乐通识特刊：回答中国乐是什么、怎么听、为什么要听，涵盖单音水墨美学、五声与偏音、八音乐器图谱、戏曲板腔与百年中西交响融合，全篇 12 段名家真实乐器原声直听。'
+activeIssue: '12'
+bodyBg: 'bg-[#F7F3E9] text-[#171717]'
+---
+
+import {
+  ChineseCoverSampler,
+  ChineseAestheticsChart,
+  ChineseInstrumentAtlas,
+  OperaFusionBridge,
+  ChineseTrackWall,
+} from '../components/issue12/ChineseVisuals';
+import ChineseMusicQuizAndArchive from '../components/issue12/ChineseMusicQuizAndArchive';
+
+{/* ==================== COVER: DUNHUANG MINERAL BOLD COLORS × YOUTH ZINE COLLAGE ==================== */}
+<section
+  id="cover"
+  class="relative overflow-x-clip bg-[#F7F3E9] text-[#171717] pt-24 pb-20 sm:pt-28 sm:pb-28 px-4 sm:px-8 border-b-4 border-[#171717]"
+>
+  {/* Dunhuang Mineral Color Blobs */}
+  <div
+    class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 sm:w-[27rem] sm:h-[27rem] rounded-full bg-[#1B4F9C] opacity-95"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none absolute -bottom-24 -left-20 w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-[#D1382B] opacity-95"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none hidden md:block absolute top-44 right-48 w-24 h-48 rounded-full bg-[#0F8B6D] rotate-12 border-2 border-[#171717]"
+    aria-hidden="true"
+  />
+
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="flex flex-wrap items-center gap-2 mb-6">
+      <span class="px-3.5 py-1 rounded-full bg-[#171717] text-[#E8B838] font-mono-tech text-xs font-extrabold tracking-widest">
+        SONORA ZINE · ISSUE 12
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-[#D1382B] text-white border-2 border-[#171717] font-mono-tech text-xs font-extrabold -rotate-2">
+        CHINESE MUSIC ATLAS
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-[#0F8B6D] text-white border-2 border-[#171717] font-mono-tech text-xs font-extrabold rotate-1">
+        100% REAL ACOUSTIC MASTERS
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      {/* Left: Giant Display Title + Editorial Lead + 4-Track Instant Sampler */}
+      <div class="lg:col-span-7">
+        <div class="font-display font-extrabold text-[13vw] sm:text-[6.8rem] leading-[0.86] tracking-tighter text-[#171717]/12 select-none">
+          CHINESE MUSIC
+        </div>
+        <h1 class="font-editorial font-black text-5xl sm:text-7xl leading-[1.08] -mt-4 sm:-mt-8 relative z-10 text-[#171717]">
+          山水与金石<br />中国乐的听觉宇宙<span class="text-[#D1382B]">·</span>12
+        </h1>
+        <p class="mt-4 inline-block bg-[#E8B838] border-2 border-[#171717] shadow-[5px_5px_0_#171717] px-4 py-2 rounded-2xl font-extrabold text-sm sm:text-lg -rotate-1">
+          从三千年古琴编钟，到《梁祝》《卧虎藏龙》的当代回响
+        </p>
+
+        <div class="mt-6 bg-white/95 rounded-[2rem] p-5 sm:p-6 border-2 border-[#171717] shadow-[7px_7px_0_#171717] text-sm sm:text-base leading-relaxed space-y-3">
+          <p>
+            很多人提起中国传统音乐，脑海里立刻浮现茶馆背景音或者古装剧配乐。可一旦真正凑近听，你会发现这套跨越三千年的声音体系远比想象中生猛：古琴能弹出青铜器般的魏晋杀气，琵琶能凭四根弦掀起垓下战场的刀光剑影，唢呐一开嗓就能点燃整片华北大地。
+          </p>
+          <p>
+            本期特刊不放一秒电子合成音，全篇十二段录音均为管平湖、王范地、于红梅、俞逊发、任同祥、吕思清与马友友等名家真实乐器实录。先点开下方四个声音切片，再走进这座以石青、朱砂与泥金绘就的听觉展厅。
+          </p>
+        </div>
+
+        <ChineseCoverSampler client:load />
+      </div>
+
+      {/* Right: Dunhuang Mineral Zine Index Card */}
+      <div class="lg:col-span-5">
+        <div class="bg-[#F7F3E9] rounded-[2.2rem] p-6 sm:p-7 border-2 border-[#171717] shadow-[10px_10px_0_#171717] rotate-1">
+          <div class="flex items-center justify-between border-b-2 border-[#171717] pb-3 mb-5">
+            <span class="font-mono-tech text-xs font-extrabold tracking-widest uppercase text-[#1B4F9C]">
+              CURATOR’S MAP · 本期导览
+            </span>
+            <span class="font-mono-tech text-xs font-bold text-[#171717]/60">05 CHAPTERS</span>
+          </div>
+
+          <div class="space-y-3.5">
+            <a
+              href="#c-what"
+              class="block p-3.5 rounded-2xl bg-[#1B4F9C] text-white border-2 border-[#171717] shadow-[4px_4px_0_#171717] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] text-[#E8B838]">01 · 是什么 & 为什么要听</div>
+              <div class="font-editorial font-black text-xl mt-0.5">美学密码：线形水墨与弹性时间</div>
+            </a>
+
+            <a
+              href="#c-instruments"
+              class="block p-3.5 rounded-2xl bg-[#0F8B6D] text-white border-2 border-[#171717] shadow-[4px_4px_0_#171717] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] text-[#E8B838]">02 · 怎么听</div>
+              <div class="font-editorial font-black text-xl mt-0.5">八音乐器图谱：丝竹清雅 vs 金石铿锵</div>
+            </a>
+
+            <a
+              href="#c-opera"
+              class="block p-3.5 rounded-2xl bg-[#D1382B] text-white border-2 border-[#171717] shadow-[4px_4px_0_#171717] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] text-[#E8B838]">03 · 演化与破圈</div>
+              <div class="font-editorial font-black text-xl mt-0.5">戏曲板腔、民间歌谣与百年交响交汇</div>
+            </a>
+
+            <a
+              href="#c-tracks"
+              class="block p-3.5 rounded-2xl bg-[#E8B838] text-[#171717] border-2 border-[#171717] shadow-[4px_4px_0_#171717] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] font-bold opacity-75">04 · 原声档案馆</div>
+              <div class="font-editorial font-black text-xl mt-0.5">十二首权威名家真实乐器原声墙</div>
+            </a>
+
+            <a
+              href="#c-quiz"
+              class="block p-3.5 rounded-2xl bg-[#171717] text-[#F7F3E9] border-2 border-[#171717] shadow-[4px_4px_0_#E8B838] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] text-[#E8B838]">05 · 实战通关</div>
+              <div class="font-editorial font-black text-xl mt-0.5">中国乐美学考场 + 六枚朱砂藏书印</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== CHAPTER 1: WHAT & WHY IT MATTERS (#c-what · STONE BLUE #1B4F9C) ==================== */}
+<section
+  id="c-what"
+  class="relative overflow-x-clip bg-[#1B4F9C] text-white py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#171717]"
+>
+  <div
+    class="pointer-events-none absolute -top-20 right-6 w-56 h-56 sm:w-80 sm:h-80 rounded-full bg-[#E8B838] opacity-90"
+    aria-hidden="true"
+  />
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.85] tracking-tighter text-white/14 select-none">
+        INK & TIME
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#E8B838] text-[#171717] border-2 border-[#171717] font-mono-tech text-xs font-extrabold">
+          01 · 石青 · 是什么 & 为什么要听
+        </span>
+        <h2 class="font-editorial font-black text-4xl sm:text-6xl text-white">
+          美学密码：一音生万象，留白即余韵
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-8">
+      <div class="lg:col-span-7 bg-[#F7F3E9] text-[#171717] rounded-[2rem] p-5 sm:p-7 border-2 border-[#171717] shadow-[7px_7px_0_#171717] space-y-4 text-sm sm:text-base leading-relaxed">
+        <p>
+          想听懂中国乐，首先要忘掉用西洋和声密度去打分的习惯。欧洲古典交响乐习惯在纵向上搭起宏伟的和弦教堂，而中国传统音乐把全部心力倾注在横向的一条线条上，就像书法家在宣纸上运笔：落笔的轻重、行笔的提按、墨色在纸纤维里的自然洇开，全都在一个音发声之后才真正开始。
+        </p>
+        <p>
+          这套美学建立在三个支点之上。第一是「以韵补声」的微音程游走，古琴的吟猱、二胡的压揉与古筝的按滑，让音高像流水般不断呼吸；第二是以宫商角徵羽为骨架、以变宫与变徵作戏剧点染的七声调式；第三则是拒绝节拍器绑架的「散—慢—中—快—散」弹性时间观，让音乐跟着人的心跳而非时钟齿轮前行。
+        </p>
+      </div>
+
+      <div class="lg:col-span-5 bg-[#E8B838] text-[#171717] rounded-[2rem] p-5 sm:p-6 border-2 border-[#171717] shadow-[7px_7px_0_#171717] flex flex-col justify-between rotate-1">
+        <div class="font-mono-tech text-xs font-extrabold uppercase tracking-wider text-[#D1382B]">
+          WHY IT MATTERS · 为什么要听中国乐？
+        </div>
+        <div class="space-y-3 my-3 text-sm leading-relaxed font-medium">
+          <p>
+            在短视频把每首流行歌都压缩成十五秒副歌、节拍精确到毫秒的今天，中国乐提供了一种稀缺的感官解药。
+          </p>
+          <p>
+            它训练你的耳朵重新听见「安静里的声音」：一根琴弦余震消失前的那两秒、鼓点骤停后的屏息瞬间，以及不用嘶吼就能直击胸口的克制深情。听懂它，你会突然发现《卧虎藏龙》、游戏国风配乐甚至当代电子采样里，到处藏着这套古老基因。
+          </p>
+        </div>
+        <span class="font-mono-tech text-[11px] font-extrabold border-t border-[#171717]/25 pt-2.5">
+          核心关键词：单音线形 · 偏音张力 · 散板留白
+        </span>
+      </div>
+    </div>
+
+    <ChineseAestheticsChart client:visible />
+  </div>
+</section>
+
+{/* ==================== CHAPTER 2: HOW TO LISTEN · 8-INSTRUMENT ATLAS (#c-instruments · MALACHITE #0F8B6D) ==================== */}
+<section
+  id="c-instruments"
+  class="relative overflow-x-clip bg-[#0F8B6D] text-white py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#171717]"
+>
+  <div
+    class="pointer-events-none absolute -bottom-24 -left-16 w-64 h-64 sm:w-88 sm:h-88 rounded-full bg-[#1B4F9C] opacity-90"
+    aria-hidden="true"
+  />
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.85] tracking-tighter text-white/16 select-none">
+        EIGHT TONES
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#E8B838] text-[#171717] border-2 border-[#171717] font-mono-tech text-xs font-extrabold">
+          02 · 孔雀石绿 · 怎么听
+        </span>
+        <h2 class="font-editorial font-black text-4xl sm:text-6xl text-white">
+          八音乐器图谱：丝竹清雅与金石铿锵
+        </h2>
+      </div>
+    </div>
+
+    <div class="bg-[#F7F3E9] text-[#171717] rounded-[2rem] p-5 sm:p-7 border-2 border-[#171717] shadow-[7px_7px_0_#171717] mb-7 text-sm sm:text-base leading-relaxed space-y-3">
+      <p>
+        西周古人发明了一套极其诗意的乐器分类法——「八音」：按发声材质分为金、石、土、革、丝、木、匏、竹。换到今天的听觉体验里，你只需要记住一对最直观的坐标：**丝竹清雅（文）**与**金石铿锵（武）**。
+      </p>
+      <p>
+        点击下方八件中国最具代表性的乐器，拆开它们的声学构造与必听绝技。听辨中国乐的窍门就藏在材质里：蚕丝的绵长、竹膜的清脆、蟒皮的叹息、青铜的庄严，每种材料都在替演奏者说话。
+      </p>
+    </div>
+
+    <ChineseInstrumentAtlas client:visible />
+  </div>
+</section>
+
+{/* ==================== CHAPTER 3: OPERA, FOLK & CENTURY OF FUSION (#c-opera · VERMILION #D1382B) ==================== */}
+<section
+  id="c-opera"
+  class="relative overflow-x-clip bg-[#D1382B] text-white py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#171717]"
+>
+  <div
+    class="pointer-events-none absolute -top-20 -right-16 w-64 h-64 sm:w-88 sm:h-88 rounded-full bg-[#171717] opacity-85"
+    aria-hidden="true"
+  />
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.85] tracking-tighter text-white/14 select-none">
+        OPERA & NEW
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#E8B838] text-[#171717] border-2 border-[#171717] font-mono-tech text-xs font-extrabold">
+          03 · 朱砂 · 演化与融合
+        </span>
+        <h2 class="font-editorial font-black text-4xl sm:text-6xl text-white">
+          戏曲板腔与百年民族管弦交汇
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-8">
+      <div class="lg:col-span-7 bg-[#F7F3E9] text-[#171717] rounded-[2rem] p-5 sm:p-7 border-2 border-[#171717] shadow-[7px_7px_0_#171717] space-y-3.5 text-sm sm:text-base leading-relaxed">
+        <p>
+          中国传统音乐从未停留在文人书斋里。它的另一条滚烫动脉是戏曲与民间歌谣：从昆曲婉转的水磨腔，到京剧用西皮与二黄两套基本旋律配合不同板式演尽悲欢离合，戏台上的锣鼓与京胡早已练就了极高的戏剧调度能力。
+        </p>
+        <p>
+          过去一百年里，几代中国作曲家把这份戏曲与民歌基因带进了现代交响大厅。1959 年何占豪与陈钢用越剧唱腔写就《梁祝小提琴协奏曲》，让西洋小提琴学会了二胡的滑音与戏曲板腔；新世纪谭盾携马友友与上海民族乐团谱写《卧虎藏龙》，把大提琴、巴乌与大鼓融成世界影坛惊艳的东方留白。今天的国风音乐与电子民乐破圈，正是这场百年实验的最新续章。
+        </p>
+      </div>
+
+      <div class="lg:col-span-5 bg-[#171717] text-[#F7F3E9] rounded-[2rem] p-5 sm:p-6 border-2 border-[#171717] shadow-[7px_7px_0_#E8B838] flex flex-col justify-between">
+        <div class="font-mono-tech text-xs font-extrabold text-[#E8B838] uppercase">
+          百年破圈三步跳
+        </div>
+        <ol class="space-y-3 my-3 text-xs sm:text-sm leading-relaxed">
+          <li class="flex gap-2.5">
+            <span class="font-mono-tech font-extrabold text-[#E8B838]">01</span>
+            <span><strong>民间戏台</strong>：京剧曲牌《夜深沉》把昆曲唱腔炼成刚劲器乐名篇。</span>
+          </li>
+          <li class="flex gap-2.5">
+            <span class="font-mono-tech font-extrabold text-[#E8B838]">02</span>
+            <span><strong>交响化实验</strong>：1959《梁祝》用奏鸣曲式装进越剧灵魂，全球华人共同记忆。</span>
+          </li>
+          <li class="flex gap-2.5">
+            <span class="font-mono-tech font-extrabold text-[#E8B838]">03</span>
+            <span><strong>当代东方新声</strong>：2000《卧虎藏龙》至今日国风现场，民乐彻底走出博物馆。</span>
+          </li>
+        </ol>
+        <div class="font-mono-tech text-[11px] text-white/60">
+          下方可直接切换西皮/二黄并试听三部地标实录 ↓
+        </div>
+      </div>
+    </div>
+
+    <OperaFusionBridge client:visible />
+  </div>
+</section>
+
+{/* ==================== CHAPTER 4: 12-TRACK MASTER ACOUSTIC WALL (#c-tracks · WARM GOLD #E8B838) ==================== */}
+<section
+  id="c-tracks"
+  class="relative overflow-x-clip bg-[#E8B838] text-[#171717] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#171717]"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.85] tracking-tighter text-[#171717]/10 select-none">
+        ARCHIVE 12
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#171717] text-[#E8B838] border-2 border-[#171717] font-mono-tech text-xs font-extrabold">
+          04 · 泥金 · 名家原声档案馆
+        </span>
+        <h2 class="font-editorial font-black text-4xl sm:text-6xl text-[#171717]">
+          十二首镇馆级真实乐器原声墙
+        </h2>
+      </div>
+    </div>
+
+    <p class="text-sm sm:text-base max-w-3xl text-[#171717]/85 leading-relaxed mb-7">
+      从管平湖的千年古琴、王范地与张强的琵琶文武双绝，到于红梅的苍凉二胡、俞逊发的江南曲笛、任同祥的百鸟唢呐，再到吕思清《梁祝》与马友友《卧虎藏龙》。按分类筛选，点开任意一张唱片即可试听 30 秒真实原声，或跳转 B站 / YouTube 沉浸完整版。
+    </p>
+
+    <ChineseTrackWall client:visible />
+  </div>
+</section>
+
+{/* ==================== CHAPTER 5: QUIZ & COLLECTIBLE STAMPS (#c-quiz · RICE PAPER #F7F3E9) ==================== */}
+<section
+  id="c-quiz"
+  class="relative overflow-x-clip bg-[#F7F3E9] text-[#171717] py-16 sm:py-24 px-4 sm:px-8"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <ChineseMusicQuizAndArchive client:visible />
+
+    <footer class="mt-14 pt-8 border-t-2 border-dashed border-[#171717]/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#171717]/80">
+      <div>
+        <div class="font-display font-extrabold text-base text-[#171717]">
+          ✦ SONORA ZINE 《声色志》· ISSUE 12 · 中国乐通识特刊
+        </div>
+        <p class="mt-1">
+          山水与金石，皆在耳畔。全篇 12 段音频均为真实演奏家与乐团原声实录。
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a
+          href="../issue-10/"
+          class="tactile-btn px-4 py-2 rounded-full bg-white border-2 border-[#171717] font-extrabold text-[#171717]"
+        >
+          ← 10 音乐剧
+        </a>
+        <a
+          href="../issue-11/"
+          class="tactile-btn px-4 py-2 rounded-full bg-[#1B4F9C] text-white border-2 border-[#171717] font-extrabold"
+        >
+          ← 11 影乐
+        </a>
+      </div>
+    </footer>
+  </div>
+</section>

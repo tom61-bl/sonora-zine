@@ -1,0 +1,363 @@
+---
+layout: ../layouts/MagazineLayout.astro
+title: 'SONORA 《声色志》· ISSUE 10：音乐剧中的音乐——幕启之前，歌声如何推着剧情跑'
+description: '青年音乐通识特刊：从哈密尔顿、悲惨世界与歌剧魅影出发，12首原版卡司实录带你听懂音乐剧是什么、五大戏剧音乐引擎怎么听、世界四大版图有何不同。'
+activeIssue: '10'
+bodyBg: 'bg-[#FAF8F3] text-[#171717]'
+---
+
+import {
+  MusicalCoverSampler,
+  MusicalDramaEngine,
+  MusicalRegionsAtlas,
+  MusicalCastRecordWall,
+} from '../components/issue10/MusicalVisuals';
+import MusicalQuizAndPlaybill from '../components/issue10/MusicalQuizAndPlaybill';
+
+{/* ==================== COVER: BROADWAY NEON × WEST END VINTAGE TICKET COLLAGE ==================== */}
+<section
+  id="cover"
+  class="relative overflow-x-clip bg-[#FAF8F3] text-[#171717] pt-24 pb-20 sm:pt-28 sm:pb-28 px-4 sm:px-8 border-b-4 border-[#171717]"
+>
+  {/* Bold Theater Stage Color Blobs */}
+  <div
+    class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 sm:w-[27rem] sm:h-[27rem] rounded-full bg-[#D62828] opacity-95"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none absolute -bottom-24 -left-20 w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-[#1D2D50] opacity-95"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none hidden md:block absolute top-40 right-52 w-24 h-48 rounded-full bg-[#FFCA28] rotate-12 border-2 border-[#171717]"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none hidden md:block absolute bottom-28 right-24 w-20 h-20 rounded-2xl bg-[#FF4D8D] -rotate-12 border-2 border-[#171717]"
+    aria-hidden="true"
+  />
+
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="flex flex-wrap items-center gap-2 mb-6">
+      <span class="px-3.5 py-1 rounded-full bg-[#171717] text-[#FFCA28] font-mono-tech text-xs font-extrabold tracking-widest">
+        SONORA ZINE · ISSUE 10
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-[#D62828] text-white border-2 border-[#171717] font-mono-tech text-xs font-extrabold -rotate-2">
+        MUSICAL THEATRE
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-[#FF4D8D] text-white border-2 border-[#171717] font-mono-tech text-xs font-extrabold rotate-1">
+        100% ORIGINAL CAST
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      {/* Left: Giant Display Title + Lead */}
+      <div class="lg:col-span-7">
+        <div class="font-display font-extrabold text-[14vw] sm:text-[7rem] leading-[0.86] tracking-tighter text-[#171717]/12 select-none">
+          SHOWTIME
+        </div>
+        <h1 class="font-editorial font-black text-5xl sm:text-7xl leading-[1.08] -mt-4 sm:-mt-8 relative z-10 text-[#171717]">
+          音乐剧中的音乐<span class="text-[#D62828]">·</span>10
+        </h1>
+        <p class="mt-4 inline-block bg-[#FFCA28] border-2 border-[#171717] shadow-[5px_5px_0_#171717] px-4 py-2 rounded-2xl font-extrabold text-sm sm:text-lg -rotate-1">
+          幕启之前，歌声如何推着剧情狂奔
+        </p>
+
+        <div class="mt-6 bg-white/95 rounded-[2rem] p-5 sm:p-6 border-2 border-[#171717] shadow-[7px_7px_0_#171717] text-sm sm:text-base leading-relaxed space-y-3">
+          <p>
+            许多人第一次走进音乐剧剧场都会有点疑惑：好好说着话，主角怎么突然就开口唱起来了？其实这正是音乐剧最迷人的魔术。当喜悦、野心、嫉妒或绝望满到日常语言装不下时，旋律与节拍就会接管舞台，让情绪直接长出翅膀。
+          </p>
+          <p>
+            本期特刊精选十二首官方原版卡司实录，从纽约百老汇的《哈密尔顿》《魔法坏女巫》《芝加哥》，到伦敦西区的《悲惨世界》《歌剧魅影》《猫》，再横跨巴黎摇滚与维也纳暗黑史诗。戴上耳机，三十分钟拿下一张看懂世界音乐剧的通关门票。
+          </p>
+        </div>
+
+        <MusicalCoverSampler client:load />
+      </div>
+
+      {/* Right: Vintage Playbill Ticket Collage */}
+      <div class="lg:col-span-5">
+        <div class="bg-[#FAF8F3] rounded-[2.2rem] p-6 sm:p-7 border-2 border-[#171717] shadow-[10px_10px_0_#171717] rotate-1">
+          <div class="flex items-center justify-between border-b-2 border-[#171717] pb-3 mb-5">
+            <span class="font-mono-tech text-xs font-extrabold tracking-widest uppercase text-[#D62828]">
+              TONIGHT’S PLAYBILL · 今晚戏单
+            </span>
+            <span class="font-mono-tech text-xs font-bold text-[#171717]/60">ROW A · SEAT 10</span>
+          </div>
+
+          <div class="space-y-3.5">
+            <a
+              href="#m-what"
+              class="block p-3.5 rounded-2xl bg-[#FFCA28] text-[#171717] border-2 border-[#171717] shadow-[4px_4px_0_#171717] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] font-bold opacity-80">PART 01 · 是什么 & 为什么要听</div>
+              <div class="font-editorial font-black text-xl mt-0.5">当语言装不下情绪时</div>
+              <div class="font-mono-tech text-[11px] opacity-75">台词 → 歌声 → 舞蹈的三级推进</div>
+            </a>
+
+            <a
+              href="#m-engine"
+              class="block p-3.5 rounded-2xl bg-[#D62828] text-white border-2 border-[#171717] shadow-[4px_4px_0_#171717] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] opacity-85">PART 02 · 怎么听</div>
+              <div class="font-editorial font-black text-xl mt-0.5">戏剧五大音乐引擎</div>
+              <div class="font-mono-tech text-[11px] opacity-85">Opening · I Want · 11 o'clock · Reprise · Counterpoint</div>
+            </a>
+
+            <a
+              href="#m-regions"
+              class="block p-3.5 rounded-2xl bg-[#1D2D50] text-white border-2 border-[#171717] shadow-[4px_4px_0_#171717] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] text-[#FFCA28]">PART 03 · 世界版图</div>
+              <div class="font-editorial font-black text-xl mt-0.5">四大音乐剧流派护照</div>
+              <div class="font-mono-tech text-[11px] opacity-85">百老汇 · 伦敦西区 · 法语摇滚 · 德奥暗黑</div>
+            </a>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <a
+                href="#m-tracks"
+                class="block p-3 rounded-2xl bg-[#FF4D8D] text-white border-2 border-[#171717] shadow-[3px_3px_0_#171717] hover:-translate-y-0.5 transition-transform"
+              >
+                <div class="font-mono-tech text-[10px] opacity-90">PART 04</div>
+                <div class="font-editorial font-black text-base mt-0.5">12 首原卡墙</div>
+              </a>
+              <a
+                href="#m-quiz"
+                class="block p-3 rounded-2xl bg-[#171717] text-[#FFCA28] border-2 border-[#171717] shadow-[3px_3px_0_#D62828] hover:-translate-y-0.5 transition-transform"
+              >
+                <div class="font-mono-tech text-[10px] opacity-80">PART 05</div>
+                <div class="font-editorial font-black text-base mt-0.5">考场与戏单</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== PART 1: WHAT & WHY (#m-what) ==================== */}
+<section
+  id="m-what"
+  class="relative overflow-x-clip bg-[#1D2D50] text-white py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#171717]"
+>
+  <div
+    class="pointer-events-none absolute -top-20 right-10 w-60 h-60 sm:w-80 sm:h-80 rounded-full bg-[#FF4D8D] opacity-85"
+    aria-hidden="true"
+  />
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.85] tracking-tighter text-white/14 select-none">
+        WHY SING?
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#FFCA28] text-[#171717] border-2 border-[#171717] font-mono-tech text-xs font-extrabold">
+          PART 01 · 是什么 & 为什么要听
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-white">
+          当语言装不下情绪时，人物才开口唱歌
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-8">
+      <div class="lg:col-span-7 bg-[#FAF8F3] text-[#171717] rounded-[2rem] p-5 sm:p-7 border-2 border-[#171717] shadow-[7px_7px_0_#171717] space-y-4 text-sm sm:text-base leading-relaxed">
+        <p>
+          音乐剧里有一条流传百年的黄金法则：当台词说不出内心的翻涌，人物就开始唱歌；当歌声都压不住胸口的火焰，身体就会跳起舞来。
+        </p>
+        <p>
+          和流行演唱会截然不同，音乐剧里的每一首歌都背负着明确的戏剧任务。一曲唱完，人物的处境、关系或决定必然已经发生不可逆的改变。如果把这首歌删掉后剧情依然顺畅，那它在百老汇排练厅里第一周就会被导演划掉。
+        </p>
+        <p>
+          它也比传统歌剧更贴近当代年轻人的耳朵。歌剧崇尚无麦克风的纯美声投射，音乐剧则大方拥抱电声扩音与所有流行语汇：爵士、摇滚、嘻哈、R&B 与交响乐都能在同一个夜晚轮番上阵，只为把故事讲到极致。
+        </p>
+      </div>
+
+      {/* Emotional Escalation Ladder Card */}
+      <div class="lg:col-span-5 bg-[#FFCA28] text-[#171717] rounded-[2rem] p-5 sm:p-6 border-2 border-[#171717] shadow-[7px_7px_0_#171717] space-y-3.5">
+        <div class="font-mono-tech text-xs font-extrabold uppercase tracking-wider">
+          EMOTIONAL ESCALATION · 剧场情绪三级跳
+        </div>
+
+        <div class="bg-white rounded-2xl p-3.5 border-2 border-[#171717]">
+          <div class="font-mono-tech text-[11px] font-extrabold text-[#1D2D50]">LEVEL 01 · 对白 SPEECH</div>
+          <p class="text-xs sm:text-sm font-bold mt-1">交代事实、抛出矛盾，铺垫即将失控的导火索。</p>
+        </div>
+
+        <div class="bg-[#D62828] text-white rounded-2xl p-3.5 border-2 border-[#171717]">
+          <div class="font-mono-tech text-[11px] font-extrabold text-[#FFCA28]">LEVEL 02 · 歌唱 SONG</div>
+          <p class="text-xs sm:text-sm font-bold mt-1">旋律接管心理独白，把潜台词与灵魂渴望放大十倍。</p>
+        </div>
+
+        <div class="bg-[#171717] text-[#FAF8F3] rounded-2xl p-3.5 border-2 border-[#171717]">
+          <div class="font-mono-tech text-[11px] font-extrabold text-[#FF4D8D]">LEVEL 03 · 群舞 DANCE</div>
+          <p class="text-xs sm:text-sm font-bold mt-1">情绪彻底溢出喉咙，靠肢体与节奏把整座剧场点燃。</p>
+        </div>
+      </div>
+    </div>
+
+    {/* Why It Matters 3 Pillars */}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-[#FAF8F3] text-[#171717] rounded-[1.75rem] p-5 border-2 border-[#171717] shadow-[6px_6px_0_#171717]">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#D62828] text-white font-mono-tech text-[11px] font-extrabold mb-2.5">
+          WHY 01 · 情绪高密度压缩
+        </span>
+        <h3 class="font-editorial font-black text-xl mb-2">四分钟过完别人的一生</h3>
+        <p class="text-xs sm:text-sm leading-relaxed text-[#171717]/85">
+          小说需要几万字铺陈的爱恨与时代洪流，在《悲惨世界》或《哈密尔顿》里往往被浓缩成一首四分钟的高能唱段，通勤路上就能体验一次完整的情绪过山车。
+        </p>
+      </div>
+
+      <div class="bg-[#FAF8F3] text-[#171717] rounded-[1.75rem] p-5 border-2 border-[#171717] shadow-[6px_6px_0_#171717]">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#1D2D50] text-white font-mono-tech text-[11px] font-extrabold mb-2.5">
+          WHY 02 · 流行乐的百科全书
+        </span>
+        <h3 class="font-editorial font-black text-xl mb-2">听剧顺便听懂百年音乐史</h3>
+        <p class="text-xs sm:text-sm leading-relaxed text-[#171717]/85">
+          一部《芝加哥》装满爵士黄金时代，一部《吉屋出租》记录九十年代摇滚与福音，一部《哈密尔顿》致敬半部嘻哈编年史。音乐剧天然是最有趣的跨风格听觉博物馆。
+        </p>
+      </div>
+
+      <div class="bg-[#FAF8F3] text-[#171717] rounded-[1.75rem] p-5 border-2 border-[#171717] shadow-[6px_6px_0_#171717]">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#FF4D8D] text-white font-mono-tech text-[11px] font-extrabold mb-2.5">
+          WHY 03 · 不可复制的现场魔力
+        </span>
+        <h3 class="font-editorial font-black text-xl mb-2">听懂原卡，进剧场爽感翻倍</h3>
+        <p class="text-xs sm:text-sm leading-relaxed text-[#171717]/85">
+          当你提前认出每个角色的专属旋律动机，走进剧院听到乐池铜管轰响、演员气息就在几米外震动时，那种鸡皮疙瘩从脚底直冲头顶的震撼无可替代。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== PART 2: 5 DRAMATIC ENGINES (#m-engine) ==================== */}
+<section
+  id="m-engine"
+  class="relative overflow-x-clip bg-[#D62828] text-white py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#171717]"
+>
+  <div
+    class="pointer-events-none absolute -bottom-24 -left-16 w-64 h-64 sm:w-88 sm:h-88 rounded-full bg-[#FFCA28] opacity-90"
+    aria-hidden="true"
+  />
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.85] tracking-tighter text-white/16 select-none">
+        5 ENGINES
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#FFCA28] text-[#171717] border-2 border-[#171717] font-mono-tech text-xs font-extrabold">
+          PART 02 · 怎么听 · 戏剧结构拆解
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-white">
+          拆解音乐剧的五大戏剧引擎
+        </h2>
+      </div>
+    </div>
+
+    <div class="bg-[#FAF8F3] text-[#171717] rounded-[2rem] p-5 sm:p-6 border-2 border-[#171717] shadow-[7px_7px_0_#171717] mb-8 text-sm sm:text-base leading-relaxed">
+      <p>
+        音乐剧从来把歌单排得像精密钟表。无论题材是美国建国史还是法国大革命，作曲家都在反复调用五种久经考验的戏剧引擎。点击下方五个引擎按钮，对照原版卡司录音，立刻掌握老戏迷的听剧 X 光眼。
+      </p>
+    </div>
+
+    <MusicalDramaEngine client:visible />
+  </div>
+</section>
+
+{/* ==================== PART 3: 4 GLOBAL MUSICAL REGIONS (#m-regions) ==================== */}
+<section
+  id="m-regions"
+  class="relative overflow-x-clip bg-[#FFCA28] text-[#171717] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#171717]"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[14vw] sm:text-[8rem] leading-[0.85] tracking-tighter text-[#171717]/12 select-none">
+        4 WORLDS
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#171717] text-[#FFCA28] font-mono-tech text-xs font-extrabold">
+          PART 03 · 世界四大音乐剧版图
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-[#171717]">
+          四座城市，四种截然不同的舞台性格
+        </h2>
+      </div>
+    </div>
+
+    <p class="max-w-3xl text-sm sm:text-base leading-relaxed font-medium text-[#171717]/85 mb-6">
+      如果只听过百老汇，你只看到了音乐剧宇宙的四分之一。切换下方四张城市通行证，听听纽约、伦敦、巴黎和维也纳各自如何用音乐讲故事。
+    </p>
+
+    <MusicalRegionsAtlas client:visible />
+  </div>
+</section>
+
+{/* ==================== PART 4: 12 AUTHENTIC ORIGINAL CAST RECORDINGS (#m-tracks) ==================== */}
+<section
+  id="m-tracks"
+  class="relative overflow-x-clip bg-[#1D2D50] text-white py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#171717]"
+>
+  <div
+    class="pointer-events-none absolute -top-24 -left-20 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#D62828] opacity-85"
+    aria-hidden="true"
+  />
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[14vw] sm:text-[8rem] leading-[0.85] tracking-tighter text-white/14 select-none">
+        CAST ALBUMS
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#FF4D8D] text-white border-2 border-[#171717] font-mono-tech text-xs font-extrabold">
+          PART 04 · 100% 官方原版卡司实录
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-white">
+          权威原版卡司唱片墙
+        </h2>
+      </div>
+    </div>
+
+    <div class="bg-[#FAF8F3] text-[#171717] rounded-[2rem] p-5 sm:p-6 border-2 border-[#171717] shadow-[7px_7px_0_#171717] mb-8 text-sm sm:text-base leading-relaxed">
+      <p>
+        以下十二张唱片全部来自原始百老汇、伦敦西区、法国及维也纳官方卡司录音，绝无合成伴奏或翻唱凑数。点开任意一张即可直连试听 30 秒高光，顺手还能直达 B 站与 YouTube 观看完整现场字幕版。
+      </p>
+    </div>
+
+    <MusicalCastRecordWall client:visible />
+  </div>
+</section>
+
+{/* ==================== PART 5: LISTENING QUIZ & 6 PLAYBILL CARDS (#m-quiz) ==================== */}
+<section
+  id="m-quiz"
+  class="relative overflow-x-clip bg-[#FAF8F3] text-[#171717] py-16 sm:py-24 px-4 sm:px-8"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <MusicalQuizAndPlaybill client:visible />
+
+    <footer class="mt-16 pt-8 border-t-2 border-dashed border-[#171717]/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#171717]/80">
+      <div>
+        <div class="font-display font-extrabold text-base text-[#171717]">
+          ✦ SONORA ZINE 《声色志》· ISSUE 10 · 音乐剧中的音乐
+        </div>
+        <p class="mt-1">
+          大幕随时可以再拉开。本期全部 12 段音频均为官方原版卡司实录，愿你在剧场里遇见属于自己的那一束聚光灯。
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a
+          href="../issue-09/"
+          class="tactile-btn px-4 py-2 rounded-full bg-white border-2 border-[#171717] font-extrabold text-[#171717]"
+        >
+          ← 09 爵士
+        </a>
+        <a
+          href="../issue-11/"
+          class="tactile-btn px-4 py-2 rounded-full bg-[#171717] text-[#FFCA28] font-extrabold"
+        >
+          11 电影配乐 →
+        </a>
+      </div>
+    </footer>
+  </div>
+</section>

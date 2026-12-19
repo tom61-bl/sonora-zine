@@ -11,13 +11,13 @@ interface NavLink {
 interface Props {
   title?: string;
   description?: string;
-  activeIssue?: '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08' | '09';
+  activeIssue?: '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08' | '09' | '10' | '11' | '12';
   bodyBg?: string;
   navItems?: NavLink[];
   frontmatter?: {
     title?: string;
     description?: string;
-    activeIssue?: '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08' | '09';
+    activeIssue?: '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08' | '09' | '10' | '11' | '12';
     bodyBg?: string;
     navItems?: NavLink[];
   };
@@ -38,7 +38,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
   : `${import.meta.env.BASE_URL}/`;
 
 interface IssueEntry {
-  id: '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08' | '09';
+  id: '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08' | '09' | '10' | '11' | '12';
   short: string;
   subtitle: string;
   href: string;
@@ -55,6 +55,9 @@ const ISSUES: IssueEntry[] = [
   { id: '07', short: '莫扎特', subtitle: '光影下的神童与歌剧', href: `${base}issue-07/`, badgeClass: 'bg-[#8C2434] text-white' },
   { id: '08', short: '贝多芬', subtitle: '失聪后的英雄与革命', href: `${base}issue-08/`, badgeClass: 'bg-[#9E2E1D] text-white' },
   { id: '09', short: '爵士', subtitle: '自由、摇摆与即兴对话', href: `${base}issue-09/`, badgeClass: 'bg-[#2563EB] text-white' },
+  { id: '10', short: '音乐剧', subtitle: '百老汇、西区与世界舞台', href: `${base}issue-10/`, badgeClass: 'bg-[#D62828] text-white' },
+  { id: '11', short: '影乐', subtitle: '银幕之外的第二位导演', href: `${base}issue-11/`, badgeClass: 'bg-[#FFB703] text-[#171717]' },
+  { id: '12', short: '中国乐', subtitle: '山水与金石的听觉宇宙', href: `${base}issue-12/`, badgeClass: 'bg-[#1B4F9C] text-white' },
 ];
 
 const currentIssue = ISSUES.find((item) => item.id === activeIssue) ?? ISSUES[0];
@@ -139,6 +142,30 @@ const defaultNav09: NavLink[] = [
   { href: '#archive', label: '唱片', hoverBg: 'hover:bg-[#141416] hover:text-[#F59E0B]' },
 ];
 
+const defaultNav10: NavLink[] = [
+  { href: '#m-what', label: '是什么', hoverBg: 'hover:bg-[#D62828] hover:text-white' },
+  { href: '#m-engine', label: '五大引擎', hoverBg: 'hover:bg-[#FFB703] hover:text-[#171717]' },
+  { href: '#m-regions', label: '四大版图', hoverBg: 'hover:bg-[#1D3557] hover:text-white' },
+  { href: '#m-tracks', label: '原版卡司', hoverBg: 'hover:bg-[#9B2226] hover:text-white' },
+  { href: '#m-quiz', label: '考场', hoverBg: 'hover:bg-[#171717] hover:text-[#FFB703]' },
+];
+
+const defaultNav11: NavLink[] = [
+  { href: '#f-what', label: '是什么', hoverBg: 'hover:bg-[#FFB703] hover:text-[#171717]' },
+  { href: '#f-toolkit', label: '四大技法', hoverBg: 'hover:bg-[#E63946] hover:text-white' },
+  { href: '#f-composers', label: '宗师谱系', hoverBg: 'hover:bg-[#1D3557] hover:text-white' },
+  { href: '#f-tracks', label: '原声带', hoverBg: 'hover:bg-[#2A9D8F] hover:text-white' },
+  { href: '#f-quiz', label: '考场', hoverBg: 'hover:bg-[#171717] hover:text-[#FFB703]' },
+];
+
+const defaultNav12: NavLink[] = [
+  { href: '#c-what', label: '美学密码', hoverBg: 'hover:bg-[#1B4F9C] hover:text-white' },
+  { href: '#c-instruments', label: '八音乐器', hoverBg: 'hover:bg-[#D1382B] hover:text-white' },
+  { href: '#c-opera', label: '戏曲新声', hoverBg: 'hover:bg-[#0F8B6D] hover:text-white' },
+  { href: '#c-tracks', label: '名家原声', hoverBg: 'hover:bg-[#E8B838] hover:text-[#171717]' },
+  { href: '#c-quiz', label: '考场', hoverBg: 'hover:bg-[#171717] hover:text-[#E8B838]' },
+];
+
 const DEFAULT_NAVS: Record<IssueEntry['id'], NavLink[]> = {
   '01': defaultNav01,
   '02': defaultNav02,
@@ -149,6 +176,9 @@ const DEFAULT_NAVS: Record<IssueEntry['id'], NavLink[]> = {
   '07': defaultNav07,
   '08': defaultNav08,
   '09': defaultNav09,
+  '10': defaultNav10,
+  '11': defaultNav11,
+  '12': defaultNav12,
 };
 
 const links = navItems ?? DEFAULT_NAVS[activeIssue] ?? defaultNav01;
@@ -198,7 +228,7 @@ const links = navItems ?? DEFAULT_NAVS[activeIssue] ?? defaultNav01;
               <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/55">
                 SONORA ARCHIVE
               </span>
-              <span class="font-mono text-[10px] text-white/45">01 – 09</span>
+              <span class="font-mono text-[10px] text-white/45">01 – 12</span>
             </div>
             <div class="grid grid-cols-1 gap-0.5 max-h-[70vh] overflow-y-auto no-scrollbar">
               {ISSUES.map((issue) => {
