@@ -1,0 +1,339 @@
+---
+layout: ../layouts/MagazineLayout.astro
+title: 'SONORA 《声色志》· ISSUE 15：肖邦——只用一台钢琴，写出整个浪漫派的眼泪'
+description: '青年音乐通识特刊：12首鲁宾斯坦、波里尼、齐默尔曼、阿格里奇、霍洛维茨等大师真实钢琴录音，搭配 Rubato 弹性速度可视化台与体裁盲听赛，带你听懂钢琴诗人肖邦。'
+activeIssue: '15'
+bodyBg: 'bg-[#F8F4EC] text-[#171717]'
+---
+
+import {
+  ChopinCoverSampler,
+  ChopinFormsExplorer,
+  RubatoVisualizer,
+  ChopinMasterRecordWall,
+} from '../components/issue15/ChopinVisuals';
+import ChopinFormMatcher from '../components/issue15/ChopinGameAndArchive';
+
+{/* ==================== COVER: WARSAW CANDLELIT SALON × VINTAGE SCORE COLLAGE ==================== */}
+<section
+  id="cover"
+  class="relative overflow-x-clip bg-[#F8F4EC] text-[#171717] pt-24 pb-20 sm:pt-28 sm:pb-28 px-4 sm:px-8 border-b-4 border-[#171717]"
+>
+  {/* Candlelit Salon Color Blobs */}
+  <div
+    class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 sm:w-[27rem] sm:h-[27rem] rounded-full bg-[#1E2A4A] opacity-95"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none absolute -bottom-24 -left-20 w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-[#D4A24C] opacity-90"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none hidden md:block absolute top-40 right-52 w-24 h-48 rounded-full bg-[#C96F7B] rotate-12 border-2 border-[#171717]"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none hidden md:block absolute bottom-28 right-24 w-20 h-20 rounded-2xl bg-[#D4A24C] -rotate-12 border-2 border-[#171717]"
+    aria-hidden="true"
+  />
+
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="flex flex-wrap items-center gap-2 mb-6">
+      <span class="px-3.5 py-1 rounded-full bg-[#1E2A4A] text-[#D4A24C] font-mono-tech text-xs font-extrabold tracking-widest">
+        SONORA ZINE · ISSUE 15
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-[#C96F7B] text-white border-2 border-[#171717] font-mono-tech text-xs font-extrabold -rotate-2">
+        FRÉDÉRIC CHOPIN
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-[#D4A24C] text-[#171717] border-2 border-[#171717] font-mono-tech text-xs font-extrabold rotate-1">
+        12 MASTER PIANISTS
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      {/* Left: Giant Display Title + Lead */}
+      <div class="lg:col-span-7">
+        <div class="font-display font-extrabold text-[15vw] sm:text-[7.5rem] leading-[0.86] tracking-tighter text-[#1E2A4A]/14 select-none">
+          CHOPIN
+        </div>
+        <h1 class="font-editorial font-black text-5xl sm:text-7xl leading-[1.08] -mt-4 sm:-mt-8 relative z-10 text-[#1E2A4A]">
+          肖邦<span class="text-[#C96F7B]">·</span>15
+        </h1>
+        <p class="mt-4 inline-block bg-[#D4A24C] border-2 border-[#171717] shadow-[5px_5px_0_#171717] px-4 py-2 rounded-2xl font-extrabold text-sm sm:text-lg -rotate-1 text-[#171717]">
+          只用一台钢琴，写出整个浪漫派的眼泪
+        </p>
+
+        <div class="mt-6 bg-white/95 rounded-[2rem] p-5 sm:p-6 border-2 border-[#171717] shadow-[7px_7px_0_#171717] text-sm sm:text-base leading-relaxed space-y-3">
+          <p>
+            十九世纪三十年代的巴黎深夜，沙龙里往往只点着两盏蜡烛。肖邦坐在一台音色柔润的普莱耶尔钢琴前，既不雇佣交响乐团，也不写宏大歌剧，单凭十根手指敲击毛毡琴槌，就把流亡、爱恋与乡愁压进了八十八个黑白键。
+          </p>
+          <p>
+            这期特刊收录十二段鲁宾斯坦、波里尼、齐默尔曼、阿格里奇与霍洛维茨的真实钢琴母带。带上耳机，推一推屏幕上的呼吸滑块，我们一起走进那间飘着松香与蜡烛味的华沙与巴黎客厅。
+          </p>
+        </div>
+
+        <ChopinCoverSampler client:load />
+      </div>
+
+      {/* Right: Vintage Salon Programme Card */}
+      <div class="lg:col-span-5">
+        <div class="bg-[#F8F4EC] rounded-[2.2rem] p-6 sm:p-7 border-2 border-[#171717] shadow-[10px_10px_0_#171717] rotate-1">
+          <div class="flex items-center justify-between border-b-2 border-[#171717] pb-3 mb-5">
+            <span class="font-mono-tech text-xs font-extrabold tracking-widest uppercase text-[#1E2A4A]">
+              SALON PROGRAMME · 今夜节目单
+            </span>
+            <span class="font-mono-tech text-xs font-bold text-[#C96F7B]">PARIS · 1838</span>
+          </div>
+
+          <div class="space-y-3.5">
+            <a
+              href="#ch-what"
+              class="block p-3.5 rounded-2xl bg-[#1E2A4A] text-[#F8F4EC] border-2 border-[#171717] shadow-[4px_4px_0_#171717] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] text-[#D4A24C] font-bold">PART 01 · 是什么</div>
+              <div class="font-editorial font-black text-xl mt-0.5">把钢琴变成人声的诗人</div>
+              <div class="font-mono-tech text-[11px] opacity-80">华沙银杯泥土 · 普莱耶尔软槌 · 极致的专注</div>
+            </a>
+
+            <a
+              href="#ch-forms"
+              class="block p-3.5 rounded-2xl bg-[#D4A24C] text-[#171717] border-2 border-[#171717] shadow-[4px_4px_0_#171717] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] font-bold opacity-80">PART 02 · 五种体裁</div>
+              <div class="font-editorial font-black text-xl mt-0.5">夜曲、玛祖卡到叙事曲</div>
+              <div class="font-mono-tech text-[11px] opacity-80">附玛祖卡二三拍反常重音图解</div>
+            </a>
+
+            <a
+              href="#ch-rubato"
+              class="block p-3.5 rounded-2xl bg-[#C96F7B] text-white border-2 border-[#171717] shadow-[4px_4px_0_#171717] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] opacity-90">PART 03 · 呼吸滑块</div>
+              <div class="font-editorial font-black text-xl mt-0.5">Rubato 与制音踏板台</div>
+              <div class="font-mono-tech text-[11px] opacity-90">树干与枝叶的弹性速度实验</div>
+            </a>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <a
+                href="#ch-tracks"
+                class="block p-3 rounded-2xl bg-white text-[#1E2A4A] border-2 border-[#171717] shadow-[3px_3px_0_#171717] hover:-translate-y-0.5 transition-transform"
+              >
+                <div class="font-mono-tech text-[10px] text-[#C96F7B] font-bold">PART 04</div>
+                <div class="font-editorial font-black text-base mt-0.5">12 首大师墙</div>
+              </a>
+              <a
+                href="#ch-quiz"
+                class="block p-3 rounded-2xl bg-[#171717] text-[#D4A24C] border-2 border-[#171717] shadow-[3px_3px_0_#C96F7B] hover:-translate-y-0.5 transition-transform"
+              >
+                <div class="font-mono-tech text-[10px] opacity-80">PART 05</div>
+                <div class="font-editorial font-black text-base mt-0.5">盲听与藏胶</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== PART 1: WHAT MAKES CHOPIN UNIQUE (#ch-what) ==================== */}
+<section
+  id="ch-what"
+  class="relative overflow-x-clip bg-[#1E2A4A] text-[#F8F4EC] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#171717]"
+>
+  <div
+    class="pointer-events-none absolute -top-20 right-10 w-60 h-60 sm:w-80 sm:h-80 rounded-full bg-[#C96F7B] opacity-75"
+    aria-hidden="true"
+  />
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[14vw] sm:text-[8rem] leading-[0.85] tracking-tighter text-white/12 select-none">
+        PIANO POET
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#D4A24C] text-[#171717] border-2 border-[#171717] font-mono-tech text-xs font-extrabold">
+          PART 01 · 是什么 · 为什么独爱一台钢琴
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-[#F8F4EC]">
+          把打击乐器教出人类的叹息
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-8">
+      <div class="lg:col-span-7 bg-[#F8F4EC] text-[#171717] rounded-[2rem] p-5 sm:p-7 border-2 border-[#171717] shadow-[7px_7px_0_#171717] space-y-4 text-sm sm:text-base leading-relaxed">
+        <p>
+          翻开肖邦留下的全部作品目录，几乎每一页都印着钢琴的影子。同代作曲家忙着用百人乐团制造雷鸣，他却像一位沉静的金匠，一辈子守在黑白琴键旁，把这件原本靠木槌敲击发声的乐器调教出了<strong>像丝绸一样连贯的歌唱呼吸</strong>。
+        </p>
+        <p>
+          二十岁离开华沙那天，朋友们送给他一只装满波兰泥土的银杯。几个月后华沙起义惨遭镇压，肖邦从此再也没能踏上故土，那份回不去的痛楚化进了他的夜曲与玛祖卡，让柔美旋律底下始终藏着一层发烫的暗流。
+        </p>
+        <p>
+          他偏爱法国普莱耶尔钢琴柔和通透的音色，习惯在只有二三十位听众的烛光客厅里演奏。当你戴上耳机听肖邦，耳朵离琴槌只有半步之遥，连踏板抬起时琴弦最细微的共振都清晰可闻。
+        </p>
+      </div>
+
+      {/* Three Sensory Coordinates */}
+      <div class="lg:col-span-5 bg-[#D4A24C] text-[#171717] rounded-[2rem] p-5 sm:p-6 border-2 border-[#171717] shadow-[7px_7px_0_#171717] space-y-3.5">
+        <div class="font-mono-tech text-xs font-extrabold uppercase tracking-wider">
+          THREE SENSORY KEYS · 听懂肖邦的三把钥匙
+        </div>
+
+        <div class="bg-[#F8F4EC] rounded-2xl p-3.5 border-2 border-[#171717]">
+          <div class="font-mono-tech text-[11px] font-extrabold text-[#1E2A4A]">KEY 01 · 美声花腔</div>
+          <p class="text-xs sm:text-sm font-bold mt-1">
+            他反复叮嘱学生去听意大利歌剧，右手旋律里的细碎装饰音全在模仿女高音换气时的轻颤。
+          </p>
+        </div>
+
+        <div class="bg-[#1E2A4A] text-[#F8F4EC] rounded-2xl p-3.5 border-2 border-[#171717]">
+          <div class="font-mono-tech text-[11px] font-extrabold text-[#D4A24C]">KEY 02 · 和声暗流</div>
+          <p class="text-xs sm:text-sm font-bold mt-1">
+            看似清甜的旋律底下，左手半音阶悄悄滑向陌生调性，让笑容一瞬间染上微酸的怅惘。
+          </p>
+        </div>
+
+        <div class="bg-[#C96F7B] text-white rounded-2xl p-3.5 border-2 border-[#171717]">
+          <div class="font-mono-tech text-[11px] font-extrabold text-[#F8F4EC]">KEY 03 · 银杯乡愁</div>
+          <p class="text-xs sm:text-sm font-bold mt-1">
+            波兰民间舞步的切分与重音，让他在巴黎上流沙龙里始终带着一眼就能认出的异乡风骨。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== PART 2: FIVE CHOPIN FORMS (#ch-forms) ==================== */}
+<section
+  id="ch-forms"
+  class="relative overflow-x-clip bg-[#D4A24C] text-[#171717] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#171717]"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[14vw] sm:text-[8rem] leading-[0.85] tracking-tighter text-[#171717]/12 select-none">
+        5 FORMS
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#1E2A4A] text-[#D4A24C] border-2 border-[#171717] font-mono-tech text-xs font-extrabold">
+          PART 02 · 五种体裁 · 认出肖邦的五张面孔
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-[#171717]">
+          从午夜夜曲到波兰玛祖卡
+        </h2>
+      </div>
+    </div>
+
+    <p class="max-w-3xl text-sm sm:text-base leading-relaxed font-medium text-[#171717]/85 mb-6">
+      第一次翻开肖邦歌单，满屏都是夜曲、圆舞曲、玛祖卡、练习曲和叙事曲。其实每种体裁都有鲜明的节拍脾气，点开下面五个标签，对照重音落点图和大师实录，两分钟就能把它们分得清清楚楚。
+    </p>
+
+    <ChopinFormsExplorer client:visible />
+  </div>
+</section>
+
+{/* ==================== PART 3: RUBATO & PEDAL LAB (#ch-rubato) ==================== */}
+<section
+  id="ch-rubato"
+  class="relative overflow-x-clip bg-[#C96F7B] text-white py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#171717]"
+>
+  <div
+    class="pointer-events-none absolute -bottom-24 -left-16 w-64 h-64 sm:w-88 sm:h-88 rounded-full bg-[#1E2A4A] opacity-85"
+    aria-hidden="true"
+  />
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[14vw] sm:text-[8rem] leading-[0.85] tracking-tighter text-white/16 select-none">
+        RUBATO
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#1E2A4A] text-[#D4A24C] border-2 border-[#171717] font-mono-tech text-xs font-extrabold">
+          PART 03 · 呼吸滑块 · 为什么机器弹不出肖邦味
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-white">
+          树干稳在泥土里，枝叶随风晃动
+        </h2>
+      </div>
+    </div>
+
+    <div class="bg-[#F8F4EC] text-[#171717] rounded-[2rem] p-5 sm:p-6 border-2 border-[#171717] shadow-[7px_7px_0_#171717] mb-8 text-sm sm:text-base leading-relaxed space-y-3">
+      <p>
+        李斯特听完肖邦弹琴后，曾留下一个传诵百年的比喻。他指向窗外一棵大树，说肖邦的弹性速度就像微风吹过枝头，树叶微微摇曳，粗壮的树干却纹丝不动。
+      </p>
+      <p>
+        演奏者用左手守住克制的拍子，右手则在旋律最动情的地方偷偷借走几十毫秒，再于乐句尾声轻巧还回去。拖动下方两根滑块，亲眼看看枝叶如何绕着树干呼吸，制音踏板又如何给音符蒙上一层烛光水雾。
+      </p>
+    </div>
+
+    <RubatoVisualizer client:visible />
+  </div>
+</section>
+
+{/* ==================== PART 4: 12 MASTER RECORDINGS WALL (#ch-tracks) ==================== */}
+<section
+  id="ch-tracks"
+  class="relative overflow-x-clip bg-[#1E2A4A] text-[#F8F4EC] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#171717]"
+>
+  <div
+    class="pointer-events-none absolute -top-24 -left-20 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#D4A24C] opacity-80"
+    aria-hidden="true"
+  />
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[13vw] sm:text-[7.5rem] leading-[0.85] tracking-tighter text-white/14 select-none">
+        MASTER TAPE
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#D4A24C] text-[#171717] border-2 border-[#171717] font-mono-tech text-xs font-extrabold">
+          PART 04 · 100% 大师真实钢琴母带
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-[#F8F4EC]">
+          十二首必听肖邦名演唱片墙
+        </h2>
+      </div>
+    </div>
+
+    <div class="bg-[#F8F4EC] text-[#171717] rounded-[2rem] p-5 sm:p-6 border-2 border-[#171717] shadow-[7px_7px_0_#171717] mb-8 text-sm sm:text-base leading-relaxed">
+      <p>
+        这里没有一首合成器或轻音乐翻弹。全部十二段音频均来自鲁宾斯坦、波里尼、齐默尔曼、阿格里奇、霍洛维茨、阿什肯纳齐与布雷哈奇的经典唱片实录，点开即可直听三十秒原声，也可一键跳转完整现场。
+      </p>
+    </div>
+
+    <ChopinMasterRecordWall client:visible />
+  </div>
+</section>
+
+{/* ==================== PART 5: BLIND QUIZ, MASTER COMPARISON & VINYL ARCHIVE (#ch-quiz) ==================== */}
+<section
+  id="ch-quiz"
+  class="relative overflow-x-clip bg-[#F8F4EC] text-[#171717] py-16 sm:py-24 px-4 sm:px-8"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <ChopinFormMatcher client:visible />
+
+    <footer class="mt-16 pt-8 border-t-2 border-dashed border-[#171717]/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#171717]/80">
+      <div>
+        <div class="font-display font-extrabold text-base text-[#1E2A4A]">
+          ✦ SONORA ZINE 《声色志》· ISSUE 15 · 肖邦与钢琴诗篇
+        </div>
+        <p class="mt-1">
+          蜡烛终会燃尽，留声机里的黑白键却一直在呼吸。愿你在某个安静的夜里，听见属于自己的那首夜曲。
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a
+          href="../issue-14/"
+          class="tactile-btn px-4 py-2 rounded-full bg-white border-2 border-[#171717] font-extrabold text-[#171717]"
+        >
+          ← 14 嘻哈
+        </a>
+        <a
+          href="../issue-16/"
+          class="tactile-btn px-4 py-2 rounded-full bg-[#1E2A4A] text-[#D4A24C] font-extrabold"
+        >
+          16 游戏乐 →
+        </a>
+      </div>
+    </footer>
+  </div>
+</section>

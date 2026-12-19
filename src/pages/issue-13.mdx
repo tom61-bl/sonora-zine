@@ -1,0 +1,359 @@
+---
+layout: ../layouts/MagazineLayout.astro
+title: 'SONORA 《声色志》· ISSUE 13：摇滚乐五十年——电吉他怎样改写了青年文化'
+description: '青年音乐通识特刊：12首摇滚史里程碑官方原声、实时失真单块波形工作台与四段真声盲听挑战，听懂电吉他如何重塑五十年青年文化。'
+activeIssue: '13'
+bodyBg: 'bg-[#F7F4EC] text-[#18181B]'
+---
+
+import {
+  RockCoverSampler,
+  RockErasTimeline,
+  GuitarPedalBench,
+  RockRecordRack,
+} from '../components/issue13/RockVisuals';
+import RiffOrChordGame from '../components/issue13/RockGameAndArchive';
+
+{/* ==================== COVER: LIVEHOUSE XEROX POSTER × STOMPBOX COLLAGE ==================== */}
+<section
+  id="cover"
+  class="relative overflow-x-clip bg-[#F7F4EC] text-[#18181B] pt-24 pb-20 sm:pt-28 sm:pb-28 px-4 sm:px-8 border-b-4 border-[#18181B]"
+>
+  {/* Bold Xerox Poster & Tube Amp Color Blobs */}
+  <div
+    class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 sm:w-[27rem] sm:h-[27rem] rounded-full bg-[#C92A2A] opacity-95"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none absolute -bottom-24 -left-20 w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-[#18181B] opacity-95"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none hidden md:block absolute top-36 right-52 w-24 h-48 rounded-full bg-[#F59F00] rotate-12 border-2 border-[#18181B]"
+    aria-hidden="true"
+  />
+
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="flex flex-wrap items-center gap-2 mb-6">
+      <span class="px-3.5 py-1 rounded-full bg-[#18181B] text-[#F59F00] font-mono-tech text-xs font-extrabold tracking-widest">
+        SONORA ZINE · ISSUE 13
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-[#C92A2A] text-[#F7F4EC] border-2 border-[#18181B] font-mono-tech text-xs font-extrabold -rotate-2">
+        50 YEARS OF ROCK
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-[#F59F00] text-[#18181B] border-2 border-[#18181B] font-mono-tech text-xs font-extrabold rotate-1">
+        100% REAL STUDIO MASTERS
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      {/* Left: Giant Display Title + Sensory Lead */}
+      <div class="lg:col-span-7">
+        <div class="font-display font-extrabold text-[15vw] sm:text-[7.5rem] leading-[0.85] tracking-tighter text-[#18181B]/12 select-none">
+          OVERDRIVE
+        </div>
+        <h1 class="font-editorial font-black text-5xl sm:text-7xl leading-[1.08] -mt-4 sm:-mt-8 relative z-10 text-[#18181B]">
+          摇滚乐五十年<span class="text-[#C92A2A]">·</span>13
+        </h1>
+        <p class="mt-4 inline-block bg-[#F59F00] border-2 border-[#18181B] shadow-[5px_5px_0_#18181B] px-4 py-2 rounded-2xl font-extrabold text-sm sm:text-lg -rotate-1">
+          电吉他怎样改写了青年文化
+        </p>
+
+        <div class="mt-6 bg-white/95 rounded-[2rem] p-5 sm:p-6 border-2 border-[#18181B] shadow-[7px_7px_0_#18181B] text-sm sm:text-base leading-relaxed space-y-3">
+          <p>
+            金属插头捅进音箱插孔的那一声低沉电流，曾让半个世纪里的父母皱紧眉头，却让无数少年在车库与地下室里瞬间挺直腰杆。
+          </p>
+          <p>
+            从查克·贝里在舞厅拨响的第一串清脆双音，到科特·柯本在西雅图一脚踩爆失真踏板，<strong>电吉他把青年的情绪变成了可被放大的物理声压</strong>。戴上耳机，十二首官方原版母带录音陪你走完这五十年狂飙。
+          </p>
+        </div>
+
+        <RockCoverSampler client:load />
+      </div>
+
+      {/* Right: Xerox Gig Flyer Setlist */}
+      <div class="lg:col-span-5">
+        <div class="bg-[#F7F4EC] rounded-[2.2rem] p-6 sm:p-7 border-2 border-[#18181B] shadow-[10px_10px_0_#18181B] rotate-1">
+          <div class="flex items-center justify-between border-b-2 border-[#18181B] pb-3 mb-5">
+            <span class="font-mono-tech text-xs font-extrabold tracking-widest uppercase text-[#C92A2A]">
+              TONIGHT’S SETLIST · 今夜演出单
+            </span>
+            <span class="font-mono-tech text-xs font-bold text-[#18181B]/60">VOL. 13 · ALL AGES</span>
+          </div>
+
+          <div class="space-y-3.5">
+            <a
+              href="#r-what"
+              class="block p-3.5 rounded-2xl bg-[#F59F00] text-[#18181B] border-2 border-[#18181B] shadow-[4px_4px_0_#18181B] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] font-bold opacity-80">PART 01 · 通电时刻</div>
+              <div class="font-editorial font-black text-xl mt-0.5">当吉他插上电源之后</div>
+              <div class="font-mono-tech text-[11px] opacity-75">音量、失真与青年身份的诞生</div>
+            </a>
+
+            <a
+              href="#r-eras"
+              class="block p-3.5 rounded-2xl bg-[#C92A2A] text-[#F7F4EC] border-2 border-[#18181B] shadow-[4px_4px_0_#18181B] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] opacity-85">PART 02 · 五十年浪潮</div>
+              <div class="font-editorial font-black text-xl mt-0.5">五个世代的声音接力</div>
+              <div class="font-mono-tech text-[11px] opacity-85">破晓 · 硬摇滚与前卫 · 朋克 · 金属与另类 · 后摇复兴</div>
+            </a>
+
+            <a
+              href="#r-gear"
+              class="block p-3.5 rounded-2xl bg-[#18181B] text-[#F7F4EC] border-2 border-[#18181B] shadow-[4px_4px_0_#C92A2A] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] text-[#F59F00]">PART 03 · 交互工作台</div>
+              <div class="font-editorial font-black text-xl mt-0.5">失真单块与波形解剖</div>
+              <div class="font-mono-tech text-[11px] opacity-85">亲手拧动 Gain / Tone / Reverb 对照真实录音</div>
+            </a>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <a
+                href="#r-tracks"
+                class="block p-3 rounded-2xl bg-white text-[#18181B] border-2 border-[#18181B] shadow-[3px_3px_0_#18181B] hover:-translate-y-0.5 transition-transform"
+              >
+                <div class="font-mono-tech text-[10px] text-[#C92A2A] font-extrabold">PART 04</div>
+                <div class="font-editorial font-black text-base mt-0.5">12 首母带墙</div>
+              </a>
+              <a
+                href="#r-quiz"
+                class="block p-3 rounded-2xl bg-[#F59F00] text-[#18181B] border-2 border-[#18181B] shadow-[3px_3px_0_#18181B] hover:-translate-y-0.5 transition-transform"
+              >
+                <div class="font-mono-tech text-[10px] font-extrabold opacity-80">PART 05</div>
+                <div class="font-editorial font-black text-base mt-0.5">盲听与票根</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== PART 1: WHAT & WHY (#r-what) ==================== */}
+<section
+  id="r-what"
+  class="relative overflow-x-clip bg-[#18181B] text-[#F7F4EC] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#18181B]"
+>
+  <div
+    class="pointer-events-none absolute -top-20 right-10 w-60 h-60 sm:w-80 sm:h-80 rounded-full bg-[#C92A2A] opacity-85"
+    aria-hidden="true"
+  />
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.85] tracking-tighter text-white/12 select-none">
+        PLUG IN
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#F59F00] text-[#18181B] border-2 border-[#18181B] font-mono-tech text-xs font-extrabold">
+          PART 01 · 电吉他与青年文化
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-white">
+          当木箱换成拾音器，卧室变成了现场
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-8">
+      <div class="lg:col-span-7 bg-[#F7F4EC] text-[#18181B] rounded-[2rem] p-5 sm:p-7 border-2 border-[#18181B] shadow-[7px_7px_0_#C92A2A] space-y-4 text-sm sm:text-base leading-relaxed">
+        <p>
+          二十世纪中叶以前，流行乐坛属于大型铜管爵士乐队与正装歌手。一把没有扩音的木吉他坐在乐池角落，稍微用力扫弦就会被萨克斯风和钢琴彻底淹没。
+        </p>
+        <p>
+          装上磁铁拾音器并接通电子管音箱之后，局面彻底翻转。三四个穿着牛仔裤的普通青年，靠一把电吉他、一把贝斯和一套架子鼓，就能制造出盖过交响乐团的声浪，<strong>普通人第一次拥有了低门槛的公共扩音器</strong>。
+        </p>
+        <p>
+          更有意思的是那场美丽的工程意外。早期音箱开到最大音量时会过载破音，工程师原本把它当成必须消除的故障，吉他手却爱上了那种嘶哑滚烫的颗粒感，失真从此成为摇滚乐最迷人的情绪颜料。
+        </p>
+      </div>
+
+      {/* 3-Step Signal Chain Card */}
+      <div class="lg:col-span-5 bg-[#F59F00] text-[#18181B] rounded-[2rem] p-5 sm:p-6 border-2 border-[#18181B] shadow-[7px_7px_0_#18181B] space-y-3.5">
+        <div class="font-mono-tech text-xs font-extrabold uppercase tracking-wider">
+          SIGNAL TO CULTURE · 从电流到文化的三级跳
+        </div>
+
+        <div class="bg-[#F7F4EC] rounded-2xl p-3.5 border-2 border-[#18181B]">
+          <div class="font-mono-tech text-[11px] font-extrabold text-[#C92A2A]">01 · 拾音与破音</div>
+          <p class="text-xs sm:text-sm font-bold mt-1">钢弦震动化作电流，被电子管推入饱和削波，粗糙质感反而直击胸口。</p>
+        </div>
+
+        <div class="bg-[#C92A2A] text-[#F7F4EC] rounded-2xl p-3.5 border-2 border-[#18181B]">
+          <div class="font-mono-tech text-[11px] font-extrabold text-[#F59F00]">02 · 四人小队编制</div>
+          <p class="text-xs sm:text-sm font-bold mt-1">不必仰仗唱片公司管弦乐团，几个同校好友在车库排练两周就能上台开演。</p>
+        </div>
+
+        <div class="bg-[#18181B] text-[#F7F4EC] rounded-2xl p-3.5 border-2 border-[#18181B]">
+          <div class="font-mono-tech text-[11px] font-extrabold text-[#F59F00]">03 · 青年部落暗号</div>
+          <p class="text-xs sm:text-sm font-bold mt-1">皮衣、油印海报、乐队徽章与现场甩头，让同一首歌里的人瞬间认出彼此。</p>
+        </div>
+      </div>
+    </div>
+
+    {/* 3 Pillars */}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-[#F7F4EC] text-[#18181B] rounded-[1.75rem] p-5 border-2 border-[#18181B] shadow-[6px_6px_0_#F59F00]">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#C92A2A] text-[#F7F4EC] font-mono-tech text-[11px] font-extrabold mb-2.5">
+          RIFF · 黄金连复段
+        </span>
+        <h3 class="font-editorial font-black text-xl mb-2">两秒钟就能认出的灵魂</h3>
+        <p class="text-xs sm:text-sm leading-relaxed text-[#18181B]/85">
+          一首经典摇滚往往靠短短几拍反复出现的吉他乐句立住骨架。它像钩子一样勾住听觉记忆，前奏刚响就能让整座场馆同时欢呼。
+        </p>
+      </div>
+
+      <div class="bg-[#F7F4EC] text-[#18181B] rounded-[1.75rem] p-5 border-2 border-[#18181B] shadow-[6px_6px_0_#C92A2A]">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#18181B] text-[#F59F00] font-mono-tech text-[11px] font-extrabold mb-2.5">
+          DYNAMIC · 呼吸与爆发
+        </span>
+        <h3 class="font-editorial font-black text-xl mb-2">安静反衬出真正的震耳</h3>
+        <p class="text-xs sm:text-sm leading-relaxed text-[#18181B]/85">
+          从头吵到尾只会让耳朵麻木。真正让人起鸡皮疙瘩的瞬间，常常藏在清音低语突然切换成全乐队失真齐奏的那半拍停顿里。
+        </p>
+      </div>
+
+      <div class="bg-[#F7F4EC] text-[#18181B] rounded-[1.75rem] p-5 border-2 border-[#18181B] shadow-[6px_6px_0_#F59F00]">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#F59F00] text-[#18181B] font-mono-tech text-[11px] font-extrabold mb-2.5">
+          DIY · 自己动手
+        </span>
+        <h3 class="font-editorial font-black text-xl mb-2">不完美才是现场的体温</h3>
+        <p class="text-xs sm:text-sm leading-relaxed text-[#18181B]/85">
+          轻微跑偏的推弦、拨片擦过缠弦的杂音、汗水滴在效果器外壳上的痕迹，共同留住了活生生的人类呼吸。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== PART 2: 50 YEARS ERAS (#r-eras) ==================== */}
+<section
+  id="r-eras"
+  class="relative overflow-x-clip bg-[#C92A2A] text-[#F7F4EC] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#18181B]"
+>
+  <div
+    class="pointer-events-none absolute -bottom-24 -left-16 w-64 h-64 sm:w-88 sm:h-88 rounded-full bg-[#F59F00] opacity-90"
+    aria-hidden="true"
+  />
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.85] tracking-tighter text-white/16 select-none">
+        5 WAVES
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#F59F00] text-[#18181B] border-2 border-[#18181B] font-mono-tech text-xs font-extrabold">
+          PART 02 · 五十年编年图谱
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-white">
+          电吉他接力棒传过了五个世代
+        </h2>
+      </div>
+    </div>
+
+    <div class="bg-[#F7F4EC] text-[#18181B] rounded-[2rem] p-5 sm:p-6 border-2 border-[#18181B] shadow-[7px_7px_0_#18181B] mb-8 text-sm sm:text-base leading-relaxed">
+      <p>
+        每一代年轻人都在用前辈留下的六根琴弦，重新发明属于自己的脾气。切换下方五个时间切片，<strong>顺着音色变迁听完半个世纪的青年史</strong>。
+      </p>
+    </div>
+
+    <RockErasTimeline client:visible />
+  </div>
+</section>
+
+{/* ==================== PART 3: INTERACTIVE STOMPBOX BENCH (#r-gear) ==================== */}
+<section
+  id="r-gear"
+  class="relative overflow-x-clip bg-[#F59F00] text-[#18181B] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#18181B]"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[14vw] sm:text-[8rem] leading-[0.85] tracking-tighter text-[#18181B]/12 select-none">
+        STOMPBOX
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#18181B] text-[#F59F00] font-mono-tech text-xs font-extrabold">
+          PART 03 · 失真单块实验台
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-[#18181B]">
+          清音、过载与重失真究竟差在哪
+        </h2>
+      </div>
+    </div>
+
+    <p class="max-w-3xl text-sm sm:text-base leading-relaxed font-medium text-[#18181B]/90 mb-6">
+      吉他手脚边那排五颜六色的铁盒子，把同一根钢弦的震动塑造成截然不同的性格。拖动下面三枚旋钮观察波形怎样被削平，再直接踩下三颗脚钉按钮，<strong>用耳朵对照真实母带里的清音、过载与重失真</strong>。
+    </p>
+
+    <GuitarPedalBench client:visible />
+  </div>
+</section>
+
+{/* ==================== PART 4: 12 AUTHENTIC ROCK MASTERS (#r-tracks) ==================== */}
+<section
+  id="r-tracks"
+  class="relative overflow-x-clip bg-[#18181B] text-[#F7F4EC] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#18181B]"
+>
+  <div
+    class="pointer-events-none absolute -top-24 -left-20 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#C92A2A] opacity-80"
+    aria-hidden="true"
+  />
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[14vw] sm:text-[8rem] leading-[0.85] tracking-tighter text-white/12 select-none">
+        12 MASTERS
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#C92A2A] text-[#F7F4EC] border-2 border-[#18181B] font-mono-tech text-xs font-extrabold">
+          PART 04 · 100% 官方录音室母带
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-white">
+          十二张不可绕过的摇滚唱片墙
+        </h2>
+      </div>
+    </div>
+
+    <div class="bg-[#F7F4EC] text-[#18181B] rounded-[2rem] p-5 sm:p-6 border-2 border-[#18181B] shadow-[7px_7px_0_#F59F00] mb-8 text-sm sm:text-base leading-relaxed">
+      <p>
+        这里收录的十二段声音全部取自官方原始录音室专辑，没有任何翻唱或合成伴奏混入其中。挑一张你还没听过的唱片点下播放，<strong>顺着时间坐标把五十年摇滚史一次听穿</strong>。
+      </p>
+    </div>
+
+    <RockRecordRack client:visible />
+  </div>
+</section>
+
+{/* ==================== PART 5: BLIND LISTENING GAME & LIVEHOUSE TICKETS (#r-quiz) ==================== */}
+<section
+  id="r-quiz"
+  class="relative overflow-x-clip bg-[#F7F4EC] text-[#18181B] py-16 sm:py-24 px-4 sm:px-8"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <RiffOrChordGame client:visible />
+
+    <footer class="mt-16 pt-8 border-t-2 border-dashed border-[#18181B]/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#18181B]/80">
+      <div>
+        <div class="font-display font-extrabold text-base text-[#18181B]">
+          ✦ SONORA ZINE 《声色志》· ISSUE 13 · 摇滚乐五十年
+        </div>
+        <p class="mt-1">
+          音箱的电子管还在微微发烫。本期十二段试听均为官方母带实录，愿你在下一场现场里站在最靠近音箱的位置。
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a
+          href="../issue-12/"
+          class="tactile-btn px-4 py-2 rounded-full bg-white border-2 border-[#18181B] font-extrabold text-[#18181B]"
+        >
+          ← 12 电子音乐
+        </a>
+        <a
+          href="../issue-14/"
+          class="tactile-btn px-4 py-2 rounded-full bg-[#18181B] text-[#F59F00] font-extrabold"
+        >
+          14 民谣与根源 →
+        </a>
+      </div>
+    </footer>
+  </div>
+</section>

@@ -18,6 +18,10 @@
 - **ISSUE 10 · 《音乐剧中的音乐：当角色开口歌唱，戏剧如何直击灵魂》**：https://tom61-bl.github.io/sonora-zine/issue-10/
 - **ISSUE 11 · 《电影配乐：银幕之外的第二位导演》**：https://tom61-bl.github.io/sonora-zine/issue-11/
 - **ISSUE 12 · 《中国乐：山水与金石，中国音乐的听觉宇宙》**：https://tom61-bl.github.io/sonora-zine/issue-12/
+- **ISSUE 13 · 《摇滚乐五十年：电吉他怎样改写了青年文化》**：https://tom61-bl.github.io/sonora-zine/issue-13/
+- **ISSUE 14 · 《嘻哈的采样宇宙：没有一把吉他，也能重写音乐史》**：https://tom61-bl.github.io/sonora-zine/issue-14/
+- **ISSUE 15 · 《肖邦：只用一台钢琴，写出整个浪漫派的眼泪》**：https://tom61-bl.github.io/sonora-zine/issue-15/
+- **ISSUE 16 · 《游戏配乐：没有固定结局的动态交响乐》**：https://tom61-bl.github.io/sonora-zine/issue-16/
 
 ---
 
@@ -132,6 +136,34 @@
   * 🪕 **八音乐器图谱**：古琴、琵琶、二胡、古筝、笛箫、唢呐、编钟与戏曲锣鼓的文武音色与演奏技法
   * 🥁 **戏曲新声与名家原声墙**：西皮二黄板腔、《梁祝》中西交响融合与当代国风破圈 + 4 题听觉美学考场与镇馆打卡卡
 
+### ISSUE 13 · 《摇滚乐五十年：电吉他怎样改写了青年文化》
+* **风格**：Livehouse 复印海报 × 单块效果器拼贴（炙铁锈红 `#C92A2A` × 电子管琥珀 `#F59F00` × 胶皮炭黑 `#18181B` × 复印机米白 `#F7F4EC`）
+* **核心内容与互动（100% 真实摇滚录音室/现场原声直听）**：
+  * 🎸 **效果器参数台（`GuitarPedalBench`）**：拖动 Gain / Tone / Reverb 滑块实时观察波形削波形变，并对照清音、过载、重失真真实原声
+  * ⚡ **五十年演进与原声墙**：从 Chuck Berry、Jimi Hendrix、Led Zeppelin、Pink Floyd 到 Nirvana、Radiohead、Sigur Rós 与 Arctic Monkeys
+  * 🎟️ **盲听辨识小游戏（`RiffOrChordGame`）**：4 段真录音辨别强力和弦、奇数拍前卫、布鲁斯推弦与静噪动态反差 + 6 张 Livehouse 票根打卡
+
+### ISSUE 14 · 《嘻哈的采样宇宙：没有一把吉他，也能重写音乐史》
+* **风格**：唱片箱淘碟 × MPC 打击垫 × 磁带标签拼贴（街头明黄 `#FFD43B` × 喷漆群青 `#1C4ED8` × 黑胶炭黑 `#111111` × 荧光珊瑚 `#FF5D5D`）
+* **核心内容与互动（100% 真实老灵魂乐/爵士原曲与经典嘻哈原声直听）**：
+  * 🎛️ **MPC 切片与 Swing 摇摆台（`SampleChopBoard`）**：自由重排 4 枚切片并拖动 Swing（50%–70%）与 BPM，直观理解 J Dilla 式微时差律动
+  * 🔁 **原曲对照实验**：真实听见老灵魂乐/放克/爵士母带如何被切碎重组为 A Tribe Called Quest、Nas、Wu-Tang Clan、Kanye West、Kendrick Lamar 等经典
+  * 🕵️ **采样侦探配对赛（`SampleDetectiveGame`）**：听 30 秒复古原曲猜出对应的嘻哈采样名作 + 6 张淘碟黑胶打卡卡
+
+### ISSUE 15 · 《肖邦：只用一台钢琴，写出整个浪漫派的眼泪》
+* **风格**：华沙烛光沙龙 × 复古乐谱拼贴（华沙夜靛 `#1E2A4A` × 羊皮暖金 `#D4A24C` × 玫瑰雾粉 `#C96F7B` × 象牙白 `#F8F4EC`）
+* **核心内容与互动（100% 真实大师钢琴实录直听）**：
+  * 🎹 **Rubato 弹性速度与踏板呼吸台（`RubatoVisualizer`）**：调节呼吸幅度与踏板延音深度，可视化「左手树干稳住拍子、右手枝叶自由摇曳」与五种体裁切换
+  * 🎼 **大师实录对比与原声墙**：鲁宾斯坦、波利尼、齐默尔曼、阿格里奇、霍洛维茨等名家演绎夜曲、练习曲、玛祖卡、圆舞曲与叙事曲
+  * 🎧 **体裁与名演盲听赛（`ChopinFormMatcher`）**：4 段大师钢琴实录辨识体裁 + 6 张沙龙黑胶收藏卡
+
+### ISSUE 16 · 《游戏配乐：没有固定结局的动态交响乐》
+* **风格**：掌机卡带标签 × 状态机连线拼贴（荧光青柠 `#9EF01A` × 深海电蓝 `#0B3C78` × 像素品红 `#FF2E88` × 暗夜黑 `#0E1117`）
+* **核心内容与互动（100% 真实官方游戏原声带直听）**：
+  * 🎮 **动态音轨状态机（`AdaptiveAudioStateToy`）**：在「安全营地 → 迷雾潜行 → 敌群警报 → Boss 决战」间切换并拖动战斗烈度滑块，观察纵向分层与横向衔接
+  * 🕹️ **经典游戏原声墙**：《Hollow Knight》《Journey》《The Last of Us》《NieR: Automata》《Final Fantasy》《Ori》《Undertale》等真实 OST 导赏
+  * 🏆 **关卡槽位匹配考（`BossOrCampQuiz`）**：听 4 段游戏原声匹配对应玩法场景，解锁成就徽章 + 6 张卡带 OST 打卡卡
+
 ---
 
 ## 🛠️ 技术栈与项目结构
@@ -148,7 +180,7 @@ sonora-zine/
 ├── serve.mjs                        # 零依赖本地静态预览服务器
 ├── .github/workflows/deploy.yml     # GitHub Pages 自动构建发布流
 └── src/
-    ├── layouts/MagazineLayout.astro # 01–12 期极简下拉目录胶囊 + 底部全局音频 HUD
+    ├── layouts/MagazineLayout.astro # 01–16 期极简下拉目录胶囊 + 底部全局音频 HUD
     ├── lib/audioEngine.ts           # 全局单声源总线 + 33 件纯原声乐器采样引擎 & playAcousticPhrase
     ├── styles/global.css            # 印刷颗粒质感、渐变与微动效
     ├── pages/
@@ -163,10 +195,14 @@ sonora-zine/
     │   ├── issue-09.mdx             # ISSUE 09 爵士欣赏专题
     │   ├── issue-10.mdx             # ISSUE 10 音乐剧中的音乐
     │   ├── issue-11.mdx             # ISSUE 11 电影配乐
-    │   └── issue-12.mdx             # ISSUE 12 中国乐
+    │   ├── issue-12.mdx             # ISSUE 12 中国乐
+    │   ├── issue-13.mdx             # ISSUE 13 摇滚乐五十年
+    │   ├── issue-14.mdx             # ISSUE 14 嘻哈的采样宇宙
+    │   ├── issue-15.mdx             # ISSUE 15 肖邦钢琴宇宙
+    │   └── issue-16.mdx             # ISSUE 16 游戏配乐
     └── components/
         ├── ...                      # ISSUE 01 互动图表组件
-        └── issue02..issue12/        # 各期原创互动图表与原声实验室
+        └── issue02..issue16/        # 各期原创互动图表与原声实验室
 ```
 
 ---

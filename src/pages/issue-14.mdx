@@ -1,0 +1,359 @@
+---
+layout: ../layouts/MagazineLayout.astro
+title: 'SONORA 《声色志》· ISSUE 14：嘻哈的采样宇宙——没有一把吉他，也能重写音乐史'
+description: '青年音乐通识特刊：从布朗克斯公园的双唱机到 MPC-3000 摇摆度实验台，12 首 100% 官方原声实录与 5 组原曲对照，带你听懂采样如何把旧黑胶变成新宇宙。'
+activeIssue: '14'
+bodyBg: 'bg-[#FAF8F3] text-[#111111]'
+---
+
+import {
+  HiphopCoverSampler,
+  SampleChopBoard,
+  SamplePairsLab,
+  HiphopTrackWall,
+} from '../components/issue14/HiphopVisuals';
+import HiphopGameAndArchive from '../components/issue14/HiphopGameAndArchive';
+
+{/* ==================== COVER: CRATE-DIGGING × MPC PAD × CASSETTE COLLAGE ==================== */}
+<section
+  id="cover"
+  class="relative overflow-x-clip bg-[#FAF8F3] text-[#111111] pt-24 pb-20 sm:pt-28 sm:pb-28 px-4 sm:px-8 border-b-4 border-[#111111]"
+>
+  {/* Street-Poster Bold Color Geometry */}
+  <div
+    class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 sm:w-[27rem] sm:h-[27rem] rounded-full bg-[#FFD43B] border-4 border-[#111111]"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none absolute -bottom-24 -left-20 w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-[#1C4ED8] opacity-95"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none hidden md:block absolute top-44 right-48 w-24 h-24 rounded-2xl bg-[#FF5D5D] rotate-12 border-2 border-[#111111]"
+    aria-hidden="true"
+  />
+
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="flex flex-wrap items-center gap-2 mb-6">
+      <span class="px-3.5 py-1 rounded-full bg-[#111111] text-[#FFD43B] font-mono-tech text-xs font-extrabold tracking-widest">
+        SONORA ZINE · ISSUE 14
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-[#1C4ED8] text-white border-2 border-[#111111] font-mono-tech text-xs font-extrabold -rotate-1">
+        HIP-HOP SAMPLING
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-[#FF5D5D] text-white border-2 border-[#111111] font-mono-tech text-xs font-extrabold rotate-1">
+        12 REAL MASTERS
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      {/* Left: Giant Display Title + Editorial Lead */}
+      <div class="lg:col-span-7">
+        <div class="font-display font-extrabold text-[15vw] sm:text-[7.2rem] leading-[0.86] tracking-tighter text-[#111111]/12 select-none">
+          DIGGING
+        </div>
+        <h1 class="font-editorial font-black text-5xl sm:text-7xl leading-[1.08] -mt-4 sm:-mt-8 relative z-10 text-[#111111]">
+          嘻哈的采样宇宙<span class="text-[#1C4ED8]">·</span>14
+        </h1>
+        <p class="mt-4 inline-block bg-[#FFD43B] border-2 border-[#111111] shadow-[5px_5px_0_#111111] px-4 py-2 rounded-2xl font-extrabold text-sm sm:text-lg -rotate-1">
+          没有一把吉他，也能重写音乐史
+        </p>
+
+        <div class="mt-6 bg-white/95 rounded-[2rem] p-5 sm:p-6 border-2 border-[#111111] shadow-[7px_7px_0_#111111] text-sm sm:text-base leading-relaxed space-y-3.5">
+          <p>
+            1973 年夏末的纽约布朗克斯，一间社区活动室里没有电吉他，也没有昂贵的排练房。少年 DJ Kool Herc 只搬来两台二手黑胶唱机，把同一张放克唱片里最炸裂的八秒纯鼓点反复接续，整屋子人瞬间跳进了全新的音乐纪元。
+          </p>
+          <p>
+            从那天起，唱针与采样机成了新时代的乐器。制作人钻进积灰的二手唱片箱，把六十年代的灵魂乐情歌、七十年代的爵士钢琴与放克鼓点切碎重组，赋予旧录音第二条生命。戴上耳机，跟着本期十二首官方原声实录，拆开 **把历史切成新律动** 的秘密。
+          </p>
+        </div>
+
+        <HiphopCoverSampler client:load />
+      </div>
+
+      {/* Right: Cassette Tracklist & Section Index */}
+      <div class="lg:col-span-5">
+        <div class="bg-[#FAF8F3] rounded-[2.2rem] p-6 sm:p-7 border-2 border-[#111111] shadow-[10px_10px_0_#111111] rotate-1">
+          <div class="flex items-center justify-between border-b-2 border-[#111111] pb-3 mb-5">
+            <span class="font-mono-tech text-xs font-extrabold tracking-widest uppercase text-[#1C4ED8]">
+              SIDE A · CRATE TAPE 90 MIN
+            </span>
+            <span class="font-mono-tech text-xs font-bold text-[#111111]/60">BPM 84–110</span>
+          </div>
+
+          <div class="space-y-3.5">
+            <a
+              href="#h-what"
+              class="block p-3.5 rounded-2xl bg-[#FFD43B] text-[#111111] border-2 border-[#111111] shadow-[4px_4px_0_#111111] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] font-bold opacity-80">PART 01 · 是什么</div>
+              <div class="font-editorial font-black text-xl mt-0.5">两台唱机如何长出新宇宙</div>
+              <div class="font-mono-tech text-[11px] opacity-75">Breakbeat · 淘碟文化 · 切片重组</div>
+            </a>
+
+            <a
+              href="#h-lineage"
+              class="block p-3.5 rounded-2xl bg-[#1C4ED8] text-white border-2 border-[#111111] shadow-[4px_4px_0_#111111] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] opacity-85">PART 02 · 采样台</div>
+              <div class="font-editorial font-black text-xl mt-0.5">MPC 4×4 切片与摇摆度实验台</div>
+              <div class="font-mono-tech text-[11px] opacity-85">亲手重排切片 · 拖动 50%–70% Swing</div>
+            </a>
+
+            <a
+              href="#h-pairs"
+              class="block p-3.5 rounded-2xl bg-[#111111] text-white border-2 border-[#111111] shadow-[4px_4px_0_#FF5D5D] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] text-[#FFD43B]">PART 03 · 原曲对照</div>
+              <div class="font-editorial font-black text-xl mt-0.5">五组老黑胶到经典的变形记</div>
+              <div class="font-mono-tech text-[11px] opacity-85">James Brown · Ahmad Jamal · The Charmels · Curtis Mayfield</div>
+            </a>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <a
+                href="#h-tracks"
+                class="block p-3 rounded-2xl bg-[#FF5D5D] text-white border-2 border-[#111111] shadow-[3px_3px_0_#111111] hover:-translate-y-0.5 transition-transform"
+              >
+                <div class="font-mono-tech text-[10px] opacity-90">PART 04</div>
+                <div class="font-editorial font-black text-base mt-0.5">12 首原声墙</div>
+              </a>
+              <a
+                href="#h-quiz"
+                class="block p-3 rounded-2xl bg-white text-[#111111] border-2 border-[#111111] shadow-[3px_3px_0_#111111] hover:-translate-y-0.5 transition-transform"
+              >
+                <div class="font-mono-tech text-[10px] text-[#1C4ED8] font-bold">PART 05</div>
+                <div class="font-editorial font-black text-base mt-0.5">侦探赛 & 淘碟</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== PART 1: WHAT IS SAMPLING (#h-what) ==================== */}
+<section
+  id="h-what"
+  class="relative overflow-x-clip bg-[#111111] text-[#FAF8F3] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#111111]"
+>
+  <div
+    class="pointer-events-none absolute -top-20 right-10 w-60 h-60 sm:w-80 sm:h-80 rounded-full bg-[#1C4ED8] opacity-85"
+    aria-hidden="true"
+  />
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.85] tracking-tighter text-white/12 select-none">
+        BREAKBEAT
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#FFD43B] text-[#111111] border-2 border-[#111111] font-mono-tech text-xs font-extrabold">
+          PART 01 · 是什么 · 采样如何诞生
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-white">
+          把老唱片剪开，装进自己的心跳
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-8">
+      <div class="lg:col-span-7 bg-[#FAF8F3] text-[#111111] rounded-[2rem] p-5 sm:p-7 border-2 border-[#111111] shadow-[7px_7px_0_#FFD43B] space-y-4 text-sm sm:text-base leading-relaxed">
+        <p>
+          很多人第一次听说采样，会误以为它只是把别人的歌直接贴过来省事。走进任何一间节拍制作人的工作室，你就会发现事实远比想象费工夫。
+        </p>
+        <p>
+          桌角堆满从旧货市场背回来的黑胶，封面发黄，边角起毛。制作人戴着监听耳机听完一整张无人问津的七十年代唱片，有时只为了抓出第三分钟里短短两秒的钢琴残响。
+        </p>
+        <p>
+          接下来才是魔法真正发生的时刻。降速、升调、切分、滤掉刺耳的高频，再叠上一套沉甸甸的底鼓与军鼓。原曲里的一声叹息被放进新的节奏骨架后，彻底长出了另一种脾气。
+        </p>
+      </div>
+
+      {/* 3-Step Sampling Alchemy Card */}
+      <div class="lg:col-span-5 bg-[#FFD43B] text-[#111111] rounded-[2rem] p-5 sm:p-6 border-2 border-[#111111] shadow-[7px_7px_0_#FF5D5D] space-y-3.5">
+        <div class="font-mono-tech text-xs font-extrabold uppercase tracking-wider">
+          SAMPLING ALCHEMY · 三步炼金术
+        </div>
+
+        <div class="bg-white rounded-2xl p-3.5 border-2 border-[#111111]">
+          <div class="font-mono-tech text-[11px] font-extrabold text-[#1C4ED8]">STEP 01 · 淘碟 DIGGING</div>
+          <p class="text-xs sm:text-sm font-bold mt-1">在旧黑胶箱里翻找冷门灵魂、爵士与放克母带，寻找能触电的几秒片段。</p>
+        </div>
+
+        <div class="bg-[#FF5D5D] text-white rounded-2xl p-3.5 border-2 border-[#111111]">
+          <div class="font-mono-tech text-[11px] font-extrabold text-[#FFD43B]">STEP 02 · 切片 CHOPPING</div>
+          <p class="text-xs sm:text-sm font-bold mt-1">把乐句剁成独立小块分给不同打击垫，打乱顺序重新弹奏出新旋律。</p>
+        </div>
+
+        <div class="bg-[#111111] text-[#FAF8F3] rounded-2xl p-3.5 border-2 border-[#111111]">
+          <div class="font-mono-tech text-[11px] font-extrabold text-[#FFD43B]">STEP 03 · 注入摇摆 SWING</div>
+          <p class="text-xs sm:text-sm font-bold mt-1">关掉死板的机器对齐，让鼓点微微拖后十几毫秒，赋予机器真人般的呼吸。</p>
+        </div>
+      </div>
+    </div>
+
+    {/* 3 Cultural Pillars */}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-[#FAF8F3] text-[#111111] rounded-[1.75rem] p-5 border-2 border-[#111111] shadow-[6px_6px_0_#1C4ED8]">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#1C4ED8] text-white font-mono-tech text-[11px] font-extrabold mb-2.5">
+          01 · 声音的考古学
+        </span>
+        <h3 class="font-editorial font-black text-xl mb-2">替被遗忘的乐手续命</h3>
+        <p class="text-xs sm:text-sm leading-relaxed text-[#111111]/85">
+          如果没有嘻哈制作人，许多六十年代末的小厂牌灵魂乐单曲早已沉入尘土。每次采样都在替上一代黑人乐手重新点亮舞台。
+        </p>
+      </div>
+
+      <div class="bg-[#FAF8F3] text-[#111111] rounded-[1.75rem] p-5 border-2 border-[#111111] shadow-[6px_6px_0_#FF5D5D]">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#FF5D5D] text-white font-mono-tech text-[11px] font-extrabold mb-2.5">
+          02 · 质感的魔法
+        </span>
+        <h3 class="font-editorial font-black text-xl mb-2">机器也能有灰尘温度</h3>
+        <p class="text-xs sm:text-sm leading-relaxed text-[#111111]/85">
+          早期 SP-1200 采样机内存小得可怜，声音粗糙发闷，却意外造出暖厚耐听的 12-bit 颗粒感，成了黄金年代最迷人的皮肤。
+        </p>
+      </div>
+
+      <div class="bg-[#FAF8F3] text-[#111111] rounded-[1.75rem] p-5 border-2 border-[#111111] shadow-[6px_6px_0_#FFD43B]">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#111111] text-[#FFD43B] font-mono-tech text-[11px] font-extrabold mb-2.5">
+          03 · 节奏的解放
+        </span>
+        <h3 class="font-editorial font-black text-xl mb-2">偏离网格反而最动人</h3>
+        <p class="text-xs sm:text-sm leading-relaxed text-[#111111]/85">
+          J Dilla 证明了完美的节拍从不落在精准刻度线上。把军鼓和踩镲推迟或提前几毫秒，身体就会不受控制地跟着晃起来。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== PART 2: MPC CHOP & SWING PARAMETER LAB (#h-lineage) ==================== */}
+<section
+  id="h-lineage"
+  class="relative overflow-x-clip bg-[#1C4ED8] text-white py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#111111]"
+>
+  <div
+    class="pointer-events-none absolute -bottom-24 -left-16 w-64 h-64 sm:w-88 sm:h-88 rounded-full bg-[#FFD43B] opacity-90"
+    aria-hidden="true"
+  />
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.85] tracking-tighter text-white/15 select-none">
+        MPC-3000
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#FFD43B] text-[#111111] border-2 border-[#111111] font-mono-tech text-xs font-extrabold">
+          PART 02 · 采样台 · 亲手切一轨节奏
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-white">
+          当鼓点偏离网格，灵魂才住进机器里
+        </h2>
+      </div>
+    </div>
+
+    <div class="bg-[#FAF8F3] text-[#111111] rounded-[2rem] p-5 sm:p-6 border-2 border-[#111111] shadow-[7px_7px_0_#111111] mb-8 text-sm sm:text-base leading-relaxed">
+      <p>
+        点击下方四块切片交换排列，再把 Swing 摇摆度滑块从 50% 慢慢拉到 66%。盯着时间轴上的蓝色标记如何滑离虚线，你会立刻看懂为什么同样一台鼓机，不同制作人敲出的律动截然不同。
+      </p>
+    </div>
+
+    <SampleChopBoard client:visible />
+  </div>
+</section>
+
+{/* ==================== PART 3: 5 AUTHENTIC SAMPLE PAIRS A/B (#h-pairs) ==================== */}
+<section
+  id="h-pairs"
+  class="relative overflow-x-clip bg-[#FFD43B] text-[#111111] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#111111]"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[14vw] sm:text-[8rem] leading-[0.85] tracking-tighter text-[#111111]/12 select-none">
+        A / B FLIP
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#111111] text-[#FFD43B] font-mono-tech text-xs font-extrabold">
+          PART 03 · 原曲对照 · 五组跨时空变形
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-[#111111]">
+          先听旧唱片，再听它如何脱胎换骨
+        </h2>
+      </div>
+    </div>
+
+    <p class="max-w-3xl text-sm sm:text-base leading-relaxed font-medium text-[#111111]/85 mb-6">
+      纸上谈兵永远不如左右耳对照来得过瘾。以下五组全部采用官方原版录音，先点开左侧七十年代老黑胶，记住那个最抓耳的乐句，再一键切换到右侧的嘻哈经典。
+    </p>
+
+    <SamplePairsLab client:visible />
+  </div>
+</section>
+
+{/* ==================== PART 4: 12 REAL STUDIO RECORDINGS WALL (#h-tracks) ==================== */}
+<section
+  id="h-tracks"
+  class="relative overflow-x-clip bg-[#111111] text-[#FAF8F3] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#111111]"
+>
+  <div
+    class="pointer-events-none absolute -top-24 -left-20 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#FF5D5D] opacity-80"
+    aria-hidden="true"
+  />
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[14vw] sm:text-[8rem] leading-[0.85] tracking-tighter text-white/12 select-none">
+        CRATE WALL
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#FF5D5D] text-white border-2 border-[#111111] font-mono-tech text-xs font-extrabold">
+          PART 04 · 原声墙 · 100% 官方母带实录
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-white">
+          十二张黑胶组成的采样宇宙
+        </h2>
+      </div>
+    </div>
+
+    <div class="bg-[#FAF8F3] text-[#111111] rounded-[2rem] p-5 sm:p-6 border-2 border-[#111111] shadow-[7px_7px_0_#FFD43B] mb-8 text-sm sm:text-base leading-relaxed">
+      <p>
+        从 1967 年孟菲斯 Stax 唱片室，到 1994 年纽约皇后桥，再到 2006 年 J Dilla 的病床采样机与 2015 年康普顿爵士风暴。十二首官方原版录音一字排开，按你的心情筛选聆听，每张卡片都能直连试听 30 秒高光。
+      </p>
+    </div>
+
+    <HiphopTrackWall client:visible />
+  </div>
+</section>
+
+{/* ==================== PART 5: SAMPLE DETECTIVE GAME & 6 CRATE CARDS (#h-quiz) ==================== */}
+<section
+  id="h-quiz"
+  class="relative overflow-x-clip bg-[#FAF8F3] text-[#111111] py-16 sm:py-24 px-4 sm:px-8"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <HiphopGameAndArchive client:visible />
+
+    <footer class="mt-16 pt-8 border-t-2 border-dashed border-[#111111]/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#111111]/80">
+      <div>
+        <div class="font-display font-extrabold text-base text-[#111111]">
+          ✦ SONORA ZINE 《声色志》· ISSUE 14 · 嘻哈的采样宇宙
+        </div>
+        <p class="mt-1">
+          每一张沾满灰尘的老黑胶里，都藏着下一首经典的种子。本期十二段音频均为官方原版母带实录。
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a
+          href="../issue-13/"
+          class="tactile-btn px-4 py-2 rounded-full bg-white border-2 border-[#111111] font-extrabold text-[#111111]"
+        >
+          ← 13 摇滚
+        </a>
+        <a
+          href="../issue-15/"
+          class="tactile-btn px-4 py-2 rounded-full bg-[#111111] text-[#FFD43B] font-extrabold"
+        >
+          15 肖邦 →
+        </a>
+      </div>
+    </footer>
+  </div>
+</section>

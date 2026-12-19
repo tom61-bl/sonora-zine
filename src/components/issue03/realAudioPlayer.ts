@@ -93,7 +93,7 @@ export async function toggleRealTrack(params: {
 
   if (!audioEl) {
     audioEl = new Audio();
-    audioEl.preload = 'auto';
+    audioEl.preload = 'none';
   } else {
     audioEl.pause();
   }
