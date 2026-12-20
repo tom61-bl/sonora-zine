@@ -1,0 +1,320 @@
+---
+layout: ../layouts/MagazineLayout.astro
+title: 'SONORA 《声色志》· ISSUE 19：电子音乐简史——从电流噪音到万人音乐节'
+description: '青年音乐通识特刊：12首电子音乐里程碑官方原声、ADSR与低通滤波实时示波器、90-175 BPM舞池速度标尺盲听挑战与六枚夜店手环打卡。'
+activeIssue: '19'
+bodyBg: 'bg-[#F1F3F5] text-[#06283D]'
+---
+
+import {
+  ElectronicCoverSampler,
+  SynthFilterScope,
+  ElectronicLineageMap,
+  ElectronicRecordRack,
+} from '../components/issue19/ElectronicVisuals';
+import BpmGenreSorter from '../components/issue19/ElectronicGameAndArchive';
+
+{/* ==================== COVER: MODULAR PATCHBAY × OSCILLOSCOPE × WRISTBAND COLLAGE ==================== */}
+<section
+  id="cover"
+  class="relative overflow-x-clip bg-[#F1F3F5] text-[#06283D] pt-24 pb-20 sm:pt-28 sm:pb-28 px-4 sm:px-8 border-b-4 border-[#06283D]"
+>
+  {/* Bold Modular Signal Blobs */}
+  <div
+    class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 sm:w-[27rem] sm:h-[27rem] rounded-full bg-[#B8F200] opacity-90"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none absolute -bottom-24 -left-20 w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-[#06283D] opacity-95"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none hidden md:block absolute top-40 right-52 w-24 h-48 rounded-full bg-[#FF006E] rotate-12 border-2 border-[#06283D]"
+    aria-hidden="true"
+  />
+
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="flex flex-wrap items-center gap-2 mb-6">
+      <span class="px-3.5 py-1 rounded-full bg-[#06283D] text-[#B8F200] font-mono-tech text-xs font-extrabold tracking-widest">
+        SONORA ZINE · ISSUE 19
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-[#FF006E] text-[#F1F3F5] border-2 border-[#06283D] font-mono-tech text-xs font-extrabold -rotate-2">
+        SYNTH · CLUB · FESTIVAL
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-[#B8F200] text-[#06283D] border-2 border-[#06283D] font-mono-tech text-xs font-extrabold rotate-1">
+        12 OFFICIAL MASTERS
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      {/* Left: Giant Display Title + Sensory Lead */}
+      <div class="lg:col-span-7">
+        <div class="font-display font-extrabold text-[15vw] sm:text-[7.2rem] leading-[0.85] tracking-tighter text-[#06283D]/12 select-none">
+          VOLTAGE
+        </div>
+        <h1 class="font-editorial font-black text-5xl sm:text-7xl leading-[1.08] -mt-4 sm:-mt-8 relative z-10 text-[#06283D]">
+          电子音乐简史<span class="text-[#FF006E]">·</span>19
+        </h1>
+        <p class="mt-4 inline-block bg-[#B8F200] border-2 border-[#06283D] shadow-[5px_5px_0_#06283D] px-4 py-2 rounded-2xl font-extrabold text-sm sm:text-lg -rotate-1">
+          从电流噪音到万人音乐节
+        </p>
+
+        <div class="mt-6 bg-white/95 rounded-[2rem] p-5 sm:p-6 border-2 border-[#06283D] shadow-[7px_7px_0_#06283D] text-sm sm:text-base leading-relaxed space-y-3">
+          <p>
+            凌晨两点的废弃发电厂里，低音炮震得胸腔微微发麻，示波器屏幕上一条酸绿波形正跟着每分钟一百三十六次的心跳剧烈起伏。
+          </p>
+          <p>
+            五十年前，几台占满整面墙的模拟机器还在实验室里嗡嗡作响。如今一台笔记本就能托起十万人的露天狂欢，<strong>人类第一次直接用电流雕刻出从未存在过的乐器</strong>。
+          </p>
+        </div>
+
+        <ElectronicCoverSampler client:load />
+      </div>
+
+      {/* Right: Modular Patchbay Contents Card */}
+      <div class="lg:col-span-5">
+        <div class="bg-[#06283D] text-[#F1F3F5] rounded-[2.2rem] p-6 sm:p-7 border-2 border-[#06283D] shadow-[10px_10px_0_#B8F200] rotate-1">
+          <div class="flex items-center justify-between border-b-2 border-white/20 pb-3 mb-5">
+            <span class="font-mono-tech text-xs font-extrabold tracking-widest uppercase text-[#B8F200]">
+              PATCH SHEET · 本期跳线单
+            </span>
+            <span class="font-mono-tech text-xs font-bold text-white/65">90–175 BPM</span>
+          </div>
+
+          <div class="space-y-3">
+            <a
+              href="#e-what"
+              class="block p-3.5 rounded-2xl bg-[#B8F200] text-[#06283D] border-2 border-[#06283D] shadow-[4px_4px_0_#FF006E] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] font-bold opacity-80">PART 01 · 电流觉醒</div>
+              <div class="font-editorial font-black text-xl mt-0.5">当振荡器接替了弓弦</div>
+              <div class="font-mono-tech text-[11px] opacity-75">从实验噪音、滞销鼓机到全球舞池</div>
+            </a>
+
+            <a
+              href="#e-anatomy"
+              class="block p-3.5 rounded-2xl bg-[#FF006E] text-[#F1F3F5] border-2 border-[#06283D] shadow-[4px_4px_0_#B8F200] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] opacity-85">PART 02 · 滤波示波器</div>
+              <div class="font-editorial font-black text-xl mt-0.5">拧开 ADSR 与低通旋钮</div>
+              <div class="font-mono-tech text-[11px] opacity-85">实时看懂包络、截止频率与酸声共鸣</div>
+            </a>
+
+            <a
+              href="#e-map"
+              class="block p-3.5 rounded-2xl bg-white/10 text-[#F1F3F5] border-2 border-white/25 hover:border-[#B8F200] transition-colors"
+            >
+              <div class="font-mono-tech text-[10px] text-[#B8F200]">PART 03 · 流派速谱</div>
+              <div class="font-editorial font-black text-xl mt-0.5">五次浪潮与三大神机</div>
+              <div class="font-mono-tech text-[11px] opacity-80">合成先驱 · 仓库舞曲 · 九十年代 · 伦敦低音 · 当代现场</div>
+            </a>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <a
+                href="#e-tracks"
+                class="block p-3 rounded-2xl bg-[#F1F3F5] text-[#06283D] border-2 border-[#06283D] hover:-translate-y-0.5 transition-transform"
+              >
+                <div class="font-mono-tech text-[10px] text-[#FF006E] font-extrabold">PART 04</div>
+                <div class="font-editorial font-black text-base mt-0.5">12 首母带墙</div>
+              </a>
+              <a
+                href="#e-quiz"
+                class="block p-3 rounded-2xl bg-[#B8F200] text-[#06283D] border-2 border-[#06283D] hover:-translate-y-0.5 transition-transform"
+              >
+                <div class="font-mono-tech text-[10px] font-extrabold opacity-80">PART 05</div>
+                <div class="font-editorial font-black text-base mt-0.5">BPM 分类挑战</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== PART 1: WHAT IS ELECTRONIC MUSIC (#e-what) ==================== */}
+<section
+  id="e-what"
+  class="relative overflow-x-clip bg-[#06283D] text-[#F1F3F5] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#06283D]"
+>
+  <div
+    class="pointer-events-none absolute -top-20 right-8 w-60 h-60 sm:w-80 sm:h-80 rounded-full bg-[#FF006E] opacity-80"
+    aria-hidden="true"
+  />
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.2rem] leading-[0.85] tracking-tighter text-white/10 select-none">
+        CIRCUIT
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#B8F200] text-[#06283D] border-2 border-[#06283D] font-mono-tech text-xs font-extrabold">
+          PART 01 · 从实验噪音到舞池引擎
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-white">
+          当滞销鼓机遇上凌晨三点的仓库
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-8">
+      <div class="lg:col-span-7 bg-[#F1F3F5] text-[#06283D] rounded-[2rem] p-5 sm:p-7 border-2 border-[#06283D] shadow-[7px_7px_0_#B8F200] space-y-4 text-sm sm:text-base leading-relaxed">
+        <p>
+          提琴靠马尾摩擦琴弦发声，铜管靠肺活量撑开管壁振动。合成器甩开了木材与金属的物理束缚，直接把电压波动折腾成锯齿波、方波与正弦波。
+        </p>
+        <p>
+          真正把电子乐推向街头的是几场意外的错位。八十年代初，日本厂商推出的 Roland TR-808 鼓机和 TB-303 贝斯机原本想替摇滚乐队充当廉价伴奏，因为听起来太假而在琴行滞销。芝加哥与底特律的年轻黑人 DJ 把它们低价淘回地下室，拧爆低频旋钮，<strong>失真的塑料机器声竟然撞出了最迷人的舞池心跳</strong>。
+        </p>
+        <p>
+          从此电子乐走出学院实验室。黑胶唱片机、采样器和后来的笔记本电脑，让一个人独自在卧室里就能指挥整支看不见的乐团。
+        </p>
+      </div>
+
+      {/* 3 Hardware Milestones */}
+      <div class="lg:col-span-5 bg-[#B8F200] text-[#06283D] rounded-[2rem] p-5 sm:p-6 border-2 border-[#06283D] shadow-[7px_7px_0_#FF006E] space-y-3.5">
+        <div class="font-mono-tech text-xs font-extrabold uppercase tracking-wider">
+          HARDWARE TRINITY · 改写舞池的三台铁盒
+        </div>
+
+        <div class="bg-[#F1F3F5] rounded-2xl p-3.5 border-2 border-[#06283D]">
+          <div class="font-mono-tech text-[11px] font-extrabold text-[#FF006E]">01 · TR-808 &amp; TR-909</div>
+          <p class="text-xs sm:text-sm font-bold mt-1">808 绵长沉重的超低音底鼓定义了嘻哈与低音舞曲，909 干脆犀利的军鼓和开镲至今仍是 House 与 Techno 的骨架。</p>
+        </div>
+
+        <div class="bg-[#06283D] text-[#F1F3F5] rounded-2xl p-3.5 border-2 border-[#06283D]">
+          <div class="font-mono-tech text-[11px] font-extrabold text-[#B8F200]">02 · TB-303 酸声盒</div>
+          <p class="text-xs sm:text-sm font-bold mt-1">原本用来模仿电贝斯却彻底失败，扭高共鸣旋钮后发出的液态尖啸意外催生了 Acid House 狂潮。</p>
+        </div>
+
+        <div class="bg-[#FF006E] text-[#F1F3F5] rounded-2xl p-3.5 border-2 border-[#06283D]">
+          <div class="font-mono-tech text-[11px] font-extrabold text-[#B8F200]">03 · SAMPLER &amp; DAW</div>
+          <p class="text-xs sm:text-sm font-bold mt-1">采样器能把老黑胶、雨声甚至手机语音切碎重组，任何日常声响都可以成为下一拍的鼓点。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== PART 2: SYNTH FILTER & ADSR OSCILLOSCOPE (#e-anatomy) ==================== */}
+<section
+  id="e-anatomy"
+  class="relative overflow-x-clip bg-[#F1F3F5] text-[#06283D] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#06283D]"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[14vw] sm:text-[8rem] leading-[0.85] tracking-tighter text-[#06283D]/10 select-none">
+        FILTER
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#FF006E] text-white border-2 border-[#06283D] font-mono-tech text-xs font-extrabold">
+          PART 02 · 交互示波器工作台
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-[#06283D]">
+          合成器怎样把电流捏出呼吸感
+        </h2>
+      </div>
+    </div>
+
+    <p class="max-w-3xl text-sm sm:text-base leading-relaxed text-[#06283D]/90 mb-6">
+      原始振荡器发出的声音干瘪刺耳，像停不下来的蜂鸣器。制作人靠两把雕刻刀赋予它生命，<strong>ADSR 包络决定声音起落的轮廓，低通滤波器决定高频亮度的开合</strong>。动手拉动下面几条滑杆，看看波形如何瞬间改变性格。
+    </p>
+
+    <SynthFilterScope client:visible />
+  </div>
+</section>
+
+{/* ==================== PART 3: GENRE & TEMPO LINEAGE MAP (#e-map) ==================== */}
+<section
+  id="e-map"
+  class="relative overflow-x-clip bg-[#B8F200] text-[#06283D] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#06283D]"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[14vw] sm:text-[8rem] leading-[0.85] tracking-tighter text-[#06283D]/12 select-none">
+        5 WAVES
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#06283D] text-[#B8F200] font-mono-tech text-xs font-extrabold">
+          PART 03 · 五十年流派速谱
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-[#06283D]">
+          从杜塞尔多夫到万人草坪的五次跃迁
+        </h2>
+      </div>
+    </div>
+
+    <p class="max-w-3xl text-sm sm:text-base leading-relaxed font-medium text-[#06283D]/90 mb-6">
+      每当一种新硬件变便宜，或者一座城市的夜生活找到新据点，电子乐就会分裂出全新的速度与质地。切换下面五个节点，<strong>顺着机器与城市的变化听完半个世纪的电流迁徙</strong>。
+    </p>
+
+    <ElectronicLineageMap client:visible />
+  </div>
+</section>
+
+{/* ==================== PART 4: 12 OFFICIAL ELECTRONIC MASTERS (#e-tracks) ==================== */}
+<section
+  id="e-tracks"
+  class="relative overflow-x-clip bg-[#06283D] text-[#F1F3F5] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#06283D]"
+>
+  <div
+    class="pointer-events-none absolute -top-24 -left-20 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#FF006E] opacity-75"
+    aria-hidden="true"
+  />
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[14vw] sm:text-[8rem] leading-[0.85] tracking-tighter text-white/10 select-none">
+        12 MASTERS
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#B8F200] text-[#06283D] border-2 border-[#06283D] font-mono-tech text-xs font-extrabold">
+          PART 04 · 100% 官方发行母带
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-white">
+          十二张不可绕过的电子唱片墙
+        </h2>
+      </div>
+    </div>
+
+    <div class="bg-[#F1F3F5] text-[#06283D] rounded-[2rem] p-5 sm:p-6 border-2 border-[#06283D] shadow-[7px_7px_0_#B8F200] mb-8 text-sm sm:text-base leading-relaxed">
+      <p>
+        从 Kraftwerk 的杜塞尔多夫实验室，到 Fred again.. 用手机语音点燃的当代音乐节，这十二段音频全部直连官方发行母带。戴上耳机按时间点开，<strong>亲耳分辨模拟温暖与数字冷冽的每一次交锋</strong>。
+      </p>
+    </div>
+
+    <ElectronicRecordRack client:visible />
+  </div>
+</section>
+
+{/* ==================== PART 5: 90-175 BPM SORTER & CLUB WRISTBANDS (#e-quiz) ==================== */}
+<section
+  id="e-quiz"
+  class="relative overflow-x-clip bg-[#F1F3F5] text-[#06283D] py-16 sm:py-24 px-4 sm:px-8"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <BpmGenreSorter client:visible />
+
+    <footer class="mt-16 pt-8 border-t-2 border-dashed border-[#06283D]/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#06283D]/80">
+      <div>
+        <div class="font-display font-extrabold text-base text-[#06283D]">
+          ✦ SONORA ZINE 《声色志》· ISSUE 19 · 电子音乐简史
+        </div>
+        <p class="mt-1">
+          低音炮的余震还留在掌心。本期所有曲目均为官方发行母带试听，愿你在下一场现场里找到属于自己的心跳频率。
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a
+          href="../issue-18/"
+          class="tactile-btn px-4 py-2 rounded-full bg-white border-2 border-[#06283D] font-extrabold text-[#06283D]"
+        >
+          ← 18 律动
+        </a>
+        <a
+          href="../issue-20/"
+          class="tactile-btn px-4 py-2 rounded-full bg-[#06283D] text-[#B8F200] font-extrabold"
+        >
+          20 人声 →
+        </a>
+      </div>
+    </footer>
+  </div>
+</section>

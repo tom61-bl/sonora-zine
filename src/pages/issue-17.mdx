@@ -1,0 +1,332 @@
+---
+layout: ../layouts/MagazineLayout.astro
+title: 'SONORA 《声色志》· ISSUE 17：日本音乐万花筒——从 City Pop、动漫原声到坂本龙一'
+description: '十二首日本音乐史官方原版母带、王道进行与都节阴音阶交互实验台、东京一日行程配歌小游戏与涩谷黑胶腰封打卡墙。'
+activeIssue: '17'
+bodyBg: 'bg-[#F8F5EE] text-[#14141F]'
+---
+
+import {
+  JapanCoverSampler,
+  JapanProgressionLab,
+  JapanSceneAtlas,
+  JapanRecordRack,
+} from '../components/issue17/JapanVisuals';
+import TokyoMoodRouter from '../components/issue17/JapanGameAndArchive';
+
+{/* ==================== COVER: 80S SHIBUYA OBI-STRIP × CASSETTE A/B COLLAGE ==================== */}
+<section
+  id="cover"
+  class="relative overflow-x-clip bg-[#F8F5EE] text-[#14141F] pt-24 pb-20 sm:pt-28 sm:pb-28 px-4 sm:px-8 border-b-4 border-[#14141F]"
+>
+  {/* Bold Shibuya Neon & Sunset Color Blobs */}
+  <div
+    class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 sm:w-[27rem] sm:h-[27rem] rounded-full bg-[#1D4ED8] opacity-90"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none absolute -bottom-24 -left-20 w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-[#FF6B35] opacity-90"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none hidden md:block absolute top-36 right-56 w-24 h-48 rounded-full bg-[#FF4DA6] rotate-12 border-2 border-[#14141F]"
+    aria-hidden="true"
+  />
+
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="flex flex-wrap items-center gap-2 mb-6">
+      <span class="px-3.5 py-1 rounded-full bg-[#14141F] text-[#FF6B35] font-mono-tech text-xs font-extrabold tracking-widest">
+        SONORA ZINE · ISSUE 17
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-[#1D4ED8] text-[#F8F5EE] border-2 border-[#14141F] font-mono-tech text-xs font-extrabold -rotate-2">
+        TOKYO SOUND KALEIDOSCOPE
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-[#FF4DA6] text-[#14141F] border-2 border-[#14141F] font-mono-tech text-xs font-extrabold rotate-1">
+        12 OFFICIAL STUDIO MASTERS
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      {/* Left: Giant Display Title + Sensory Lead */}
+      <div class="lg:col-span-7">
+        <div class="font-display font-extrabold text-[15vw] sm:text-[7.5rem] leading-[0.85] tracking-tighter text-[#14141F]/12 select-none">
+          TOKYO FM
+        </div>
+        <h1 class="font-editorial font-black text-5xl sm:text-7xl leading-[1.08] -mt-4 sm:-mt-8 relative z-10 text-[#14141F]">
+          日本音乐万花筒<span class="text-[#1D4ED8]">·</span>17
+        </h1>
+        <p class="mt-4 inline-block bg-[#FF6B35] border-2 border-[#14141F] shadow-[5px_5px_0_#14141F] px-4 py-2 rounded-2xl font-extrabold text-sm sm:text-lg -rotate-1">
+          从 City Pop、动漫原声到坂本龙一
+        </p>
+
+        <div class="mt-6 bg-white/95 rounded-[2rem] p-5 sm:p-6 border-2 border-[#14141F] shadow-[7px_7px_0_#14141F] text-sm sm:text-base leading-relaxed space-y-3">
+          <p>
+            涩谷中古唱片行的木架上，带着日文竖排腰封的黑胶挨得密密实实。抽出任何一张放上唱盘，针尖落下去的那一秒，东京的空气就会忽然换一种颜色。
+          </p>
+          <p>
+            一边是八十年代首都高速上闪着霓虹的大七和弦，另一边是京都茶室里只剩呼吸与竹声的尺八留白。<strong>日本音乐把西洋和声的华丽与东方余韵的克制揉进了同一座声音城市</strong>，十二段官方母带正等着你逐一按下播放。
+          </p>
+        </div>
+
+        <JapanCoverSampler client:load />
+      </div>
+
+      {/* Right: Shibuya Cassette A/B Side Index */}
+      <div class="lg:col-span-5">
+        <div class="bg-[#F8F5EE] rounded-[2.2rem] p-6 sm:p-7 border-2 border-[#14141F] shadow-[10px_10px_0_#14141F] rotate-1">
+          <div class="flex items-center justify-between border-b-2 border-[#14141F] pb-3 mb-5">
+            <span class="font-mono-tech text-xs font-extrabold tracking-widest uppercase text-[#1D4ED8]">
+              CASSETTE A/B INDEX · 磁带曲目单
+            </span>
+            <span class="font-mono-tech text-xs font-bold text-[#14141F]/60">C-60 · CHROME</span>
+          </div>
+
+          <div class="space-y-3.5">
+            <a
+              href="#j-what"
+              class="block p-3.5 rounded-2xl bg-[#1D4ED8] text-[#F8F5EE] border-2 border-[#14141F] shadow-[4px_4px_0_#14141F] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] font-bold opacity-85">PART 01 · 声音基因</div>
+              <div class="font-editorial font-black text-xl mt-0.5">为什么日本歌一听就认得出</div>
+              <div class="font-mono-tech text-[11px] opacity-85">留白美学、和声密度与都会夜色</div>
+            </a>
+
+            <a
+              href="#j-scales"
+              class="block p-3.5 rounded-2xl bg-[#FF6B35] text-[#14141F] border-2 border-[#14141F] shadow-[4px_4px_0_#14141F] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] font-bold opacity-85">PART 02 · 交互实验台</div>
+              <div class="font-editorial font-black text-xl mt-0.5">王道进行、都节阴音阶与大七和弦</div>
+              <div class="font-mono-tech text-[11px] opacity-80">拨动城市氛围 BPM 滑块对照真实名曲</div>
+            </a>
+
+            <a
+              href="#j-scenes"
+              class="block p-3.5 rounded-2xl bg-[#FF4DA6] text-[#14141F] border-2 border-[#14141F] shadow-[4px_4px_0_#14141F] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] font-bold opacity-85">PART 03 · 四个声景现场</div>
+              <div class="font-editorial font-black text-xl mt-0.5">从十三弦筝到涉谷十字路口</div>
+              <div class="font-mono-tech text-[11px] opacity-80">传统邦乐 · 泡沫都会 · 合成器银幕 · 现代摇滚</div>
+            </a>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <a
+                href="#j-tracks"
+                class="block p-3 rounded-2xl bg-[#14141F] text-[#F8F5EE] border-2 border-[#14141F] shadow-[3px_3px_0_#FF6B35] hover:-translate-y-0.5 transition-transform"
+              >
+                <div class="font-mono-tech text-[10px] text-[#FF6B35] font-extrabold">PART 04</div>
+                <div class="font-editorial font-black text-base mt-0.5">12 首母带墙</div>
+              </a>
+              <a
+                href="#j-quiz"
+                class="block p-3 rounded-2xl bg-white text-[#14141F] border-2 border-[#14141F] shadow-[3px_3px_0_#1D4ED8] hover:-translate-y-0.5 transition-transform"
+              >
+                <div class="font-mono-tech text-[10px] font-extrabold text-[#1D4ED8]">PART 05</div>
+                <div class="font-editorial font-black text-base mt-0.5">东京配歌游戏</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== PART 1: SONIC DNA (#j-what) ==================== */}
+<section
+  id="j-what"
+  class="relative overflow-x-clip bg-[#14141F] text-[#F8F5EE] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#14141F]"
+>
+  <div
+    class="pointer-events-none absolute -top-20 right-10 w-60 h-60 sm:w-80 sm:h-80 rounded-full bg-[#1D4ED8] opacity-80"
+    aria-hidden="true"
+  />
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.85] tracking-tighter text-white/12 select-none">
+        SOUND DNA
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#FF6B35] text-[#14141F] border-2 border-[#14141F] font-mono-tech text-xs font-extrabold">
+          PART 01 · 岛国声景的秘密
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-white">
+          霓虹与寂静，怎样住在同一首曲子里
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-8">
+      <div class="lg:col-span-7 bg-[#F8F5EE] text-[#14141F] rounded-[2rem] p-5 sm:p-7 border-2 border-[#14141F] shadow-[7px_7px_0_#FF4DA6] space-y-4 text-sm sm:text-base leading-relaxed">
+        <p>
+          清晨听宫城道雄的十三弦筝，夜晚放竹内玛莉亚的黑胶，这两段声音隔着半个世纪，骨子里却共享同一种分寸感。
+        </p>
+        <p>
+          日本音乐人极少把情绪喊到声嘶力竭。他们更喜欢在欢快的迪斯科节拍里埋进一抹微凉的七和弦，或在宏大的管弦乐爆发之前，先留出两拍只听得见呼吸的空白，<strong>让克制本身成为最抓人的情绪钩子</strong>。
+        </p>
+        <p>
+          加上战后唱片工业对录音棚声学、模拟合成器与爵士乐理的近乎偏执的打磨，外来的放克、摇滚与管弦乐穿过东京街头之后，全都长出了独一无二的日系肌理。
+        </p>
+      </div>
+
+      {/* 3 Sensory Anchors */}
+      <div class="lg:col-span-5 bg-[#FF6B35] text-[#14141F] rounded-[2rem] p-5 sm:p-6 border-2 border-[#14141F] shadow-[7px_7px_0_#F8F5EE] space-y-3.5">
+        <div class="font-mono-tech text-xs font-extrabold uppercase tracking-wider">
+          THREE SENSORY KEYS · 三把听觉钥匙
+        </div>
+
+        <div class="bg-[#F8F5EE] rounded-2xl p-3.5 border-2 border-[#14141F]">
+          <div class="font-mono-tech text-[11px] font-extrabold text-[#1D4ED8]">01 · 留白之“间”</div>
+          <p class="text-xs sm:text-sm font-bold mt-1">
+            琴键松开后的衰减余韵与尺八换气的风声，都在悄悄替旋律说话。
+          </p>
+        </div>
+
+        <div class="bg-[#1D4ED8] text-[#F8F5EE] rounded-2xl p-3.5 border-2 border-[#14141F]">
+          <div class="font-mono-tech text-[11px] font-extrabold text-[#FF6B35]">02 · 高密度和声</div>
+          <p class="text-xs sm:text-sm font-bold mt-1">
+            副歌里频繁闪过的大七和弦、代理属七与突然转调，让流行歌耐听得像微型爵士乐。
+          </p>
+        </div>
+
+        <div class="bg-[#14141F] text-[#F8F5EE] rounded-2xl p-3.5 border-2 border-[#14141F]">
+          <div class="font-mono-tech text-[11px] font-extrabold text-[#FF4DA6]">03 · 画面先行</div>
+          <p class="text-xs sm:text-sm font-bold mt-1">
+            从动画剧场到日剧配乐，旋律天然绑定了季节、电车、雨声与黄昏光线。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== PART 2: PROGRESSION & SCALE LAB (#j-scales) ==================== */}
+<section
+  id="j-scales"
+  class="relative overflow-x-clip bg-[#1D4ED8] text-[#F8F5EE] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#14141F]"
+>
+  <div
+    class="pointer-events-none absolute -bottom-24 -right-16 w-64 h-64 sm:w-88 sm:h-88 rounded-full bg-[#FF4DA6] opacity-85"
+    aria-hidden="true"
+  />
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[14vw] sm:text-[8rem] leading-[0.85] tracking-tighter text-white/15 select-none">
+        CHORD LAB
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#FF6B35] text-[#14141F] border-2 border-[#14141F] font-mono-tech text-xs font-extrabold">
+          PART 02 · 和声与拍速实验台
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-white">
+          拆开日系旋律里的三组彩色积木
+        </h2>
+      </div>
+    </div>
+
+    <div class="bg-[#F8F5EE] text-[#14141F] rounded-[2rem] p-5 sm:p-6 border-2 border-[#14141F] shadow-[7px_7px_0_#14141F] mb-8 text-sm sm:text-base leading-relaxed">
+      <p>
+        王道进行负责点燃少年的奔跑，都节阴音阶留住古都的清冷，大七和弦则把东京午夜泡进温柔的微醺里。切换下方三组和声色带并拖动城市 BPM 滑块，<strong>立刻用耳朵验证纸面乐理怎样变成真实名曲</strong>。
+      </p>
+    </div>
+
+    <JapanProgressionLab client:visible />
+  </div>
+</section>
+
+{/* ==================== PART 3: FOUR SONIC SCENES (#j-scenes) ==================== */}
+<section
+  id="j-scenes"
+  class="relative overflow-x-clip bg-[#FF6B35] text-[#14141F] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#14141F]"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[14vw] sm:text-[8rem] leading-[0.85] tracking-tighter text-[#14141F]/12 select-none">
+        4 SCENES
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#14141F] text-[#FF6B35] font-mono-tech text-xs font-extrabold">
+          PART 03 · 跨越百年的四张切面
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-[#14141F]">
+          从京都茶室一路走到涉谷午夜
+        </h2>
+      </div>
+    </div>
+
+    <p class="max-w-3xl text-sm sm:text-base leading-relaxed font-medium text-[#14141F]/90 mb-6">
+      把日本音乐摊开在时间轴上，你会看到传统乐器、模拟合成器、电影管弦与乐队摇滚彼此呼应。点选下面四张场景标签，<strong>顺着地理与年代切开这座多面万花筒</strong>。
+    </p>
+
+    <JapanSceneAtlas client:visible />
+  </div>
+</section>
+
+{/* ==================== PART 4: 12 OFFICIAL MASTERS (#j-tracks) ==================== */}
+<section
+  id="j-tracks"
+  class="relative overflow-x-clip bg-[#14141F] text-[#F8F5EE] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#14141F]"
+>
+  <div
+    class="pointer-events-none absolute -top-24 -left-20 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#FF4DA6] opacity-75"
+    aria-hidden="true"
+  />
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[14vw] sm:text-[8rem] leading-[0.85] tracking-tighter text-white/12 select-none">
+        12 VINYLS
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#FF4DA6] text-[#14141F] border-2 border-[#14141F] font-mono-tech text-xs font-extrabold">
+          PART 04 · 100% 官方录音室母带
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-white">
+          十二张不可错过的日本唱片墙
+        </h2>
+      </div>
+    </div>
+
+    <div class="bg-[#F8F5EE] text-[#14141F] rounded-[2rem] p-5 sm:p-6 border-2 border-[#14141F] shadow-[7px_7px_0_#1D4ED8] mb-8 text-sm sm:text-base leading-relaxed">
+      <p>
+        这里陈列的十二段试听全部来自官方原始录音版本，没有翻唱与合成器替代品混入其中。按风格筛选，挑一张还没听过的腰封唱片按下播放，<strong>一口气听穿百年东瀛声景</strong>。
+      </p>
+    </div>
+
+    <JapanRecordRack client:visible />
+  </div>
+</section>
+
+{/* ==================== PART 5: TOKYO MOOD ROUTER & OBI ARCHIVE (#j-quiz) ==================== */}
+<section
+  id="j-quiz"
+  class="relative overflow-x-clip bg-[#F8F5EE] text-[#14141F] py-16 sm:py-24 px-4 sm:px-8"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <TokyoMoodRouter client:visible />
+
+    <footer class="mt-16 pt-8 border-t-2 border-dashed border-[#14141F]/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#14141F]/80">
+      <div>
+        <div class="font-display font-extrabold text-base text-[#14141F]">
+          ✦ SONORA ZINE 《声色志》· ISSUE 17 · 日本音乐万花筒
+        </div>
+        <p class="mt-1">
+          磁带走到 B 面尽头，咔哒一声弹起。十二段原版母带已收进你的唱片袋，下次路过霓虹路口或清晨茶屋时，不妨再把它们放出来听一遍。
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a
+          href="../issue-16/"
+          class="tactile-btn px-4 py-2 rounded-full bg-white border-2 border-[#14141F] font-extrabold text-[#14141F]"
+        >
+          ← 16 东亚民乐
+        </a>
+        <a
+          href="../issue-18/"
+          class="tactile-btn px-4 py-2 rounded-full bg-[#14141F] text-[#FF6B35] font-extrabold"
+        >
+          18 下一期 →
+        </a>
+      </div>
+    </footer>
+  </div>
+</section>

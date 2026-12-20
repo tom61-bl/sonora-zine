@@ -22,6 +22,10 @@
 - **ISSUE 14 · 《嘻哈的采样宇宙：没有一把吉他，也能重写音乐史》**：https://tom61-bl.github.io/sonora-zine/issue-14/
 - **ISSUE 15 · 《肖邦：只用一台钢琴，写出整个浪漫派的眼泪》**：https://tom61-bl.github.io/sonora-zine/issue-15/
 - **ISSUE 16 · 《游戏配乐：没有固定结局的动态交响乐》**：https://tom61-bl.github.io/sonora-zine/issue-16/
+- **ISSUE 17 · 《日本音乐万花筒：从 City Pop、动漫原声到坂本龙一》**：https://tom61-bl.github.io/sonora-zine/issue-17/
+- **ISSUE 18 · 《拉丁与非洲律动：现代流行音乐的节奏祖宗》**：https://tom61-bl.github.io/sonora-zine/issue-18/
+- **ISSUE 19 · 《电子音乐简史：从电流噪音到万人音乐节》**：https://tom61-bl.github.io/sonora-zine/issue-19/
+- **ISSUE 20 · 《人声的极限：从格里高利圣咏、阿卡贝拉到呼麦》**：https://tom61-bl.github.io/sonora-zine/issue-20/
 
 ---
 
@@ -164,6 +168,34 @@
   * 🕹️ **经典游戏原声墙**：《Hollow Knight》《Journey》《The Last of Us》《NieR: Automata》《Final Fantasy》《Ori》《Undertale》等真实 OST 导赏
   * 🏆 **关卡槽位匹配考（`BossOrCampQuiz`）**：听 4 段游戏原声匹配对应玩法场景，解锁成就徽章 + 6 张卡带 OST 打卡卡
 
+### ISSUE 17 · 《日本音乐万花筒：从 City Pop、动漫原声到坂本龙一》
+* **风格**：80 年代涩谷唱片侧标 × 磁带 A/B 面拼贴（都心电蓝 `#1D4ED8` × 夕阳落日橙 `#FF6B35` × 东京霓虹粉 `#FF4DA6` × 和纸米白 `#F8F5EE`）
+* **核心内容与互动（100% 真实日本原版录音直听）**：
+  * 🎹 **王道进行与音阶台（`JapanProgressionLab`）**：切换王道进行（IV–V–iii–vi）、都节阴音阶与 City Pop 大七和弦，拖动城市氛围与 BPM 滑块对照真曲目
+  * 🌃 **日本音乐原声墙**：竹内玛莉亚、松原美纪、大贯妙子、杏里、坂本龙一、久石让、RADWIMPS、米津玄师、椎名林檎、YMO、泽野弘之与尺八/古筝名演
+  * 🚃 **东京一日行程配歌赛（`TokyoMoodRouter`）**：将 4 段真实日乐匹配清晨茶屋、午后高架电车、傍晚海边公路与凌晨霓虹十字路口 + 6 张涩谷侧标黑胶打卡
+
+### ISSUE 18 · 《拉丁与非洲律动：现代流行音乐的节奏祖宗》
+* **风格**：跨大西洋节奏圆环 × 鼓皮纹理拼贴（热带松石绿 `#009B72` × 骄阳暖橙 `#F77F00` × 绛红泥土 `#9B2226` × 暖沙纸底 `#FAF3E3`）
+* **核心内容与互动（100% 真实拉丁与非洲原版录音直听）**：
+  * 🥁 **双轨复节奏圆环（`PolyrhythmCircle`）**：切换 3 vs 2 西非复节奏、Son Clave（3-2 / 2-3）、Bossa Nova 切分与 Reggae 反拍重音，拖动 BPM 实时观察拍点高亮
+  * 🌍 **跨大西洋原声墙**：Fela Kuti、Youssou N'Dour、Buena Vista Social Club、Tito Puente、Celia Cruz、Jobim、Piazzolla、Bob Marley、Burna Boy、Wizkid 与 Santana
+  * 🎯 **反拍挑战赛（`FindTheOffbeatGame`）**：4 段真实律动盲听辨识节奏引擎 + 6 张跨大西洋黑胶护照打卡
+
+### ISSUE 19 · 《电子音乐简史：从电流噪音到万人音乐节》
+* **风格**：模块化跳线盘 × 示波器 × 音乐节手环拼贴（酸黄绿 `#B8F200` × 示波器深青 `#06283D` × 镭射洋红 `#FF006E` × 金属灰白 `#F1F3F5`）
+* **核心内容与互动（100% 真实电子乐发行原版直听）**：
+  * 🎛️ **ADSR 包络与滤波示波器（`SynthFilterScope`）**：拖动 Cutoff / Resonance 与包络参数实时观察滤波曲线形变
+  * ⚡ **电子流派速谱与原声墙**：Kraftwerk、Brian Eno、Frankie Knuckles、Jeff Mills、Aphex Twin、Massive Attack、Portishead、Daft Punk、Chemical Brothers、Burial、Disclosure 与 Fred again..
+  * 🎚️ **90–175 BPM 舞池分类赛（`BpmGenreSorter`）**：听 4 段电子名作归入 Trip-Hop / House / Techno / DnB 速度区 + 6 张俱乐部手环打卡
+
+### ISSUE 20 · 《人声的极限：从格里高利圣咏、阿卡贝拉到呼麦》
+* **风格**：声带共鸣素描 × 黑胶声纹 × 歌剧院包厢拼贴（歌剧绯紫 `#6D28D9` × 暖陶土红 `#C2410C` × 圣殿米金 `#E9C46A` × 温润纸白 `#FAF6F0`）
+* **核心内容与互动（100% 真实人声名家实录直听）**：
+  * 🎤 **C2–C7 人声音域与共鸣滑块（`VocalRangeExplorer`）**：对比圣咏男低音、男高音、假声男高音、花腔女高音、灵歌、呼麦与戏曲音域及胸/口/头腔共鸣
+  * 🏛️ **人声极限名演墙**：格里高利圣咏、帕瓦罗蒂、卡拉斯、雅罗斯基、Aretha Franklin、Nina Simone、Bobby McFerrin、Pentatonix、呼麦大师、Freddie Mercury、Whitney Houston 与京剧/昆曲名家
+  * 👂 **真耳挑战：几个人在同时开口？（`OneVoiceOrManyGame`）**：4 段真实人声盲听揭秘泛音双声与多声部合唱 + 6 张剧院包厢档案打卡
+
 ---
 
 ## 🛠️ 技术栈与项目结构
@@ -180,7 +212,7 @@ sonora-zine/
 ├── serve.mjs                        # 零依赖本地静态预览服务器
 ├── .github/workflows/deploy.yml     # GitHub Pages 自动构建发布流
 └── src/
-    ├── layouts/MagazineLayout.astro # 01–16 期极简下拉目录胶囊 + 底部全局音频 HUD
+    ├── layouts/MagazineLayout.astro # 01–20 期极简下拉目录胶囊 + 底部全局音频 HUD
     ├── lib/audioEngine.ts           # 全局单声源总线 + 33 件纯原声乐器采样引擎 & playAcousticPhrase
     ├── styles/global.css            # 印刷颗粒质感、渐变与微动效
     ├── pages/
@@ -199,10 +231,14 @@ sonora-zine/
     │   ├── issue-13.mdx             # ISSUE 13 摇滚乐五十年
     │   ├── issue-14.mdx             # ISSUE 14 嘻哈的采样宇宙
     │   ├── issue-15.mdx             # ISSUE 15 肖邦钢琴宇宙
-    │   └── issue-16.mdx             # ISSUE 16 游戏配乐
+    │   ├── issue-16.mdx             # ISSUE 16 游戏配乐
+    │   ├── issue-17.mdx             # ISSUE 17 日本音乐万花筒
+    │   ├── issue-18.mdx             # ISSUE 18 拉丁与非洲律动
+    │   ├── issue-19.mdx             # ISSUE 19 电子音乐简史
+    │   └── issue-20.mdx             # ISSUE 20 人声的极限
     └── components/
         ├── ...                      # ISSUE 01 互动图表组件
-        └── issue02..issue16/        # 各期原创互动图表与原声实验室
+        └── issue02..issue20/        # 各期原创互动图表与原声实验室
 ```
 
 ---

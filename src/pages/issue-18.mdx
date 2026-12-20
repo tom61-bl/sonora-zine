@@ -1,0 +1,331 @@
+---
+layout: ../layouts/MagazineLayout.astro
+title: 'SONORA 《声色志》· ISSUE 18：拉丁与非洲律动——现代流行音乐的节奏祖宗'
+description: '跨大西洋音乐通识特刊：12首非洲与拉丁音乐史官方原声、双轨复节奏圆环实验台与四段律动盲听挑战，听懂复节奏与反拍如何塑造今日流行乐。'
+activeIssue: '18'
+bodyBg: 'bg-[#FAF3E3] text-[#1B1714]'
+---
+
+import {
+  GrooveCoverSampler,
+  PolyrhythmCircle,
+  GrooveRecordRack,
+} from '../components/issue18/GrooveVisuals';
+import FindTheOffbeatGame from '../components/issue18/GrooveGameAndArchive';
+
+{/* ==================== COVER: TRANSATLANTIC RHYTHM RING × DRUM TEXTURE COLLAGE ==================== */}
+<section
+  id="cover"
+  class="relative overflow-x-clip bg-[#FAF3E3] text-[#1B1714] pt-24 pb-20 sm:pt-28 sm:pb-28 px-4 sm:px-8 border-b-4 border-[#1B1714]"
+>
+  {/* Bold Tropical Turquoise & Terracotta Collage Blobs */}
+  <div
+    class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 sm:w-[27rem] sm:h-[27rem] rounded-full bg-[#009B72] opacity-90"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none absolute -bottom-24 -left-20 w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-[#9B2226] opacity-90"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none hidden md:block absolute top-40 right-48 w-28 h-28 rounded-full border-[6px] border-dashed border-[#F77F00] opacity-90"
+    aria-hidden="true"
+  />
+
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="flex flex-wrap items-center gap-2 mb-6">
+      <span class="px-3.5 py-1 rounded-full bg-[#1B1714] text-[#F77F00] font-mono-tech text-xs font-extrabold tracking-widest">
+        SONORA ZINE · ISSUE 18
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-[#009B72] text-[#FAF3E3] border-2 border-[#1B1714] font-mono-tech text-xs font-extrabold -rotate-2">
+        LATIN &amp; AFRICAN GROOVE
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-[#F77F00] text-[#1B1714] border-2 border-[#1B1714] font-mono-tech text-xs font-extrabold rotate-1">
+        12 OFFICIAL STUDIO MASTERS
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      {/* Left: Giant Display Title + Sensory Lead */}
+      <div class="lg:col-span-7">
+        <div class="font-display font-extrabold text-[15vw] sm:text-[7.2rem] leading-[0.85] tracking-tighter text-[#1B1714]/12 select-none">
+          POLYRHYTHM
+        </div>
+        <h1 class="font-editorial font-black text-5xl sm:text-7xl leading-[1.08] -mt-4 sm:-mt-8 relative z-10 text-[#1B1714]">
+          拉丁与非洲律动<span class="text-[#009B72]">·</span>18
+        </h1>
+        <p class="mt-4 inline-block bg-[#F77F00] border-2 border-[#1B1714] shadow-[5px_5px_0_#1B1714] px-4 py-2 rounded-2xl font-extrabold text-sm sm:text-lg -rotate-1">
+          现代流行音乐的节奏祖宗
+        </p>
+
+        <div class="mt-6 bg-white/95 rounded-[2rem] p-5 sm:p-6 border-2 border-[#1B1714] shadow-[7px_7px_0_#1B1714] text-sm sm:text-base leading-relaxed space-y-3">
+          <p>
+            只要手掌拍上山羊皮鼓面，或是两根红木棒在夏夜街口脆生生撞在一起，人们甚至还没听清歌词，肩膀就已经先一步晃了起来。
+          </p>
+          <p>
+            从拉各斯的露天圣殿到哈瓦那海风咸湿的小酒馆，再到里约热内卢的黄昏沙滩，<strong>西非鼓乐与拉丁切分早早就写好了当代全球流行乐的节拍底盘</strong>。戴上耳机，十二张官方原版录音带你在大西洋两岸走一遭。
+          </p>
+        </div>
+
+        <GrooveCoverSampler client:load />
+      </div>
+
+      {/* Right: Transatlantic Vinyl Route Card */}
+      <div class="lg:col-span-5">
+        <div class="bg-[#FAF3E3] rounded-[2.2rem] p-6 sm:p-7 border-2 border-[#1B1714] shadow-[10px_10px_0_#1B1714] rotate-1">
+          <div class="flex items-center justify-between border-b-2 border-[#1B1714] pb-3 mb-5">
+            <span class="font-mono-tech text-xs font-extrabold tracking-widest uppercase text-[#9B2226]">
+              ATLANTIC ROUTE · 跨洋航线图
+            </span>
+            <span class="font-mono-tech text-xs font-bold text-[#1B1714]/60">VOL. 18 · 4 PORTS</span>
+          </div>
+
+          <div class="space-y-3.5">
+            <a
+              href="#la-what"
+              class="block p-3.5 rounded-2xl bg-[#009B72] text-[#FAF3E3] border-2 border-[#1B1714] shadow-[4px_4px_0_#1B1714] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] font-bold opacity-85">PART 01 · 身体先于大脑</div>
+              <div class="font-editorial font-black text-xl mt-0.5">为什么这些鼓点让人坐不住</div>
+              <div class="font-mono-tech text-[11px] opacity-85">复节奏、切分重音与跨大西洋迁徙</div>
+            </a>
+
+            <a
+              href="#la-migration"
+              class="block p-3.5 rounded-2xl bg-[#F77F00] text-[#1B1714] border-2 border-[#1B1714] shadow-[4px_4px_0_#1B1714] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] font-extrabold opacity-80">PART 02 · 交互工作台</div>
+              <div class="font-editorial font-black text-xl mt-0.5">双轨复节奏圆环对比器</div>
+              <div class="font-mono-tech text-[11px] opacity-80">亲手切换 3 vs 2、克拉维、波萨与雷鬼</div>
+            </a>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <a
+                href="#la-tracks"
+                class="block p-3 rounded-2xl bg-[#9B2226] text-[#FAF3E3] border-2 border-[#1B1714] shadow-[3px_3px_0_#1B1714] hover:-translate-y-0.5 transition-transform"
+              >
+                <div class="font-mono-tech text-[10px] text-[#F77F00] font-extrabold">PART 03</div>
+                <div class="font-editorial font-black text-base mt-0.5">12 首母带墙</div>
+              </a>
+              <a
+                href="#la-quiz"
+                class="block p-3 rounded-2xl bg-[#1B1714] text-[#FAF3E3] border-2 border-[#1B1714] shadow-[3px_3px_0_#009B72] hover:-translate-y-0.5 transition-transform"
+              >
+                <div class="font-mono-tech text-[10px] text-[#F77F00] font-extrabold">PART 04</div>
+                <div class="font-editorial font-black text-base mt-0.5">反拍盲听局</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== PART 1: WHAT & WHY (#la-what) ==================== */}
+<section
+  id="la-what"
+  class="relative overflow-x-clip bg-[#1B1714] text-[#FAF3E3] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#1B1714]"
+>
+  <div
+    class="pointer-events-none absolute -top-20 right-10 w-60 h-60 sm:w-80 sm:h-80 rounded-full bg-[#009B72] opacity-80"
+    aria-hidden="true"
+  />
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.85] tracking-tighter text-white/12 select-none">
+        THE PULSE
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#F77F00] text-[#1B1714] border-2 border-[#1B1714] font-mono-tech text-xs font-extrabold">
+          PART 01 · 现代节奏的源头
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-white">
+          离开正拍半步，身体就开始跳舞
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-8">
+      <div class="lg:col-span-7 bg-[#FAF3E3] text-[#1B1714] rounded-[2rem] p-5 sm:p-7 border-2 border-[#1B1714] shadow-[7px_7px_0_#009B72] space-y-4 text-sm sm:text-base leading-relaxed">
+        <p>
+          如果只按着钟表滴答般规整的四拍行军，音乐很容易像节拍器一样工整却僵硬。西非与拉丁乐手最迷人的本事，在于他们把节奏看成一片有弹性的水面。
+        </p>
+        <p>
+          鼓手和吉他手常常故意避开第一拍的沉重落点，把力气轻巧地推到正拍前后的缝隙里。你的耳朵在心里默默补齐空出来的正拍，<strong>那种悬空又落地的拉扯感正是所有摇摆律动的秘密</strong>。
+        </p>
+        <p>
+          几个世纪以来，西非鼓语横渡大西洋，在古巴遇上西班牙吉他长出克拉维，在巴西溶进里约海风变成波萨诺瓦，在牙买加低音炮里沉成雷鬼。今天从放克、嘻哈到电子舞曲，几乎每首让人忍不住点头的流行歌里都流着这支血脉。
+        </p>
+      </div>
+
+      {/* 3 Transatlantic Branches */}
+      <div class="lg:col-span-5 bg-[#F77F00] text-[#1B1714] rounded-[2rem] p-5 sm:p-6 border-2 border-[#1B1714] shadow-[7px_7px_0_#9B2226] space-y-3.5">
+        <div class="font-mono-tech text-xs font-extrabold uppercase tracking-wider">
+          THREE RHYTHMIC ENGINES · 三枚跨洋节拍齿轮
+        </div>
+
+        <div class="bg-[#FAF3E3] rounded-2xl p-3.5 border-2 border-[#1B1714]">
+          <div class="font-mono-tech text-[11px] font-extrabold text-[#9B2226]">01 · 西非复节奏（Polyrhythm）</div>
+          <p class="text-xs sm:text-sm font-bold mt-1">高音铃声走三拍，低音手鼓守两拍，两条时间轨并行却在每一轮起点精准汇合。</p>
+        </div>
+
+        <div class="bg-[#009B72] text-[#FAF3E3] rounded-2xl p-3.5 border-2 border-[#1B1714]">
+          <div class="font-mono-tech text-[11px] font-extrabold text-[#F77F00]">02 · 古巴克拉维（Clave）</div>
+          <p class="text-xs sm:text-sm font-bold mt-1">两小节里五记干脆的木棒敲击，像指南针一样把钢琴、铜管与舞步锁在同一个重心上。</p>
+        </div>
+
+        <div class="bg-[#1B1714] text-[#FAF3E3] rounded-2xl p-3.5 border-2 border-[#1B1714]">
+          <div class="font-mono-tech text-[11px] font-extrabold text-[#F77F00]">03 · 雷鬼与波萨切分（Syncopation）</div>
+          <p class="text-xs sm:text-sm font-bold mt-1">主动把正拍空出来交给贝斯与呼吸，吉他在弱拍缝隙里轻削一刀，松弛感立刻涌现。</p>
+        </div>
+      </div>
+    </div>
+
+    {/* 4 Ports Strip */}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-[#FAF3E3] text-[#1B1714] rounded-[1.5rem] p-4 border-2 border-[#1B1714] shadow-[5px_5px_0_#9B2226]">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#9B2226] text-[#FAF3E3] font-mono-tech text-[10px] font-extrabold mb-2">
+          WEST AFRICA
+        </span>
+        <h3 class="font-editorial font-black text-lg mb-1">拉各斯与达喀尔</h3>
+        <p class="text-xs leading-relaxed text-[#1B1714]/80">
+          阿弗洛节拍与当代非洲流行从这里出发，鼓组像对话一样层层应答。
+        </p>
+      </div>
+
+      <div class="bg-[#FAF3E3] text-[#1B1714] rounded-[1.5rem] p-4 border-2 border-[#1B1714] shadow-[5px_5px_0_#F77F00]">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#F77F00] text-[#1B1714] font-mono-tech text-[10px] font-extrabold mb-2">
+          CUBA → NYC
+        </span>
+        <h3 class="font-editorial font-black text-lg mb-1">哈瓦那与东哈莱姆</h3>
+        <p class="text-xs leading-relaxed text-[#1B1714]/80">
+          颂乐与曼波北上纽约舞厅，催生出铜管炽热的萨尔萨狂欢。
+        </p>
+      </div>
+
+      <div class="bg-[#FAF3E3] text-[#1B1714] rounded-[1.5rem] p-4 border-2 border-[#1B1714] shadow-[5px_5px_0_#009B72]">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#009B72] text-[#FAF3E3] font-mono-tech text-[10px] font-extrabold mb-2">
+          SOUTH AMERICA
+        </span>
+        <h3 class="font-editorial font-black text-lg mb-1">里约与布宜诺斯艾利斯</h3>
+        <p class="text-xs leading-relaxed text-[#1B1714]/80">
+          一边是微醺柔和的波萨诺瓦，一边是锋利紧绷的新探戈重音。
+        </p>
+      </div>
+
+      <div class="bg-[#FAF3E3] text-[#1B1714] rounded-[1.5rem] p-4 border-2 border-[#1B1714] shadow-[5px_5px_0_#F77F00]">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#1B1714] text-[#F77F00] font-mono-tech text-[10px] font-extrabold mb-2">
+          CARIBBEAN
+        </span>
+        <h3 class="font-editorial font-black text-lg mb-1">金斯敦低音系统</h3>
+        <p class="text-xs leading-relaxed text-[#1B1714]/80">
+          雷鬼把第一拍留白做成艺术，直接启发了后来的混音与说唱制作。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== PART 2: POLYRHYTHM CIRCLE BENCH (#la-migration) ==================== */}
+<section
+  id="la-migration"
+  class="relative overflow-x-clip bg-[#009B72] text-[#FAF3E3] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#1B1714]"
+>
+  <div
+    class="pointer-events-none absolute -bottom-24 -left-16 w-64 h-64 sm:w-88 sm:h-88 rounded-full bg-[#F77F00] opacity-85"
+    aria-hidden="true"
+  />
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[14vw] sm:text-[8rem] leading-[0.85] tracking-tighter text-white/15 select-none">
+        RHYTHM RING
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#F77F00] text-[#1B1714] border-2 border-[#1B1714] font-mono-tech text-xs font-extrabold">
+          PART 02 · 复节奏圆环实验台
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-white">
+          把节奏卷成圆环，一眼看穿切分秘密
+        </h2>
+      </div>
+    </div>
+
+    <div class="bg-[#FAF3E3] text-[#1B1714] rounded-[2rem] p-5 sm:p-6 border-2 border-[#1B1714] shadow-[7px_7px_0_#1B1714] mb-8 text-sm sm:text-base leading-relaxed">
+      <p>
+        纸面五线谱把时间拉成直线，反而不如圆环直观。点亮下面这枚双轨时钟，拖动速度滑块观察内外两圈重音怎样交错，再立刻按下右侧唱片键，<strong>把纯节拍骨架放回真实官方母带里听出肌肉感</strong>。
+      </p>
+    </div>
+
+    <PolyrhythmCircle client:visible />
+  </div>
+</section>
+
+{/* ==================== PART 3: 12 AUTHENTIC GROOVE MASTERS (#la-tracks) ==================== */}
+<section
+  id="la-tracks"
+  class="relative overflow-x-clip bg-[#9B2226] text-[#FAF3E3] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#1B1714]"
+>
+  <div
+    class="pointer-events-none absolute -top-24 -right-20 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#F77F00] opacity-80"
+    aria-hidden="true"
+  />
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[14vw] sm:text-[8rem] leading-[0.85] tracking-tighter text-white/14 select-none">
+        12 MASTERS
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#F77F00] text-[#1B1714] border-2 border-[#1B1714] font-mono-tech text-xs font-extrabold">
+          PART 03 · 100% 官方原版录音
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-white">
+          十二张跨大西洋律动唱片墙
+        </h2>
+      </div>
+    </div>
+
+    <div class="bg-[#FAF3E3] text-[#1B1714] rounded-[2rem] p-5 sm:p-6 border-2 border-[#1B1714] shadow-[7px_7px_0_#1B1714] mb-8 text-sm sm:text-base leading-relaxed">
+      <p>
+        从费拉·库蒂滚烫的拉各斯铜管，到布宜诺斯艾利斯深夜的班多钮手风琴，再到横扫当代榜单的尼日利亚新作，这十二段声音全部取自官方原始发行母带。按地区筛选或挨张播放，<strong>用耳朵亲手拼出半个世纪的跨洋节奏版图</strong>。
+      </p>
+    </div>
+
+    <GrooveRecordRack client:visible />
+  </div>
+</section>
+
+{/* ==================== PART 4: BLIND LISTENING GAME & PASSPORT (#la-quiz) ==================== */}
+<section
+  id="la-quiz"
+  class="relative overflow-x-clip bg-[#FAF3E3] text-[#1B1714] py-16 sm:py-24 px-4 sm:px-8"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <FindTheOffbeatGame client:visible />
+
+    <footer class="mt-16 pt-8 border-t-2 border-dashed border-[#1B1714]/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#1B1714]/80">
+      <div>
+        <div class="font-display font-extrabold text-base text-[#1B1714]">
+          ✦ SONORA ZINE 《声色志》· ISSUE 18 · 拉丁与非洲律动
+        </div>
+        <p class="mt-1">
+          两根木棒就能点亮整条街的夜晚。本期十二段试听均为官方母带实录，愿你下次听见好歌时，身体先一步认出它的祖籍。
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a
+          href="../issue-17/"
+          class="tactile-btn px-4 py-2 rounded-full bg-white border-2 border-[#1B1714] font-extrabold text-[#1B1714]"
+        >
+          ← 17 日乐与 ACG
+        </a>
+        <a
+          href="../issue-19/"
+          class="tactile-btn px-4 py-2 rounded-full bg-[#1B1714] text-[#F77F00] font-extrabold"
+        >
+          19 电子舞曲 →
+        </a>
+      </div>
+    </footer>
+  </div>
+</section>

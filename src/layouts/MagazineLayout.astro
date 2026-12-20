@@ -11,13 +11,13 @@ interface NavLink {
 interface Props {
   title?: string;
   description?: string;
-  activeIssue?: '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08' | '09' | '10' | '11' | '12' | '13' | '14' | '15' | '16';
+  activeIssue?: '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08' | '09' | '10' | '11' | '12' | '13' | '14' | '15' | '16' | '17' | '18' | '19' | '20';
   bodyBg?: string;
   navItems?: NavLink[];
   frontmatter?: {
     title?: string;
     description?: string;
-    activeIssue?: '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08' | '09' | '10' | '11' | '12' | '13' | '14' | '15' | '16';
+    activeIssue?: '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08' | '09' | '10' | '11' | '12' | '13' | '14' | '15' | '16' | '17' | '18' | '19' | '20';
     bodyBg?: string;
     navItems?: NavLink[];
   };
@@ -38,7 +38,7 @@ const base = import.meta.env.BASE_URL.endsWith('/')
   : `${import.meta.env.BASE_URL}/`;
 
 interface IssueEntry {
-  id: '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08' | '09' | '10' | '11' | '12' | '13' | '14' | '15' | '16';
+  id: '01' | '02' | '03' | '04' | '05' | '06' | '07' | '08' | '09' | '10' | '11' | '12' | '13' | '14' | '15' | '16' | '17' | '18' | '19' | '20';
   short: string;
   subtitle: string;
   href: string;
@@ -62,6 +62,10 @@ const ISSUES: IssueEntry[] = [
   { id: '14', short: '嘻哈', subtitle: '没有吉他也能重写音乐史', href: `${base}issue-14/`, badgeClass: 'bg-[#FFD43B] text-[#171717]' },
   { id: '15', short: '肖邦', subtitle: '一台钢琴与浪漫派眼泪', href: `${base}issue-15/`, badgeClass: 'bg-[#1E2A4A] text-white' },
   { id: '16', short: '游戏乐', subtitle: '没有固定结局的动态交响', href: `${base}issue-16/`, badgeClass: 'bg-[#0B3C78] text-[#9EF01A]' },
+  { id: '17', short: '日乐', subtitle: 'City Pop、动漫与坂本龙一', href: `${base}issue-17/`, badgeClass: 'bg-[#1D4ED8] text-white' },
+  { id: '18', short: '律动', subtitle: '拉丁与非洲的节奏祖宗', href: `${base}issue-18/`, badgeClass: 'bg-[#009B72] text-white' },
+  { id: '19', short: '电子', subtitle: '从电流噪音到万人音乐节', href: `${base}issue-19/`, badgeClass: 'bg-[#06283D] text-[#B8F200]' },
+  { id: '20', short: '人声', subtitle: '从圣咏、阿卡贝拉到呼麦', href: `${base}issue-20/`, badgeClass: 'bg-[#6D28D9] text-white' },
 ];
 
 const currentIssue = ISSUES.find((item) => item.id === activeIssue) ?? ISSUES[0];
@@ -202,6 +206,36 @@ const defaultNav16: NavLink[] = [
   { href: '#g-quiz', label: '关卡考', hoverBg: 'hover:bg-[#171717] hover:text-[#9EF01A]' },
 ];
 
+const defaultNav17: NavLink[] = [
+  { href: '#j-what', label: '是什么', hoverBg: 'hover:bg-[#1D4ED8] hover:text-white' },
+  { href: '#j-scales', label: '音阶台', hoverBg: 'hover:bg-[#FF6B35] hover:text-white' },
+  { href: '#j-scenes', label: '四大场景', hoverBg: 'hover:bg-[#FF4DA6] hover:text-white' },
+  { href: '#j-tracks', label: '原声墙', hoverBg: 'hover:bg-[#171717] hover:text-white' },
+  { href: '#j-quiz', label: '东京行程', hoverBg: 'hover:bg-[#1D4ED8] hover:text-white' },
+];
+
+const defaultNav18: NavLink[] = [
+  { href: '#la-what', label: '是什么', hoverBg: 'hover:bg-[#009B72] hover:text-white' },
+  { href: '#la-migration', label: '复节奏环', hoverBg: 'hover:bg-[#F77F00] hover:text-[#171717]' },
+  { href: '#la-tracks', label: '原声墙', hoverBg: 'hover:bg-[#9B2226] hover:text-white' },
+  { href: '#la-quiz', label: '反拍挑战', hoverBg: 'hover:bg-[#171717] hover:text-[#F77F00]' },
+];
+
+const defaultNav19: NavLink[] = [
+  { href: '#e-what', label: '是什么', hoverBg: 'hover:bg-[#06283D] hover:text-[#B8F200]' },
+  { href: '#e-anatomy', label: '滤波示波', hoverBg: 'hover:bg-[#B8F200] hover:text-[#06283D]' },
+  { href: '#e-map', label: '流派速谱', hoverBg: 'hover:bg-[#FF006E] hover:text-white' },
+  { href: '#e-tracks', label: '原声墙', hoverBg: 'hover:bg-[#06283D] hover:text-white' },
+  { href: '#e-quiz', label: 'BPM分类', hoverBg: 'hover:bg-[#171717] hover:text-[#B8F200]' },
+];
+
+const defaultNav20: NavLink[] = [
+  { href: '#v-what', label: '是什么', hoverBg: 'hover:bg-[#6D28D9] hover:text-white' },
+  { href: '#v-register', label: '音域地图', hoverBg: 'hover:bg-[#C2410C] hover:text-white' },
+  { href: '#v-tracks', label: '名演墙', hoverBg: 'hover:bg-[#E9C46A] hover:text-[#171717]' },
+  { href: '#v-quiz', label: '真耳挑战', hoverBg: 'hover:bg-[#171717] hover:text-[#E9C46A]' },
+];
+
 const DEFAULT_NAVS: Record<IssueEntry['id'], NavLink[]> = {
   '01': defaultNav01,
   '02': defaultNav02,
@@ -219,6 +253,10 @@ const DEFAULT_NAVS: Record<IssueEntry['id'], NavLink[]> = {
   '14': defaultNav14,
   '15': defaultNav15,
   '16': defaultNav16,
+  '17': defaultNav17,
+  '18': defaultNav18,
+  '19': defaultNav19,
+  '20': defaultNav20,
 };
 
 const links = navItems ?? DEFAULT_NAVS[activeIssue] ?? defaultNav01;
@@ -270,7 +308,7 @@ const links = navItems ?? DEFAULT_NAVS[activeIssue] ?? defaultNav01;
               <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-white/55">
                 SONORA ARCHIVE
               </span>
-              <span class="font-mono text-[10px] text-white/45">01 – 16</span>
+              <span class="font-mono text-[10px] text-white/45">01 – 20</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 max-h-[68vh] overflow-y-auto overscroll-contain no-scrollbar">
               {ISSUES.map((issue) => {

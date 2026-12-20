@@ -1,0 +1,324 @@
+---
+layout: ../layouts/MagazineLayout.astro
+title: 'SONORA 《声色志》· ISSUE 20：人声的极限——从格里高利圣咏、阿卡贝拉到呼麦'
+description: '青年音乐通识特刊：12首官方人声母带名演、C2–C7 人声钢琴音域与共鸣腔滑块实验台、四段真耳盲听挑战，听懂血肉之躯怎样成为人类最古老也最惊人的乐器。'
+activeIssue: '20'
+bodyBg: 'bg-[#FAF6F0] text-[#1E1428]'
+---
+
+import {
+  VocalCoverSampler,
+  VocalRangeExplorer,
+  VocalMasterRack,
+} from '../components/issue20/VocalVisuals';
+import OneVoiceOrManyGame from '../components/issue20/VocalGameAndArchive';
+
+{/* ==================== COVER: RESONANCE SKETCH × OPERA BOX COLLAGE ==================== */}
+<section
+  id="cover"
+  class="relative overflow-x-clip bg-[#FAF6F0] text-[#1E1428] pt-24 pb-20 sm:pt-28 sm:pb-28 px-4 sm:px-8 border-b-4 border-[#1E1428]"
+>
+  {/* Opera Crimson-Violet & Gold Blobs */}
+  <div
+    class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 sm:w-[27rem] sm:h-[27rem] rounded-full bg-[#6D28D9] opacity-90"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none absolute -bottom-24 -left-20 w-64 h-64 sm:w-96 sm:h-96 rounded-full bg-[#C2410C] opacity-85"
+    aria-hidden="true"
+  />
+  <div
+    class="pointer-events-none hidden md:block absolute top-36 right-52 w-24 h-48 rounded-full bg-[#E9C46A] -rotate-12 border-2 border-[#1E1428]"
+    aria-hidden="true"
+  />
+
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="flex flex-wrap items-center gap-2 mb-6">
+      <span class="px-3.5 py-1 rounded-full bg-[#1E1428] text-[#E9C46A] font-mono-tech text-xs font-extrabold tracking-widest">
+        SONORA ZINE · ISSUE 20
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-[#6D28D9] text-[#FAF6F0] border-2 border-[#1E1428] font-mono-tech text-xs font-extrabold -rotate-2">
+        HUMAN VOICE EXTREMES
+      </span>
+      <span class="px-3.5 py-1 rounded-full bg-[#E9C46A] text-[#1E1428] border-2 border-[#1E1428] font-mono-tech text-xs font-extrabold rotate-1">
+        12 REAL VOCAL MASTERS
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      {/* Left: Display Title + Editorial Lead */}
+      <div class="lg:col-span-7">
+        <div class="font-display font-extrabold text-[15vw] sm:text-[7.5rem] leading-[0.85] tracking-tighter text-[#1E1428]/12 select-none">
+          OVERTONE
+        </div>
+        <h1 class="font-editorial font-black text-5xl sm:text-7xl leading-[1.08] -mt-4 sm:-mt-8 relative z-10 text-[#1E1428]">
+          人声的极限<span class="text-[#C2410C]">·</span>20
+        </h1>
+        <p class="mt-4 inline-block bg-[#E9C46A] border-2 border-[#1E1428] shadow-[5px_5px_0_#1E1428] px-4 py-2 rounded-2xl font-extrabold text-sm sm:text-lg -rotate-1">
+          从格里高利圣咏、阿卡贝拉到呼麦
+        </p>
+
+        <div class="mt-6 bg-white/95 rounded-[2rem] p-5 sm:p-6 border-2 border-[#1E1428] shadow-[7px_7px_0_#1E1428] text-sm sm:text-base leading-relaxed space-y-3">
+          <p>
+            两片长度不足两厘米的声带，藏在每个人的喉结后方。呼气擦过薄膜的刹那，血肉之躯就醒了过来。
+          </p>
+          <p>
+            它可以像修道院石壁间的拉丁圣咏一样沉静，也可以不借扩音器穿破百人交响乐团，甚至在图瓦草原上用同一条喉咙同时吹出低音与长笛。<strong>人声是人类最早拥有、至今仍未被任何机器完全穷尽的乐器</strong>。
+          </p>
+        </div>
+
+        <VocalCoverSampler client:load />
+      </div>
+
+      {/* Right: Opera Box-Seat Program Playbill */}
+      <div class="lg:col-span-5">
+        <div class="bg-[#FAF6F0] rounded-[2.2rem] p-6 sm:p-7 border-2 border-[#1E1428] shadow-[10px_10px_0_#1E1428] rotate-1">
+          <div class="flex items-center justify-between border-b-2 border-[#1E1428] pb-3 mb-5">
+            <span class="font-mono-tech text-xs font-extrabold tracking-widest uppercase text-[#6D28D9]">
+              OPERA PLAYBILL · 今夜节目单
+            </span>
+            <span class="font-mono-tech text-xs font-bold text-[#1E1428]/60">
+              BOX 20 · ACOUSTIC
+            </span>
+          </div>
+
+          <div class="space-y-3.5">
+            <a
+              href="#v-what"
+              class="block p-3.5 rounded-2xl bg-[#E9C46A] text-[#1E1428] border-2 border-[#1E1428] shadow-[4px_4px_0_#1E1428] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] font-bold opacity-80">ACT 01 · 身体即乐器</div>
+              <div class="font-editorial font-black text-xl mt-0.5">两厘米声带怎样撑起整座剧场</div>
+              <div class="font-mono-tech text-[11px] opacity-75">气息、声门与三大共鸣腔的秘密</div>
+            </a>
+
+            <a
+              href="#v-register"
+              class="block p-3.5 rounded-2xl bg-[#6D28D9] text-[#FAF6F0] border-2 border-[#1E1428] shadow-[4px_4px_0_#1E1428] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] text-[#E9C46A]">ACT 02 · 交互音域地图</div>
+              <div class="font-editorial font-black text-xl mt-0.5">C2–C7 音域带与共鸣腔滑块</div>
+              <div class="font-mono-tech text-[11px] opacity-85">七种唱法跨度对照 × 裸声与麦克风实验</div>
+            </a>
+
+            <a
+              href="#v-tracks"
+              class="block p-3.5 rounded-2xl bg-[#C2410C] text-[#FAF6F0] border-2 border-[#1E1428] shadow-[4px_4px_0_#1E1428] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] text-[#E9C46A]">ACT 03 · 12 场人声名演墙</div>
+              <div class="font-editorial font-black text-xl mt-0.5">从西洛斯修道院到京剧老戏园</div>
+              <div class="font-mono-tech text-[11px] opacity-85">十二段官方母带原声实录</div>
+            </a>
+
+            <a
+              href="#v-quiz"
+              class="block p-3.5 rounded-2xl bg-[#1E1428] text-[#FAF6F0] border-2 border-[#1E1428] shadow-[4px_4px_0_#E9C46A] hover:-translate-y-0.5 transition-transform"
+            >
+              <div class="font-mono-tech text-[10px] text-[#E9C46A]">ACT 04 · 真耳挑战与包厢打卡</div>
+              <div class="font-editorial font-black text-xl mt-0.5">猜猜几个人在同时开口</div>
+              <div class="font-mono-tech text-[11px] opacity-85">解锁声纹火漆印 × 六座传声建筑档案</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== PART 1: WHAT MAKES HUMAN VOICE EXTRAORDINARY (#v-what) ==================== */}
+<section
+  id="v-what"
+  class="relative overflow-x-clip bg-[#1E1428] text-[#FAF6F0] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#1E1428]"
+>
+  <div
+    class="pointer-events-none absolute -top-20 right-10 w-60 h-60 sm:w-80 sm:h-80 rounded-full bg-[#6D28D9] opacity-80"
+    aria-hidden="true"
+  />
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[15vw] sm:text-[8.5rem] leading-[0.85] tracking-tighter text-white/12 select-none">
+        ANATOMY
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#E9C46A] text-[#1E1428] border-2 border-[#1E1428] font-mono-tech text-xs font-extrabold">
+          ACT 01 · 身体里的共鸣管
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-white">
+          世界上唯一能随时变形的共鸣箱
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-8">
+      <div class="lg:col-span-7 bg-[#FAF6F0] text-[#1E1428] rounded-[2rem] p-5 sm:p-7 border-2 border-[#1E1428] shadow-[7px_7px_0_#C2410C] space-y-4 text-sm sm:text-base leading-relaxed">
+        <p>
+          小提琴做好之后，木质琴箱的弧度与尺寸就永远定型了。人声却相反。
+        </p>
+        <p>
+          从横膈膜推上来的气流先撞开声带，生出带着密集泛音的原始震动。紧接着，咽喉、软腭、舌背与嘴唇在一秒钟内做出几十次微小挪动，<strong>把口腔瞬间塑造成圆号、长笛或者萨克斯风</strong>。
+        </p>
+        <p>
+          中世纪修士借高耸石室拉出漫长余韵，十九世纪歌剧伶人学会把能量压缩到 3000Hz 穿透乐池，图瓦牧民则在荒原风声里听懂了泛音列。不同文明给这件随身乐器写下了截然不同的说明书。
+        </p>
+      </div>
+
+      {/* 3-Stage Vocal Chain */}
+      <div class="lg:col-span-5 bg-[#E9C46A] text-[#1E1428] rounded-[2rem] p-5 sm:p-6 border-2 border-[#1E1428] shadow-[7px_7px_0_#1E1428] space-y-3.5">
+        <div class="font-mono-tech text-xs font-extrabold uppercase tracking-wider">
+          BREATH TO TIMBRE · 发声三步曲
+        </div>
+
+        <div class="bg-[#FAF6F0] rounded-2xl p-3.5 border-2 border-[#1E1428]">
+          <div class="font-mono-tech text-[11px] font-extrabold text-[#C2410C]">01 · 肺与横膈膜供压</div>
+          <p class="text-xs sm:text-sm font-bold mt-1">稳定的呼气柱托起声门，决定一个长音究竟能悬停多久而不晃动。</p>
+        </div>
+
+        <div class="bg-[#6D28D9] text-[#FAF6F0] rounded-2xl p-3.5 border-2 border-[#1E1428]">
+          <div class="font-mono-tech text-[11px] font-extrabold text-[#E9C46A]">02 · 声带振动定高</div>
+          <p class="text-xs sm:text-sm font-bold mt-1">每秒闭合上百次到上千次，拉薄变紧往高处飞，厚实靠拢往低处沉。</p>
+        </div>
+
+        <div class="bg-[#1E1428] text-[#FAF6F0] rounded-2xl p-3.5 border-2 border-[#1E1428]">
+          <div class="font-mono-tech text-[11px] font-extrabold text-[#E9C46A]">03 · 声道滤波塑色</div>
+          <p class="text-xs sm:text-sm font-bold mt-1">胸腔、口腔与头腔筛选不同泛音，让同一条音高长出千百种性格。</p>
+        </div>
+      </div>
+    </div>
+
+    {/* 3 Pillars */}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-[#FAF6F0] text-[#1E1428] rounded-[1.75rem] p-5 border-2 border-[#1E1428] shadow-[6px_6px_0_#E9C46A]">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#6D28D9] text-[#FAF6F0] font-mono-tech text-[11px] font-extrabold mb-2.5">
+          FORMANT · 歌手共振峰
+        </span>
+        <h3 class="font-editorial font-black text-xl mb-2">穿透乐团的声学窄窗</h3>
+        <p class="text-xs sm:text-sm leading-relaxed text-[#1E1428]/85">
+          交响乐团的能量大多堆在中低频，歌剧唱将偏偏在人耳最敏锐的 3000Hz 附近挤出一道亮峰，不用话筒也能让末排听清每个元音。
+        </p>
+      </div>
+
+      <div class="bg-[#FAF6F0] text-[#1E1428] rounded-[1.75rem] p-5 border-2 border-[#1E1428] shadow-[6px_6px_0_#C2410C]">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#C2410C] text-[#FAF6F0] font-mono-tech text-[11px] font-extrabold mb-2.5">
+          OVERTONE · 单人双声
+        </span>
+        <h3 class="font-editorial font-black text-xl mb-2">从基音里摘出一支长笛</h3>
+        <p class="text-xs sm:text-sm leading-relaxed text-[#1E1428]/85">
+          任何低音里都藏着一串安静的泛音。呼麦歌者缩窄口腔把其中某一条泛音放大十倍，耳朵就会听见两个独立声部同时前进。
+        </p>
+      </div>
+
+      <div class="bg-[#FAF6F0] text-[#1E1428] rounded-[1.75rem] p-5 border-2 border-[#1E1428] shadow-[6px_6px_0_#E9C46A]">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#1E1428] text-[#E9C46A] font-mono-tech text-[11px] font-extrabold mb-2.5">
+          BREATH · 麦克风革命
+        </span>
+        <h3 class="font-editorial font-black text-xl mb-2">把耳语送到千万人耳畔</h3>
+        <p class="text-xs sm:text-sm leading-relaxed text-[#1E1428]/85">
+          电子扩音解放了音量焦虑。爵士与灵歌歌手可以把声音压到几乎破碎，让叹息、沙哑与唇齿微响直接成为情感主角。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* ==================== PART 2: VOCAL RANGE & RESONANCE EXPLORER (#v-register) ==================== */}
+<section
+  id="v-register"
+  class="relative overflow-x-clip bg-[#6D28D9] text-[#FAF6F0] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#1E1428]"
+>
+  <div
+    class="pointer-events-none absolute -bottom-24 -left-16 w-64 h-64 sm:w-88 sm:h-88 rounded-full bg-[#E9C46A] opacity-90"
+    aria-hidden="true"
+  />
+  <div class="max-w-5xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[14vw] sm:text-[8rem] leading-[0.85] tracking-tighter text-white/15 select-none">
+        REGISTER
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#E9C46A] text-[#1E1428] border-2 border-[#1E1428] font-mono-tech text-xs font-extrabold">
+          ACT 02 · 音域地图与共鸣腔
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-white">
+          从 C2 低鸣到 C7 哨音的身体坐标
+        </h2>
+      </div>
+    </div>
+
+    <div class="bg-[#FAF6F0] text-[#1E1428] rounded-[2rem] p-5 sm:p-6 border-2 border-[#1E1428] shadow-[7px_7px_0_#1E1428] mb-8 text-sm sm:text-base leading-relaxed">
+      <p>
+        点击下方七种人声传统，观察它们在钢琴五个八度里的落点，再拖动共鸣腔滑块，<strong>对照裸声歌剧投射与近场麦克风气声如何重塑同一具身体</strong>。
+      </p>
+    </div>
+
+    <VocalRangeExplorer client:visible />
+  </div>
+</section>
+
+{/* ==================== PART 3: 12 AUTHENTIC VOCAL MASTERS (#v-tracks) ==================== */}
+<section
+  id="v-tracks"
+  class="relative overflow-x-clip bg-[#1E1428] text-[#FAF6F0] py-16 sm:py-24 px-4 sm:px-8 border-b-4 border-[#1E1428]"
+>
+  <div
+    class="pointer-events-none absolute -top-24 -left-20 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#C2410C] opacity-80"
+    aria-hidden="true"
+  />
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="relative mb-8">
+      <div class="font-display font-extrabold text-[14vw] sm:text-[8rem] leading-[0.85] tracking-tighter text-white/12 select-none">
+        12 VOICES
+      </div>
+      <div class="flex flex-wrap items-center gap-3 -mt-4 sm:-mt-8">
+        <span class="px-3.5 py-1 rounded-full bg-[#C2410C] text-[#FAF6F0] border-2 border-[#1E1428] font-mono-tech text-xs font-extrabold">
+          ACT 03 · 100% 官方原声名演墙
+        </span>
+        <h2 class="font-editorial font-black text-3xl sm:text-6xl text-white">
+          十二段改写听觉记忆的人声实录
+        </h2>
+      </div>
+    </div>
+
+    <div class="bg-[#FAF6F0] text-[#1E1428] rounded-[2rem] p-5 sm:p-6 border-2 border-[#1E1428] shadow-[7px_7px_0_#E9C46A] mb-8 text-sm sm:text-base leading-relaxed">
+      <p>
+        从西班牙修道院的古老拉丁祷词，到米兰歌剧院、图瓦草原与北京老戏园，这里收齐十二位歌者最滚烫的母带现场。按下播放键，<strong>让耳朵跨过七百年听清人声的疆界</strong>。
+      </p>
+    </div>
+
+    <VocalMasterRack client:visible />
+  </div>
+</section>
+
+{/* ==================== PART 4: BLIND EAR CHALLENGE & BOX-SEAT ARCHIVE (#v-quiz) ==================== */}
+<section
+  id="v-quiz"
+  class="relative overflow-x-clip bg-[#FAF6F0] text-[#1E1428] py-16 sm:py-24 px-4 sm:px-8"
+>
+  <div class="max-w-5xl mx-auto relative z-10">
+    <OneVoiceOrManyGame client:visible />
+
+    <footer class="mt-16 pt-8 border-t-2 border-dashed border-[#1E1428]/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#1E1428]/80">
+      <div>
+        <div class="font-display font-extrabold text-base text-[#1E1428]">
+          ✦ SONORA ZINE 《声色志》· ISSUE 20 · 人声的极限
+        </div>
+        <p class="mt-1">
+          合上这期特刊前不妨深吸一口气轻哼一个长音。你胸腔里微微发颤的那件乐器，已经陪伴人类唱了几万年。
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a
+          href="../issue-19/"
+          class="tactile-btn px-4 py-2 rounded-full bg-white border-2 border-[#1E1428] font-extrabold text-[#1E1428]"
+        >
+          ← 19 电子
+        </a>
+        <a
+          href="../"
+          class="tactile-btn px-4 py-2 rounded-full bg-[#6D28D9] text-[#FAF6F0] border-2 border-[#1E1428] font-extrabold"
+        >
+          回到 01 封面 →
+        </a>
+      </div>
+    </footer>
+  </div>
+</section>
