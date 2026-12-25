@@ -1,0 +1,17 @@
+---
+import MagazineLayout from '../layouts/MagazineLayout.astro';
+import IssueNewsstand from '../components/IssueNewsstand';
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<MagazineLayout
+  title="SONORA 《声色志》· 20 期全书架 Archive"
+  description="浏览《声色志 SONORA ZINE》全部 20 期互动音乐杂志：从情绪声波、古典巨匠、爵士摇滚到游戏配乐与人声极限。"
+  isArchivePage={true}
+  bodyBg="bg-[#111114] text-[#F5F1E8]"
+>
+  <IssueNewsstand client:load base={base} />
+</MagazineLayout>

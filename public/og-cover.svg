@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#111114"/>
+  <rect x="36" y="36" width="1128" height="558" rx="32" fill="#F5D82B"/>
+  <circle cx="990" cy="180" r="140" fill="#EB4946" opacity="0.92"/>
+  <circle cx="1040" cy="430" r="120" fill="#528725" opacity="0.9"/>
+  <circle cx="990" cy="180" r="46" fill="#171717"/>
+  <circle cx="990" cy="180" r="12" fill="#F5D82B"/>
+  <text x="92" y="138" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="700" fill="#171717" letter-spacing="4">INTERACTIVE WEB AUDIO MUSIC MAGAZINE · 20 ISSUES</text>
+  <text x="86" y="295" font-family="system-ui, -apple-system, sans-serif" font-size="136" font-weight="900" fill="#EB4946" letter-spacing="-4">SONORA</text>
+  <text x="92" y="395" font-family="Georgia, serif" font-size="78" font-weight="900" fill="#171717">声色志 · ZINE</text>
+  <text x="92" y="468" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" fill="#171717" opacity="0.86">Read with your ears &amp; fingertips — 33 acoustic samples, 20 color worlds</text>
+  <rect x="92" y="505" width="230" height="46" rx="23" fill="#171717"/>
+  <text x="207" y="535" text-anchor="middle" font-family="ui-monospace, monospace" font-size="18" font-weight="700" fill="#F5D82B">PLAY IN BROWSER ↗</text>
+</svg>

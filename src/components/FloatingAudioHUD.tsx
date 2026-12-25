@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useStore } from '@nanostores/react';
 import { Volume2, VolumeX, Square, Headphones } from 'lucide-react';
 import { audioState, setMasterVolume, stopAllAudio, ensureAudioUnlocked } from '../lib/audioEngine';
@@ -6,10 +6,23 @@ import { audioState, setMasterVolume, stopAllAudio, ensureAudioUnlocked } from '
 export default function FloatingAudioHUD() {
   const state = useStore(audioState);
 
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || !audioState.get().isPlaying) return;
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
+      stopAllAudio();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   return (
     <div
       className="fixed left-1/2 -translate-x-1/2 z-50 w-[calc(100%-1rem)] sm:w-[calc(100%-1.5rem)] max-w-3xl"
       style={{ bottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}
+      role="region"
+      aria-label="全局音频控制台"
     >
       <div className="bg-[#18181B]/95 backdrop-blur-md text-[#F5F1E8] border border-white/15 shadow-2xl rounded-full px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-2.5 sm:gap-3">
         {/* Left: Status dot + Equalizer + Label */}
@@ -19,13 +32,13 @@ export default function FloatingAudioHUD() {
             style={{ backgroundColor: state.isPlaying ? state.activeColor : '#2B2B30' }}
           >
             {state.isPlaying ? (
-              <div className="flex items-end gap-[2px] h-3.5">
+              <div className="flex items-end gap-[2px] h-3.5" aria-hidden="true">
                 <span className="w-[2.5px] h-full bg-white rounded-full eq-bar-1" />
                 <span className="w-[2.5px] h-full bg-white rounded-full eq-bar-2" />
                 <span className="w-[2.5px] h-full bg-white rounded-full eq-bar-3" />
               </div>
             ) : (
-              <Headphones className="w-4 h-4 text-[#F5F1E8]/80" />
+              <Headphones className="w-4 h-4 text-[#F5F1E8]/80" aria-hidden="true" />
             )}
           </div>
 
@@ -53,7 +66,7 @@ export default function FloatingAudioHUD() {
                 </span>
               )}
             </div>
-            <p className="text-xs sm:text-sm truncate text-[#F5F1E8]/90 mt-0.5 font-medium">
+            <p aria-live="polite" className="text-xs sm:text-sm truncate text-[#F5F1E8]/90 mt-0.5 font-medium">
               {state.activeLabel}
             </p>
           </div>
@@ -94,6 +107,7 @@ export default function FloatingAudioHUD() {
               type="button"
               onClick={stopAllAudio}
               disabled={!state.isPlaying}
+              title="停止播放 (Esc)"
               className={`tactile-btn flex items-center gap-1.5 text-xs font-mono-tech font-semibold px-3 py-1.5 rounded-full border transition-all cursor-pointer ${
                 state.isPlaying
                   ? 'bg-[#F5F1E8] text-[#18181B] border-[#F5F1E8] hover:bg-[#FFD166]'
@@ -102,6 +116,11 @@ export default function FloatingAudioHUD() {
             >
               <Square className="w-3 h-3 fill-current" />
               <span>停止</span>
+              {state.isPlaying && (
+                <kbd className="hidden md:inline-block text-[9px] px-1 py-0.2 rounded bg-black/10 text-[#18181B]/70">
+                  ESC
+                </kbd>
+              )}
             </button>
           )}
         </div>
