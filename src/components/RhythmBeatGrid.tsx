@@ -276,7 +276,7 @@ export default function RhythmBeatGrid() {
           <div className="font-mono-tech text-[11px] uppercase tracking-widest text-[#D9F99D]/80 mb-1">
             RHYTHM GEOMETRY · {PRESETS[presetIdx].shapeName}
           </div>
-          <svg viewBox="0 0 240 240" className="w-48 h-48 sm:w-56 sm:h-56">
+          <svg viewBox="0 0 240 240" className="w-48 h-48 sm:w-56 sm:h-56" role="img" aria-label="欧几里得环形节奏时钟">
             <circle cx={cx} cy={cy} r={radius} fill="none" stroke="rgba(255,255,255,0.18)" strokeWidth="2" strokeDasharray="4 4" />
             <circle cx={cx} cy={cy} r={radius * 0.62} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="1.5" />
 

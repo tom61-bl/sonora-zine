@@ -91,7 +91,7 @@ export default function MusicDNAChart() {
 
         {/* DESKTOP: Horizontal Interactive SVG Tree */}
         <div className="hidden md:block">
-          <svg viewBox="0 0 640 405" className="w-full h-auto">
+          <svg viewBox="0 0 640 405" className="w-full h-auto" role="img" aria-label="全音乐流派基因演进树">
             {EDGES.map(([aId, bId], i) => {
               const a = byId[aId];
               const b = byId[bId];

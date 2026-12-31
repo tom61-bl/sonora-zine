@@ -378,7 +378,7 @@ export default function FamilyRelayStage({ familyId }: Props) {
 
             {family.chartType === 'decay' && (
               <div>
-                <svg viewBox="0 0 420 135" className="w-full h-32">
+                <svg viewBox="0 0 420 135" className="w-full h-32" role="img" aria-label="乐器家族声学特征图谱">
                   <line x1="16" y1="115" x2="404" y2="115" stroke="white" strokeOpacity="0.18" />
                   {family.instruments.map((inst, i) => {
                     const endX = 50 + inst.metricVal * 3.4;
@@ -414,7 +414,7 @@ export default function FamilyRelayStage({ familyId }: Props) {
 
             {family.chartType === 'clipping' && (
               <div>
-                <svg viewBox="0 0 420 130" className="w-full h-32">
+                <svg viewBox="0 0 420 130" className="w-full h-32" role="img" aria-label="乐器家族声学特征图谱">
                   <line x1="0" y1="65" x2="420" y2="65" stroke="white" strokeOpacity="0.14" strokeDasharray="4 4" />
                   {/* Clean sine vs Overdrive vs Clipped Distortion */}
                   <path

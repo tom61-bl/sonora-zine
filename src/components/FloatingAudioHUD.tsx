@@ -1,10 +1,28 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useStore } from '@nanostores/react';
 import { Volume2, VolumeX, Square, Headphones } from 'lucide-react';
 import { audioState, setMasterVolume, stopAllAudio, ensureAudioUnlocked } from '../lib/audioEngine';
+import { safeStorage } from '../lib/perfKit';
+
+const VOL_STORAGE_KEY = 'sonora-master-volume';
 
 export default function FloatingAudioHUD() {
   const state = useStore(audioState);
+
+  useEffect(() => {
+    const saved = safeStorage.get(VOL_STORAGE_KEY);
+    if (saved !== null) {
+      const parsed = Number(saved);
+      if (Number.isFinite(parsed) && parsed >= 0 && parsed <= 100) {
+        setMasterVolume(parsed);
+      }
+    }
+  }, []);
+
+  const handleVolumeChange = (nextVol: number) => {
+    setMasterVolume(nextVol);
+    safeStorage.set(VOL_STORAGE_KEY, String(nextVol));
+  };
 
   return (
     <div
@@ -53,20 +71,21 @@ export default function FloatingAudioHUD() {
                 </span>
               )}
             </div>
-            <p className="text-xs sm:text-sm truncate text-[#F5F1E8]/90 mt-0.5 font-medium">
+            <p className="text-xs sm:text-sm truncate text-[#F5F1E8]/90 mt-0.5 font-medium" aria-live="polite">
               {state.activeLabel}
             </p>
           </div>
         </div>
 
         {/* Right: Volume + Stop/Unlock */}
-        <div className="flex items-center gap-2.5 shrink-0">
-          <div className="hidden sm:flex items-center gap-1.5 bg-white/10 rounded-full px-2.5 py-1">
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 bg-white/10 rounded-full px-2 sm:px-2.5 py-1">
             <button
               type="button"
-              onClick={() => setMasterVolume(state.volume > 0 ? 0 : 80)}
-              className="text-[#F5F1E8]/80 hover:text-white cursor-pointer"
-              aria-label="切换静音"
+              onClick={() => handleVolumeChange(state.volume > 0 ? 0 : 80)}
+              className="text-[#F5F1E8]/85 hover:text-white cursor-pointer"
+              aria-label={state.volume === 0 ? '取消静音' : '切换静音'}
+              aria-pressed={state.volume === 0}
             >
               {state.volume === 0 ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
             </button>
@@ -75,8 +94,8 @@ export default function FloatingAudioHUD() {
               min={0}
               max={100}
               value={state.volume}
-              onChange={(e) => setMasterVolume(Number(e.target.value))}
-              className="w-16 accent-[#FF6B4A] h-1 cursor-pointer"
+              onChange={(e) => handleVolumeChange(Number(e.target.value))}
+              className="hidden sm:block w-16 accent-[#FF6B4A] h-1 cursor-pointer"
               aria-label="主音量"
             />
           </div>

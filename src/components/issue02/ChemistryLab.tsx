@@ -337,7 +337,7 @@ export default function ChemistryLab() {
           <div className="font-mono-tech text-[11px] uppercase tracking-widest text-white/70 mb-1">
             ALCHEMY RADAR · 音色化学反应图
           </div>
-          <svg viewBox="0 0 270 212" className="w-60 h-48 sm:w-64 sm:h-52">
+          <svg viewBox="0 0 270 212" className="w-60 h-48 sm:w-64 sm:h-52" role="img" aria-label="乐器化学反应三维声学雷达图">
             <defs>
               <linearGradient id="alchemyGrad" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stopColor={lead.color} stopOpacity="0.85" />

@@ -84,7 +84,7 @@ export function FilmTrackCard({
             className={`w-12 h-12 rounded-xl border-2 border-[#141414] object-cover shrink-0 shadow-[2px_2px_0_#141414] ${
               isPlaying ? 'animate-pulse' : ''
             }`}
-          />
+           decoding="async" width={96} height={96} />
         </div>
 
         <p className="text-xs font-bold text-[#141414]/75 mb-2">
@@ -234,7 +234,7 @@ export function FilmCoverSampler() {
                 src={t.artworkUrl}
                 alt={t.film}
                 className="w-10 h-10 rounded-xl object-cover border border-[#141414] shrink-0"
-              />
+               loading="lazy" decoding="async" width={96} height={96} />
               <div className="min-w-0 flex-1">
                 <div className="font-editorial font-black text-sm truncate">{t.film}</div>
                 <div className="font-mono-tech text-[10px] opacity-75 truncate">

@@ -162,7 +162,7 @@ export function RealRecordingRack({
                     className={`w-12 h-12 rounded-xl border-2 border-[#171717] object-cover shrink-0 shadow-[2px_2px_0_#171717] ${
                       isPlaying ? 'animate-pulse' : ''
                     }`}
-                  />
+                   decoding="async" width={96} height={96} />
                 </div>
 
                 <p className="text-xs font-bold text-[#171717]/65 mb-2.5">{track.artist}</p>

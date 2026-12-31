@@ -92,7 +92,6 @@ export default function RealHighlightPlayer({
     if (!audioRef.current) {
       const el = new Audio();
       el.preload = 'none';
-      el.crossOrigin = 'anonymous';
       el.volume = Math.max(0, Math.min(1, audioState.get().volume / 100));
 
       el.addEventListener('loadedmetadata', () => {
@@ -278,6 +277,9 @@ export default function RealHighlightPlayer({
               src={track.artworkUrl100}
               alt={displayTitle}
               loading="lazy"
+              decoding="async"
+              width={56}
+              height={56}
               className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
             />
           )}

@@ -217,7 +217,7 @@ export default function SonataTimeline() {
         </div>
 
         {/* SVG Tension Mountain */}
-        <svg viewBox="0 0 640 165" className="w-full h-36 sm:h-44">
+        <svg viewBox="0 0 640 165" className="w-full h-36 sm:h-44" role="img" aria-label="奏鸣曲式张力山脉地形图">
           <defs>
             <linearGradient id="mountainFill" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#F5D82B" stopOpacity="0.55" />

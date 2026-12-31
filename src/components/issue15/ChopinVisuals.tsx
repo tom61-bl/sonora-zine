@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useStore } from '@nanostores/react';
 import {
   Play,
@@ -21,6 +21,7 @@ import {
   type ChopinShelfCategory,
 } from './chopinData';
 import { realTrackState, toggleRealTrack } from '../issue03/realAudioPlayer';
+import { createVisibilityAwareRaf } from '../../lib/perfKit';
 
 /* ==================== SHARED: REAL MASTER PIANO TRACK CARD ==================== */
 export function ChopinTrackCard({
@@ -365,18 +366,17 @@ export function RubatoVisualizer() {
   const [animating, setAnimating] = useState(true);
   const playback = useStore(realTrackState);
 
+  const stageRef = useRef<HTMLDivElement | null>(null);
+
   useEffect(() => {
     if (!animating) return;
-    let rafId = 0;
-    let last = performance.now();
-    const tick = (now: number) => {
-      const dt = (now - last) / 1000;
-      last = now;
-      setPhase((prev) => (prev + dt * 0.42) % 1);
-      rafId = requestAnimationFrame(tick);
-    };
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    return createVisibilityAwareRaf(
+      stageRef.current,
+      (dt) => {
+        setPhase((prev) => (prev + dt * 0.42) % 1);
+      },
+      animating,
+    );
   }, [animating]);
 
   // 8 melody notes across 1 phrase: left-hand trunk stays evenly spaced; right-hand branches sway ahead/behind
@@ -422,7 +422,7 @@ export function RubatoVisualizer() {
     playback.activeTrackId === demoTrack.id && playback.status === 'playing';
 
   return (
-    <div className="bg-[#F8F4EC] text-[#171717] rounded-[2rem] p-5 sm:p-7 border-2 border-[#171717] shadow-[8px_8px_0_#171717] space-y-6">
+    <div ref={stageRef} className="craft-stage bg-[#F8F4EC] text-[#171717] rounded-[2rem] p-5 sm:p-7 border-2 border-[#171717] shadow-[8px_8px_0_#171717] space-y-6">
       {/* Header + Presets */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>

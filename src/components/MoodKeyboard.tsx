@@ -206,7 +206,7 @@ export default function MoodKeyboard() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
         {/* 12-Tone Pitch Wheel Chart */}
         <div className="lg:col-span-4 flex flex-col items-center">
-          <svg viewBox="0 0 192 192" className="w-44 h-44 sm:w-48 sm:h-48">
+          <svg viewBox="0 0 192 192" className="w-44 h-44 sm:w-48 sm:h-48" role="img" aria-label="十二音阶色轮图">
             <circle cx={cx} cy={cy} r={r} fill="none" stroke="#171717" strokeOpacity="0.16" strokeWidth="1.5" strokeDasharray="3 4" />
             <polygon points={polyPts} fill={scale.color} fillOpacity="0.16" stroke={scale.color} strokeWidth="2.5" strokeLinejoin="round" />
             {wheelNodes.map((n) => (

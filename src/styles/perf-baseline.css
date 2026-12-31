@@ -1,0 +1,114 @@
+/* ==========================================================================
+   SONORA ZINE · Portfolio Craft Baseline (120Hz · Zero Paint Flash · A11y)
+   Shared across all 20 issues.
+   ========================================================================== */
+
+:root {
+  --craft-focus: oklch(0.76 0.19 72);
+  --craft-focus-ring: color-mix(in oklch, var(--craft-focus) 88%, white);
+  --craft-progress-accent: oklch(0.62 0.24 27);
+}
+
+/* 1. GPU-Promoted Paper Grain — eliminates full-screen green Paint Flashing on scroll */
+.grain-overlay {
+  transform: translateZ(0);
+  will-change: transform;
+  contain: strict;
+  backface-visibility: hidden;
+}
+
+/* 2. Lazy Layout & Paint for Below-the-Fold Sections across all 20 long issues */
+main > section:not(:first-child) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+
+/* 3. Zero-Jitter Tabular Numerals for all readouts, sliders, timers & scores */
+.font-mono-tech,
+.font-mono,
+.readout,
+.metric,
+.timer,
+output,
+time {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 4. Precise Touch-Action — zero double-tap zoom delay, never eats vertical scroll */
+button,
+a,
+summary,
+[role="tab"],
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input[type="range"] {
+  touch-action: pan-y;
+}
+
+/* 5. High-Contrast Keyboard Focus Ring (A11y — never blanket outline: none) */
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2.5px solid var(--craft-focus-ring);
+  outline-offset: 2.5px;
+  border-radius: 6px;
+}
+
+/* 6. GPU-Composited Reading Progress Hairline (transform: scaleX only, zero layout/paint) */
+#sonora-read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 70;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform: scaleX(0) translateZ(0);
+  will-change: transform;
+  contain: strict;
+}
+
+/* 7. Non-scaling hairlines for crisp SVG grids & ticks across screen widths */
+.svg-crisp-stroke {
+  vector-effect: non-scaling-stroke;
+}
+
+/* 8. Layout Containment for Interactive Cards (prevents CLS jumps when text/state toggles) */
+.craft-stage {
+  contain: layout style;
+}
+
+/* 9. Skip-to-Content Keyboard Link */
+.skip-to-main {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  background: #171717;
+  color: #F5D82B;
+  font-weight: 800;
+  font-size: 0.875rem;
+  transform: translateY(-200%);
+  transition: transform 160ms ease;
+}
+.skip-to-main:focus {
+  transform: translateY(0);
+}
+
+/* 10. Global Reduced-Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

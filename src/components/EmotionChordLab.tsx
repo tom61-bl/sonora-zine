@@ -267,7 +267,7 @@ export default function EmotionChordLab() {
           </span>
         </div>
 
-        <svg viewBox="0 0 680 140" className="w-full h-32 sm:h-40">
+        <svg viewBox="0 0 680 140" className="w-full h-32 sm:h-40" role="img" aria-label="和弦情绪物理谐波波形图">
           <line x1="0" y1="70" x2="680" y2="70" stroke="white" strokeOpacity="0.12" strokeDasharray="4 4" />
           {/* Component sine waves */}
           {individualPaths.map((pts, i) => (

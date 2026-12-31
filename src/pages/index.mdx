@@ -107,9 +107,9 @@ import ScrapbookGallery from '../components/ScrapbookGallery';
     </div>
 
     {/* Super short punchy micro-copy with inline sound pills */}
-    <p class="text-base sm:text-lg font-medium text-white/95 max-w-3xl leading-relaxed mb-8">点一下直接听差别：为什么 <InlineAudioChip client:load preset="mixue-motif" label="蜜雪冰城 / 1848民谣" emotion="多巴胺" color="#F5D82B" dark={true} /> 的 <InlineAudioChip client:load preset="major-triad" label="大三和弦" emotion="阳光" color="#F5D82B" dark={true} /> 3 秒就让人快乐？而降半个音变成 <InlineAudioChip client:load preset="minor-triad" label="小三和弦" emotion="下雨了" color="#9ED2FF" dark={true} /> 或叠高成 <InlineAudioChip client:load preset="jazz-maj9" label="爵士九和弦" emotion="微醺" color="#F9A8D4" dark={true} />，声波形状与情绪立刻巨变？</p>
+    <p class="text-base sm:text-lg font-medium text-white/95 max-w-3xl leading-relaxed mb-8">点一下直接听差别：为什么 <InlineAudioChip client:visible preset="mixue-motif" label="蜜雪冰城 / 1848民谣" emotion="多巴胺" color="#F5D82B" dark={true} /> 的 <InlineAudioChip client:visible preset="major-triad" label="大三和弦" emotion="阳光" color="#F5D82B" dark={true} /> 3 秒就让人快乐？而降半个音变成 <InlineAudioChip client:visible preset="minor-triad" label="小三和弦" emotion="下雨了" color="#9ED2FF" dark={true} /> 或叠高成 <InlineAudioChip client:visible preset="jazz-maj9" label="爵士九和弦" emotion="微醺" color="#F9A8D4" dark={true} />，声波形状与情绪立刻巨变？</p>
 
-    <EmotionChordLab client:load />
+    <EmotionChordLab client:visible />
   </div>
 </section>
 
@@ -135,7 +135,7 @@ import ScrapbookGallery from '../components/ScrapbookGallery';
       4/4 拍是工整十字，Funk 是歪斜飞镖，爵士 Swing 是故意晚到 34% 的偏心圆，5/4 拍直接分裂成五芒星——点一下看圆盘怎么转！
     </p>
 
-    <RhythmBeatGrid client:load />
+    <RhythmBeatGrid client:visible />
   </div>
 </section>
 
@@ -157,9 +157,9 @@ import ScrapbookGallery from '../components/ScrapbookGallery';
       </div>
     </div>
 
-    <p class="text-base sm:text-lg text-[#FDF6EC]/90 max-w-3xl leading-relaxed mb-8">古典交响曲一点都不玄：先甩出 <InlineAudioChip client:load preset="beethoven-fate" label="命运四音敲门" emotion="史诗" color="#F5D82B" dark={true} />，再用 <InlineAudioChip client:load preset="tritone-tension" label="不协和拉扯→解决" emotion="张力" color="#FF8A65" dark={true} /> 和 <InlineAudioChip client:load preset="modulation-lift" label="升半音爆发" emotion="起鸡皮疙瘩" color="#F9A8D4" dark={true} /> 操控你的肾上腺素。点山峰听 4 组乐器如何轮流接管舞台！</p>
+    <p class="text-base sm:text-lg text-[#FDF6EC]/90 max-w-3xl leading-relaxed mb-8">古典交响曲一点都不玄：先甩出 <InlineAudioChip client:visible preset="beethoven-fate" label="命运四音敲门" emotion="史诗" color="#F5D82B" dark={true} />，再用 <InlineAudioChip client:visible preset="tritone-tension" label="不协和拉扯→解决" emotion="张力" color="#FF8A65" dark={true} /> 和 <InlineAudioChip client:visible preset="modulation-lift" label="升半音爆发" emotion="起鸡皮疙瘩" color="#F9A8D4" dark={true} /> 操控你的肾上腺素。点山峰听 4 组乐器如何轮流接管舞台！</p>
 
-    <SonataTimeline client:load />
+    <SonataTimeline client:visible />
   </div>
 </section>
 
@@ -174,11 +174,11 @@ import ScrapbookGallery from '../components/ScrapbookGallery';
           <h2 class="font-editorial text-3xl sm:text-5xl font-black">
             12 音调色盘：<span class="italic font-normal text-[#1D4ED8]">东西方风味一秒切换</span>
           </h2>
-          <p class="text-sm sm:text-base text-[#383633] mt-1">为什么闭眼就能分出 <InlineAudioChip client:load preset="pentatonic-run" label="东方五声" emotion="山水" color="#A8E6A3" /> 和 <InlineAudioChip client:load preset="blues-lick" label="布鲁斯蓝调" emotion="蓝调" color="#93C5FD" />？看左侧色轮点亮了哪几颗音，右边直接伸手弹！</p>
+          <p class="text-sm sm:text-base text-[#383633] mt-1">为什么闭眼就能分出 <InlineAudioChip client:visible preset="pentatonic-run" label="东方五声" emotion="山水" color="#A8E6A3" /> 和 <InlineAudioChip client:visible preset="blues-lick" label="布鲁斯蓝调" emotion="蓝调" color="#93C5FD" />？看左侧色轮点亮了哪几颗音，右边直接伸手弹！</p>
         </div>
       </div>
 
-      <MoodKeyboard client:load />
+      <MoodKeyboard client:visible />
     </div>
 
     {/* Hand-drawn curved pencil arrow divider (inspired by Watercolor Ref!) */}
@@ -203,7 +203,7 @@ import ScrapbookGallery from '../components/ScrapbookGallery';
         </div>
       </div>
 
-      <ABComparePlayer client:load />
+      <ABComparePlayer client:visible />
     </div>
 
     {/* ③ Music DNA Branching Chart */}
@@ -220,7 +220,7 @@ import ScrapbookGallery from '../components/ScrapbookGallery';
         </div>
       </div>
 
-      <MusicDNAChart client:load />
+      <MusicDNAChart client:visible />
     </div>
   </div>
 </section>
@@ -240,7 +240,7 @@ import ScrapbookGallery from '../components/ScrapbookGallery';
       <span class="font-hand text-3xl text-[#EB4946] rotate-2">Issue 01 complete ★</span>
     </div>
 
-    <ScrapbookGallery client:load />
+    <ScrapbookGallery client:visible />
 
     <footer class="mt-20 pt-8 border-t border-[#171717]/15 flex flex-wrap items-center justify-between gap-4 text-xs font-mono-tech text-[#524F49]">
       <div class="flex items-center gap-2">

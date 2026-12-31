@@ -183,7 +183,7 @@ export default function ABComparePlayer() {
         <div className="font-mono-tech text-[11px] font-bold tracking-widest text-[#524F49] mb-1">
           SONIC RADAR · 编曲三维雷达图
         </div>
-        <svg viewBox="0 0 270 212" className="w-60 h-48 sm:w-64 sm:h-52">
+        <svg viewBox="0 0 270 212" className="w-60 h-48 sm:w-64 sm:h-52" role="img" aria-label="旋律三版本五维雷达对比图">
           {[33, 66, 100].map((lvl) => (
             <polygon
               key={lvl}

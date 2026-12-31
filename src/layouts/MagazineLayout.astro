@@ -268,6 +268,15 @@ const links = navItems ?? DEFAULT_NAVS[activeIssue] ?? defaultNav01;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SONORA 《声色志》" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`https://tom61-bl.github.io${base}og-cover.svg`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`https://tom61-bl.github.io${base}og-cover.svg`} />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -280,6 +289,8 @@ const links = navItems ?? DEFAULT_NAVS[activeIssue] ?? defaultNav01;
     />
   </head>
   <body class={`${bodyBg} selection:bg-[#171717] selection:text-[#F5D82B] pb-24`}>
+    <a href="#main-content" class="skip-to-main">跳到正文</a>
+    <div id="sonora-read-progress" class={currentIssue.badgeClass} aria-hidden="true"></div>
     <div class="grain-overlay" aria-hidden="true"></div>
 
     <!-- Minimal Playful Floating Top Strip with Multi-Issue Switcher -->
@@ -342,7 +353,7 @@ const links = navItems ?? DEFAULT_NAVS[activeIssue] ?? defaultNav01;
         </details>
 
         {/* Chapter Quick Nav */}
-        <nav class="pointer-events-auto flex items-center gap-0.5 sm:gap-1 bg-white/88 backdrop-blur-md text-[#171717] px-1.5 sm:px-2 py-1 rounded-full shadow-md text-[11px] sm:text-xs font-bold overflow-x-auto no-scrollbar max-w-[calc(100vw-8.5rem)] sm:max-w-none">
+        <nav aria-label="章节导航" class="pointer-events-auto flex items-center gap-0.5 sm:gap-1 bg-white/88 backdrop-blur-md text-[#171717] px-1.5 sm:px-2 py-1 rounded-full shadow-md text-[11px] sm:text-xs font-bold overflow-x-auto no-scrollbar max-w-[calc(100vw-8.5rem)] sm:max-w-none">
           {links.map((item) => (
             <a href={item.href} class={`shrink-0 px-2 sm:px-2.5 py-1 rounded-full transition-colors ${item.hoverBg}`}>
               {item.label}
@@ -352,7 +363,7 @@ const links = navItems ?? DEFAULT_NAVS[activeIssue] ?? defaultNav01;
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <slot />
     </main>
 
@@ -361,17 +372,38 @@ const links = navItems ?? DEFAULT_NAVS[activeIssue] ?? defaultNav01;
     <script is:inline>
       (() => {
         const menu = document.getElementById('sonora-issue-menu');
-        if (!menu) return;
-        document.addEventListener('click', (e) => {
-          if (menu.hasAttribute('open') && !menu.contains(e.target)) {
-            menu.removeAttribute('open');
-          }
-        });
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && menu.hasAttribute('open')) {
-            menu.removeAttribute('open');
-          }
-        });
+        if (menu) {
+          document.addEventListener('click', (e) => {
+            if (menu.hasAttribute('open') && !menu.contains(e.target)) {
+              menu.removeAttribute('open');
+            }
+          });
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && menu.hasAttribute('open')) {
+              menu.removeAttribute('open');
+            }
+          });
+        }
+
+        const bar = document.getElementById('sonora-read-progress');
+        if (bar) {
+          let scheduled = false;
+          const update = () => {
+            scheduled = false;
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            const ratio = max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0;
+            bar.style.transform = `scaleX(${ratio.toFixed(4)}) translateZ(0)`;
+          };
+          const onScroll = () => {
+            if (!scheduled) {
+              scheduled = true;
+              requestAnimationFrame(update);
+            }
+          };
+          window.addEventListener('scroll', onScroll, { passive: true });
+          window.addEventListener('resize', onScroll, { passive: true });
+          update();
+        }
       })();
     </script>
   </body>
