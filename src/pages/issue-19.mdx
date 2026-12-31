@@ -12,6 +12,7 @@ import {
   ElectronicLineageMap,
   ElectronicRecordRack,
 } from '../components/issue19/ElectronicVisuals';
+import LiveDJDeck from '../components/issue19/LiveDJDeck';
 import BpmGenreSorter from '../components/issue19/ElectronicGameAndArchive';
 
 {/* ==================== COVER: MODULAR PATCHBAY × OSCILLOSCOPE × WRISTBAND COLLAGE ==================== */}
@@ -219,6 +220,22 @@ import BpmGenreSorter from '../components/issue19/ElectronicGameAndArchive';
     </p>
 
     <SynthFilterScope client:visible />
+
+    {/* ==================== LIVE DUAL-DECK DJ CONSOLE (#e-dj) ==================== */}
+    <div id="e-dj" class="mt-14 scroll-mt-24">
+      <div class="flex flex-wrap items-center gap-3 mb-4">
+        <span class="px-3.5 py-1 rounded-full bg-[#06283D] text-[#B8F200] font-mono-tech text-xs font-extrabold">
+          BONUS LAB · 实时双碟混音台
+        </span>
+        <h3 class="font-editorial font-black text-2xl sm:text-4xl text-[#06283D]">
+          轮到你站上 DJ 台
+        </h3>
+      </div>
+      <p class="max-w-3xl text-sm sm:text-base leading-relaxed text-[#06283D]/90 mb-6">
+        这一台双碟混音台直接运行在浏览器的实时音频图里，没有预录死板音频。左盘是 Chicago House，右盘是 Detroit Acid Techno，推子、三段均衡、总控滤波器与低音切断都会<strong>在毫秒之间改写声音走向</strong>。
+      </p>
+      <LiveDJDeck client:visible />
+    </div>
   </div>
 </section>
 
